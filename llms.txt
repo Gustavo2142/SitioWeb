@@ -1,0 +1,20 @@
+# GUX Studio
+
+> GUX Studio diseña y desarrolla sitios web a medida para negocios, marcas y campañas en Chile.
+
+## Servicios
+
+- [Sitios web para empresas](https://gux-studio.pages.dev/#servicios): Presencia digital completa para presentar servicios y captar cotizaciones de clientes.
+- [Landing pages para campañas](https://gux-studio.pages.dev/#servicios): Páginas dedicadas a ofertas o anuncios con alta tasa de conversión.
+- [Rediseño web](https://gux-studio.pages.dev/#servicios): Modernización de navegación, rendimiento y adaptación móvil de sitios existentes.
+
+## Portafolio y Conceptos
+
+- [Línea Estudio](https://gux-studio.pages.dev/#proyectos): Portada editorial para estudio de arquitectura interior.
+- [Sala Ritmo](https://gux-studio.pages.dev/#proyectos): Landing page para espacio de música en vivo y cartelera.
+- [Refugio Austral](https://gux-studio.pages.dev/#proyectos): Sitio de turismo y consulta de disponibilidad en el sur de Chile.
+
+## Contacto
+
+- Instagram: [@gux.web](https://www.instagram.com/gux.web/)
+- Cobertura: Todo Chile.

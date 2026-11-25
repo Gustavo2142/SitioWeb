@@ -4,16 +4,99 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10101b">
-  <meta name="description" content="GUX Studio diseña sitios web a medida para negocios, marcas y campañas en Chile.">
+  <title>GUX Studio · Diseño y Desarrollo de Sitios Web en Chile</title>
+  <meta name="description" content="Diseñamos sitios web a medida para empresas, marcas y campañas en Chile. Páginas rápidas, diseño editorial y adaptadas a celular. ¡Cotiza tu proyecto hoy!">
+  <link rel="canonical" href="https://gux-studio.pages.dev/">
+
+  <!-- Open Graph / Redes Sociales -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CL">
-  <meta property="og:title" content="GUX Studio · Diseño web a medida">
-  <meta property="og:description" content="Sitios web a medida para negocios, marcas y campañas en Chile.">
+  <meta property="og:url" content="https://gux-studio.pages.dev/">
+  <meta property="og:title" content="GUX Studio · Diseño y Desarrollo de Sitios Web en Chile">
+  <meta property="og:description" content="Sitios web a medida para empresas, marcas y campañas en Chile. Páginas rápidas, diseño editorial y adaptadas a celular.">
+  <meta property="og:image" content="https://gux-studio.pages.dev/assets/ambar.webp">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GUX Studio · Diseño web a medida en Chile">
+  <meta name="twitter:description" content="Sitios web a medida para negocios, marcas y campañas en Chile.">
+  <meta name="twitter:image" content="https://gux-studio.pages.dev/assets/ambar.webp">
+
+  <!-- Favicon y Estilos -->
   <link rel="icon" href="assets/gux.png" type="image/png">
-  <title>GUX Studio · Diseño web a medida</title>
   <link rel="stylesheet" href="estudio.css">
+
+  <!-- Precarga de recursos críticos (LCP y Fuente) -->
+  <link rel="preload" href="assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/ambar.webp" as="image" type="image/webp" media="(min-width: 961px)">
+  <link rel="preload" href="assets/ambar-movil.webp" as="image" type="image/webp" media="(max-width: 960px)">
+
+  <!-- Scripts diferidos -->
   <script defer src="carrusel.js"></script>
   <script defer src="interiores.js"></script>
+
+  <!-- Datos Estructurados JSON-LD (SEO + GEO Schema) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://gux-studio.pages.dev/#website",
+        "url": "https://gux-studio.pages.dev/",
+        "name": "GUX Studio",
+        "description": "Estudio de diseño y desarrollo web a medida para negocios y marcas en Chile.",
+        "inLanguage": "es-CL"
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://gux-studio.pages.dev/#organization",
+        "name": "GUX Studio",
+        "url": "https://gux-studio.pages.dev/",
+        "logo": "https://gux-studio.pages.dev/assets/gux.png",
+        "image": "https://gux-studio.pages.dev/assets/ambar.webp",
+        "description": "Servicios de diseño y desarrollo web a medida, landing pages y rediseño de sitios en Chile.",
+        "areaServed": {
+          "@type": "Country",
+          "name": "Chile"
+        },
+        "sameAs": [
+          "https://www.instagram.com/gux.web/"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://gux-studio.pages.dev/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Qué necesito para empezar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cuéntanos qué ofrece tu negocio, a quién quieres llegar y qué esperas que hagan las personas al entrar a tu web. Con eso definimos qué páginas necesitas y qué materiales conviene preparar."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Pueden renovar mi sitio actual?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Revisamos juntos el diseño, el contenido y la navegación para decidir qué conservar y qué mejorar."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo cotizo un sitio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Escríbenos por Instagram con una descripción de tu proyecto. La cotización se prepara según el alcance, las páginas y las funciones que necesites."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -58,7 +141,7 @@
         <div class="carousel-track">
           <article class="project linea" data-slot="center" data-name="Línea Estudio" data-kind="Sitio de arquitectura" data-detail="Una portada para un estudio de arquitectura interior. La composición editorial le da protagonismo a sus proyectos y deja a mano el próximo paso para conocer el estudio.">
             <div class="project-art">
-              <img src="assets/estudio.webp" alt="" width="1344" height="752">
+              <img src="assets/estudio.webp" alt="Diseño web editorial para Línea Estudio de arquitectura interior" width="1344" height="752">
               <div class="project-top"><strong>Línea Estudio</strong><span>Estudio · Proyectos · Contacto</span></div>
               <div class="project-copy"><small>Arquitectura interior</small><p>La forma<br>de habitar.</p><span>Conoce el estudio ↗</span></div>
             </div>
@@ -66,7 +149,7 @@
           </article>
           <article class="project ritmo" data-slot="right" data-name="Sala Ritmo" data-kind="Landing de música en vivo" data-detail="Una landing para un espacio de música en vivo. La fotografía y la tipografía recrean el ambiente de la sala, con la programación como acción principal.">
             <div class="project-art">
-              <img src="assets/ritmo.webp" alt="" width="1344" height="752">
+              <img src="assets/ritmo.webp" alt="Diseño de landing page interactiva para Sala Ritmo de música en vivo" width="1344" height="752">
               <div class="project-top"><strong>Sala Ritmo</strong><span>Agenda · La sala</span></div>
               <div class="project-copy"><small>Música en vivo</small><p>Suena<br>la noche.</p><span>Ver programación ↗</span></div>
             </div>
@@ -74,7 +157,7 @@
           </article>
           <article class="project austral" data-slot="left" data-name="Refugio Austral" data-kind="Sitio de turismo" data-detail="Una portada para un alojamiento en el sur. El paisaje presenta la experiencia y la consulta de disponibilidad queda visible desde el primer vistazo.">
             <div class="project-art">
-              <img src="assets/austral.webp" alt="" width="1344" height="752">
+              <img src="assets/austral.webp" alt="Diseño de sitio web turístico para Refugio Austral en el sur de Chile" width="1344" height="752">
               <div class="project-top"><strong>Refugio Austral</strong><span>El refugio · Consultas</span></div>
               <div class="project-copy"><small>Sur de Chile</small><p>A orillas<br>del bosque.</p><span>Consultar disponibilidad ↗</span></div>
             </div>
@@ -126,7 +209,7 @@
               <div class="comparison-old" aria-hidden="true">
                 <strong>Refugio Austral</strong>
                 <div class="comparison-old-body">
-                  <img src="assets/austral.webp" loading="lazy" alt="">
+                  <img src="assets/austral.webp" loading="lazy" alt="Diseño web para Refugio Austral">
                   <div><b>Bienvenidos al refugio</b><p>Alojamiento en el sur de Chile.</p><span>Más información</span></div>
                 </div>
               </div>
@@ -158,7 +241,7 @@
             <div class="launch-desktop" data-preview="austral"></div>
             <div class="launch-draft"><div class="wireframe"><i></i><i></i><i></i><i></i><i></i></div></div>
             <div class="launch-phone">
-              <img src="assets/austral.webp" width="1344" height="752" alt="" loading="lazy">
+              <img src="assets/austral.webp" width="1344" height="752" alt="Refugio Austral visualización en móvil" loading="lazy">
               <span>Refugio Austral</span>
               <strong>A orillas<br>del bosque.</strong>
             </div>

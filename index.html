@@ -125,6 +125,14 @@
               "@type": "Answer",
               "text": "Escríbenos por WhatsApp al +56 9 6162 4983 o por Instagram a @gux.web con una descripción de tu proyecto. La cotización se prepara según el alcance, las páginas y las funciones que necesites."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo funciona el asistente comercial 24/7?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Se conecta a tu WhatsApp e Instagram para responder en segundos con la información real de tu negocio, calificar qué necesita cada cliente y enviarte un resumen listo para cerrar la venta."
+            }
           }
         ]
       }
@@ -283,6 +291,144 @@
       .service-panels .service-preview,
       .service-panels .comparison { animation: none; }
       .comparison:not(.is-interacted) .comparison-divider span { animation: none; }
+      .assistant-typing { display: none !important; }
+      .assistant-msg, .assistant-badge { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+
+    /* Simulador visual Asistente Comercial 24/7 */
+    .assistant-demo {
+      aspect-ratio: 1.6;
+      position: relative;
+      container-type: inline-size;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(65% 55% at 85% 15%, rgba(217, 239, 155, .13), transparent 70%),
+        radial-gradient(50% 50% at 15% 85%, rgba(122, 167, 255, .10), transparent 70%),
+        #171625;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 3.4cqw 4cqw;
+      color: var(--paper);
+      font-size: 2.35cqw;
+    }
+    .assistant-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2cqw;
+      padding-bottom: 2.2cqw;
+      border-bottom: 1px solid rgba(255, 255, 255, .09);
+    }
+    .assistant-channels {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.4cqw;
+      font-weight: 600;
+      font-size: 2.05cqw;
+      letter-spacing: .02em;
+    }
+    .assistant-channels i {
+      width: 1.25cqw;
+      height: 1.25cqw;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 0 .5cqw rgba(74, 222, 128, .22);
+      display: inline-block;
+    }
+    .assistant-channels span {
+      color: var(--muted);
+      font-weight: 500;
+      padding: .55cqw 1.3cqw;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(255, 255, 255, .1);
+      font-size: 1.75cqw;
+    }
+    .assistant-badge {
+      font-size: 1.75cqw;
+      font-weight: 600;
+      color: #10101b;
+      background: var(--lime);
+      padding: .6cqw 1.4cqw;
+      border-radius: 999px;
+      white-space: nowrap;
+      opacity: 0;
+    }
+    #panel-asistente:not([hidden]) .assistant-badge {
+      animation: msg-in .4s var(--ease) 2.55s both;
+    }
+    .assistant-chat {
+      display: flex;
+      flex-direction: column;
+      gap: 1.6cqw;
+      margin-top: 2.2cqw;
+    }
+    .assistant-msg {
+      max-width: 78%;
+      padding: 1.7cqw 2.2cqw;
+      border-radius: 2cqw;
+      line-height: 1.38;
+      font-size: 2.15cqw;
+      opacity: 0;
+    }
+    .assistant-msg.is-user {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-bottom-left-radius: .5cqw;
+      color: var(--paper);
+    }
+    .assistant-msg.is-bot {
+      align-self: flex-end;
+      background: rgba(217, 239, 155, .13);
+      border: 1px solid rgba(217, 239, 155, .32);
+      border-bottom-right-radius: .5cqw;
+      color: #f6f4ed;
+    }
+    .assistant-msg small {
+      display: block;
+      margin-top: .7cqw;
+      font-size: 1.7cqw;
+      color: var(--lime);
+      font-weight: 600;
+    }
+    .assistant-typing {
+      align-self: flex-end;
+      display: inline-flex;
+      align-items: center;
+      gap: .7cqw;
+      padding: 1.3cqw 1.9cqw;
+      border-radius: 2cqw;
+      border-bottom-right-radius: .5cqw;
+      background: rgba(217, 239, 155, .1);
+      border: 1px solid rgba(217, 239, 155, .2);
+      opacity: 0;
+    }
+    .assistant-typing i {
+      width: .9cqw;
+      height: .9cqw;
+      border-radius: 50%;
+      background: var(--lime);
+      animation: sw-dot-bounce .9s ease-in-out infinite;
+    }
+    .assistant-typing i:nth-child(2) { animation-delay: .15s; }
+    .assistant-typing i:nth-child(3) { animation-delay: .3s; }
+    #panel-asistente:not([hidden]) .assistant-m1 { animation: msg-in .35s var(--ease) .15s both; }
+    #panel-asistente:not([hidden]) .assistant-typing { animation: typing-brief .7s var(--ease) .55s both; }
+    #panel-asistente:not([hidden]) .assistant-m2 { animation: msg-in .38s var(--ease) 1.15s both; }
+    #panel-asistente:not([hidden]) .assistant-m3 { animation: msg-in .35s var(--ease) 1.85s both; }
+    #panel-asistente:not([hidden]) .assistant-m4 { animation: msg-in .38s var(--ease) 2.45s both; }
+    @keyframes msg-in {
+      from { opacity: 0; transform: translateY(1.2cqw); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes typing-brief {
+      0% { opacity: 0; transform: translateY(.8cqw); }
+      20%, 75% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; display: none; }
     }
 
     /* Encuadre móvil: escena 1 en 50dvh (ambar-movil) y escenas 2-4 en 16:9 completo sin recorte */
@@ -358,12 +504,13 @@
     <section class="services section-pad" id="servicios" aria-labelledby="services-title">
       <div class="services-heading">
         <h2 id="services-title" class="section-title">Servicios</h2>
-        <p>Creamos sitios para presentar tu negocio, lanzar una campaña o renovar tu web.</p>
+        <p>Creamos sitios y asistentes comerciales 24/7 para presentar tu negocio, automatizar consultas o renovar tu web.</p>
       </div>
       <dl class="service-list" id="service-fallback">
         <div><dt>Sitios web para empresas</dt><dd>Presenta tu negocio, muestra tus trabajos y reúne tus servicios en un solo lugar para que tus clientes puedan cotizar contigo.</dd></div>
         <div><dt>Páginas para campañas y promociones</dt><dd>Lleva a quienes ven tu anuncio a una página dedicada a tu oferta, con un botón para reservar, escribirte o pedir una cotización.</dd></div>
         <div><dt>Rediseño de sitios web</dt><dd>Si ya tienes un sitio, revisamos qué vale la pena conservar y renovamos el diseño para que sea más fácil recorrerlo desde el celular.</dd></div>
+        <div><dt>Asistente Comercial 24/7 (WhatsApp e Instagram)</dt><dd>Automatiza la atención de tus clientes todo el día, califica prospectos al instante y deriva las cotizaciones listas para cerrar.</dd></div>
       </dl>
       <div class="services-interactive" hidden>
         <div class="service-navigation">
@@ -371,6 +518,7 @@
             <button type="button" role="tab" id="tab-empresa" aria-controls="panel-empresa" aria-selected="true">Sitios para empresas <span aria-hidden="true">↗</span></button>
             <button type="button" role="tab" id="tab-campana" aria-controls="panel-campana" aria-selected="false" tabindex="-1">Landing pages <span aria-hidden="true">↗</span></button>
             <button type="button" role="tab" id="tab-rediseno" aria-controls="panel-rediseno" aria-selected="false" tabindex="-1">Rediseño web · Antes y después <span aria-hidden="true">↗</span></button>
+            <button type="button" role="tab" id="tab-asistente" aria-controls="panel-asistente" aria-selected="false" tabindex="-1">Asistente Comercial 24/7 <span aria-hidden="true">↗</span></button>
           </div>
           <button type="button" class="service-rotation" aria-label="Pausar rotación de servicios"><span aria-hidden="true">Ⅱ</span> <span>Pausar</span></button>
         </div>
@@ -400,6 +548,22 @@
               <input type="range" min="0" max="100" value="50" aria-valuetext="50 % antes, 50 % después">
             </label>
             <p>Arrastra el control para ver cómo el nuevo diseño da protagonismo al paisaje y hace más fácil consultar disponibilidad.</p>
+          </section>
+          <section id="panel-asistente" role="tabpanel" aria-labelledby="tab-asistente" tabindex="0" hidden>
+            <div class="service-preview assistant-demo" aria-hidden="true">
+              <div class="assistant-head">
+                <div class="assistant-channels"><i></i> En línea 24/7 <span>WhatsApp</span> <span>Instagram DM</span></div>
+                <span class="assistant-badge">Hora agendada</span>
+              </div>
+              <div class="assistant-chat">
+                <div class="assistant-msg is-user assistant-m1">Hola, ¿tienen hora disponible para mañana en la tarde?</div>
+                <span class="assistant-typing"><i></i><i></i><i></i></span>
+                <div class="assistant-msg is-bot assistant-m2">¡Hola! Tengo cupos mañana a las 16:30 y 18:00. ¿Cuál te acomoda mejor?</div>
+                <div class="assistant-msg is-user assistant-m3">A las 16:30, a nombre de Camila Pérez.</div>
+                <div class="assistant-msg is-bot assistant-m4">¡Listo Camila! Tu hora quedó reservada para mañana a las 16:30.<small>✓ Reserva confirmada · Recordatorio activado</small></div>
+              </div>
+            </div>
+            <p>Responde consultas al instante en WhatsApp e Instagram las 24 horas, agenda horas automáticamente y te envía los datos listos.</p>
           </section>
         </div>
       </div>
@@ -434,9 +598,10 @@
     <section class="questions section-pad" id="preguntas" aria-labelledby="questions-title">
       <h2 class="section-title" id="questions-title">Preguntas frecuentes</h2>
       <div class="question-list">
-        <details><summary>¿Qué necesito para empezar?</summary><p>Cuéntanos qué ofrece tu negocio, a quién quieres llegar y qué esperas que hagan las personas al entrar a tu web. Con eso definimos qué páginas necesitas y qué materiales conviene preparar.</p></details>
+        <details><summary>¿Qué necesito para empezar?</summary><p>Cuéntanos qué ofrece tu negocio, a quién quieres llegar y qué esperas que hagan las personas al entrar a tu web. Con eso podemos definir qué páginas necesitas y qué materiales conviene preparar.</p></details>
         <details><summary>¿Pueden renovar mi sitio actual?</summary><p>Sí. Revisamos juntos el diseño, el contenido y la navegación para decidir qué conservar y qué mejorar.</p></details>
         <details><summary>¿Cómo cotizo un sitio?</summary><p>Escríbenos por WhatsApp al +56 9 6162 4983 o por Instagram a @gux.web con una descripción de tu proyecto. La cotización se prepara según el alcance, las páginas y las funciones que necesites.</p></details>
+        <details><summary>¿Cómo funciona el asistente comercial 24/7?</summary><p>Se conecta a tu WhatsApp e Instagram para responder en segundos con la información real de tu negocio, calificar qué necesita cada cliente y enviarte un resumen listo para cerrar la venta.</p></details>
       </div>
     </section>
 
@@ -475,7 +640,7 @@
             linger: 0.4,
             eyebrow: 'Diseño y desarrollo web · Chile',
             title: 'Diseñamos sitios web a medida.',
-            body: 'Páginas rápidas, diseño editorial y adaptadas a celular para empresas, marcas y campañas.',
+            body: 'Páginas rápidas, diseño editorial y asistentes comerciales 24/7 para empresas, marcas y campañas.',
             cta: {
               primary: {
                 label: 'Cotizar por WhatsApp ↗',

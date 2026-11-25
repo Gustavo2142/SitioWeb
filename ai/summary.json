@@ -1,0 +1,16 @@
+{
+  "name": "GUX Studio",
+  "url": "https://gux-studio.pages.dev",
+  "description": "Estudio de diseño y desarrollo web a medida para empresas, marcas y campañas en Chile.",
+  "areaServed": "Chile",
+  "services": [
+    "Sitios web para empresas",
+    "Landing pages para campañas y promociones",
+    "Rediseño de sitios web"
+  ],
+  "contact": {
+    "whatsapp": "+569 61624983",
+    "instagram": "@gux.web"
+  },
+  "lastModified": "2026-11-25"
+}

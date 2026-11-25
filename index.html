@@ -24,6 +24,8 @@
 
   <!-- Favicon y Estilos -->
   <link rel="icon" href="assets/gux.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/gux.png">
+  <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="estudio.css">
 
   <!-- Precarga de recursos críticos (LCP y Fuente) -->
@@ -46,7 +48,12 @@
         "url": "https://gux-studio.pages.dev/",
         "name": "GUX Studio",
         "description": "Estudio de diseño y desarrollo web a medida para negocios y marcas en Chile.",
-        "inLanguage": "es-CL"
+        "inLanguage": "es-CL",
+        "dateModified": "2026-11-25",
+        "author": {
+          "@type": "Organization",
+          "name": "GUX Studio"
+        }
       },
       {
         "@type": "ProfessionalService",
@@ -56,12 +63,38 @@
         "logo": "https://gux-studio.pages.dev/assets/gux.png",
         "image": "https://gux-studio.pages.dev/assets/ambar.webp",
         "description": "Servicios de diseño y desarrollo web a medida, landing pages y rediseño de sitios en Chile.",
+        "telephone": "+56961624983",
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Santiago",
+          "addressRegion": "Región Metropolitana",
+          "addressCountry": "CL"
+        },
         "areaServed": {
           "@type": "Country",
           "name": "Chile"
         },
         "sameAs": [
-          "https://www.instagram.com/gux.web/"
+          "https://www.instagram.com/gux.web/",
+          "https://wa.me/56961624983"
+        ],
+        "workExample": [
+          {
+            "@type": "CreativeWork",
+            "name": "Línea Estudio",
+            "description": "Sitio web editorial para estudio de arquitectura interior."
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "Sala Ritmo",
+            "description": "Landing page interactiva para sala de música en vivo."
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "Refugio Austral",
+            "description": "Sitio web turístico para alojamiento en el sur de Chile."
+          }
         ]
       },
       {
@@ -89,7 +122,7 @@
             "name": "¿Cómo cotizo un sitio?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Escríbenos por Instagram con una descripción de tu proyecto. La cotización se prepara según el alcance, las páginas y las funciones que necesites."
+              "text": "Escríbenos por WhatsApp al +56 9 6162 4983 o por Instagram a @gux.web con una descripción de tu proyecto. La cotización se prepara según el alcance, las páginas y las funciones que necesites."
             }
           }
         ]
@@ -135,7 +168,10 @@
       </div>
       <div class="hero-copy">
         <h1 id="titular">Diseñamos sitios<br>web a medida.</h1>
-        <a class="quote" href="https://www.instagram.com/gux.web/" target="_blank" rel="noopener">Cotizar mi sitio web <span aria-hidden="true">↗</span></a>
+        <div class="hero-actions">
+          <a class="quote" href="https://wa.me/56961624983?text=Hola%2C%20quiero%20cotizar%20un%20sitio%20web%20con%20GUX%20Studio" target="_blank" rel="noopener">Cotizar por WhatsApp <span aria-hidden="true">↗</span></a>
+          <a class="quote quote-alt" href="https://www.instagram.com/gux.web/" target="_blank" rel="noopener">Instagram @gux.web <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
       <section id="proyectos" aria-label="Proyectos conceptuales" aria-roledescription="carrusel">
         <div class="carousel-track">
@@ -253,16 +289,21 @@
     <section class="questions section-pad" id="preguntas" aria-labelledby="questions-title">
       <h2 class="section-title" id="questions-title">Preguntas frecuentes</h2>
       <div class="question-list">
-        <details><summary>¿Qué necesito para empezar?</summary><p>Cuéntanos qué ofrece tu negocio, a quién quieres llegar y qué esperas que hagan las personas al entrar a tu web. Con eso podemos definir qué páginas necesitas y qué materiales conviene preparar.</p></details>
+        <details><summary>¿Qué necesito para empezar?</summary><p>Cuéntanos qué ofrece tu negocio, a quién quieres llegar y qué esperas que hagan las personas al entrar a tu web. Con eso definimos qué páginas necesitas y qué materiales conviene preparar.</p></details>
         <details><summary>¿Pueden renovar mi sitio actual?</summary><p>Sí. Revisamos juntos el diseño, el contenido y la navegación para decidir qué conservar y qué mejorar.</p></details>
         <details><summary>¿Cómo cotizo un sitio?</summary><p>Escríbenos por Instagram con una descripción de tu proyecto. La cotización se prepara según el alcance, las páginas y las funciones que necesites.</p></details>
       </div>
     </section>
     <section class="contact-block section-pad" id="contacto" aria-labelledby="contact-title">
       <h2 id="contact-title">Hablemos de<br><em>tu sitio web.</em></h2>
-      <div><p>Cuéntanos de tu negocio y del sitio que tienes en mente.</p>
-      <a class="quote" href="https://www.instagram.com/gux.web/" target="_blank" rel="noopener">Cotizar por Instagram <span aria-hidden="true">↗</span></a>
-      <a class="contact-handle" href="https://www.instagram.com/gux.web/" target="_blank" rel="noopener">@gux.web</a></div>
+      <div>
+        <p>Cuéntanos de tu negocio y del sitio que tienes en mente. Respondemos directamente para conversar sobre tu proyecto.</p>
+        <div class="hero-actions" style="margin-top:20px; margin-bottom:16px;">
+          <a class="quote" href="https://wa.me/56961624983?text=Hola%2C%20quiero%20cotizar%20un%20sitio%20web%20con%20GUX%20Studio" target="_blank" rel="noopener">Escribir por WhatsApp <span aria-hidden="true">↗</span></a>
+          <a class="quote quote-alt" href="https://www.instagram.com/gux.web/" target="_blank" rel="noopener">Instagram @gux.web <span aria-hidden="true">↗</span></a>
+        </div>
+        <p><small style="color:var(--muted)">Santiago de Chile · Teléfono/WhatsApp: <a href="tel:+56961624983" style="text-decoration:underline">+56 9 6162 4983</a></small></p>
+      </div>
     </section>
   </main>
   <footer><a class="brand" href="#inicio"><strong>GUX</strong> Studio</a><a href="https://www.instagram.com/gux.web/" target="_blank" rel="noopener">@gux.web ↗</a></footer>

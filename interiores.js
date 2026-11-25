@@ -132,4 +132,13 @@
   services.hidden = false;
   scheduleRotation();
   serviceObserver.observe(services);
+
+  const mobileMenu = document.querySelector('.mobile-menu');
+  if (mobileMenu) {
+    for (const link of mobileMenu.querySelectorAll('a')) {
+      link.addEventListener('click', () => {
+        mobileMenu.removeAttribute('open');
+      });
+    }
+  }
 })();

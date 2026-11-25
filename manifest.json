@@ -1,0 +1,17 @@
+{
+  "name": "GUX Studio · Diseño web a medida",
+  "short_name": "GUX Studio",
+  "description": "Sitios web a medida para negocios, marcas y campañas en Chile.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#10101b",
+  "theme_color": "#10101b",
+  "icons": [
+    {
+      "src": "assets/gux.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

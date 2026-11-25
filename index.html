@@ -34,7 +34,7 @@
   <link rel="preload" href="assets/ambar-movil.webp" as="image" type="image/webp" media="(max-width: 960px)">
 
   <!-- Scripts diferidos -->
-  <script defer src="carrusel.js"></script>
+  <script defer src="scrub-engine.js"></script>
   <script defer src="interiores.js"></script>
 
   <!-- Datos Estructurados JSON-LD (SEO + GEO Schema) -->
@@ -130,88 +130,230 @@
     ]
   }
   </script>
+  <style>
+    /* Header por encima del escenario sticky y fix de contraste sobre a { color: inherit } */
+    .site-head { z-index: 60; }
+    .sw-contained { border-bottom: 1px solid var(--border); }
+    .sw-copy__cta a.sw-btn--primary { color: #10101b; background: #f6f4ed; }
+    .sw-copy__cta a.sw-btn--primary:hover { color: #10101b; background: var(--sw-accent, #d9ef9b); }
+    .sw-copy__cta a.sw-btn--ghost { color: var(--sw-ink, #f6f4ed); }
+
+    /* Mejoras de animación y profundidad en Cómo trabajamos (#proceso) */
+    .process-steps li {
+      transition: transform .35s var(--ease);
+    }
+    .process-steps li:nth-child(1)::before { transition-delay: .05s; }
+    .process-steps li:nth-child(2)::before { transition-delay: .28s; }
+    .process-steps li:nth-child(3)::before { transition-delay: .52s; }
+
+    .process-steps .step-visual {
+      position: relative;
+      transition: border-color .35s var(--ease), box-shadow .35s var(--ease), transform .35s var(--ease);
+    }
+    .process-steps li:hover .step-visual {
+      border-color: color-mix(in srgb, var(--lime) 55%, transparent);
+      box-shadow: 0 18px 40px rgba(8, 8, 16, .48);
+      transform: translateY(-4px);
+    }
+
+    /* Etapa 01: Conversamos (indicador escribiendo + respuesta) */
+    .brief-visual { position: relative; }
+    .brief-typing {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      align-self: end;
+      padding: 8px 12px;
+      border-radius: 9px 9px 0 9px;
+      background: #2f2a42;
+      opacity: 0;
+    }
+    .brief-typing i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--lime);
+      animation: sw-dot-bounce .9s ease-in-out infinite;
+    }
+    .brief-typing i:nth-child(2) { animation-delay: .15s; }
+    .brief-typing i:nth-child(3) { animation-delay: .3s; }
+    .in-view .brief-visual div:first-child { animation: step-in .35s var(--ease) .05s both; }
+    .in-view .brief-visual .brief-typing { animation: typing-window .75s var(--ease) .25s both; }
+    .in-view .brief-visual div:last-child { animation: step-in .38s var(--ease) .85s both; }
+
+    @keyframes sw-dot-bounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: .45; }
+      40% { transform: translateY(-3px); opacity: 1; }
+    }
+    @keyframes typing-window {
+      0% { opacity: 0; transform: translateY(4px); max-height: 40px; margin-bottom: 0; }
+      15%, 78% { opacity: 1; transform: translateY(0); max-height: 40px; margin-bottom: 0; }
+      100% { opacity: 0; max-height: 0; padding-block: 0; margin: -6% 0 0; overflow: hidden; }
+    }
+
+    /* Etapa 02: Diseñamos (ensamblado magnético + pulso en CTA) */
+    .in-view .wireframe-visual .wireframe { animation: service-fade .3s var(--ease) .25s both; }
+    .in-view .wireframe-visual i:nth-child(1) { animation: wire-pop .38s var(--ease) .32s both; }
+    .in-view .wireframe-visual i:nth-child(2) { animation: wire-pop .38s var(--ease) .42s both; }
+    .in-view .wireframe-visual i:nth-child(3) { animation: wire-pop .38s var(--ease) .50s both; }
+    .in-view .wireframe-visual i:nth-child(5) { animation: wire-pop .42s var(--ease) .60s both; }
+    .in-view .wireframe-visual i:nth-child(4) { animation: wire-pop .42s var(--ease) .72s both, cta-pulse 2.4s ease-in-out 1.2s infinite; }
+    @keyframes wire-pop {
+      from { opacity: 0; transform: scale(.88) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes cta-pulse {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.25); }
+    }
+
+    /* Etapa 03: Publicamos (cross-morph + sheen + profundidad del móvil) */
+    .launch-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 30%, rgba(217, 239, 155, .18) 50%, transparent 70%);
+      transform: translateX(-120%);
+    }
+    .in-view .launch-visual::after {
+      animation: launch-sheen 1.1s var(--ease) .95s 1;
+    }
+    .in-view .launch-draft { animation: draft-out .55s ease-out .45s both; }
+    .in-view .launch-desktop { animation: step-in .45s var(--ease) .62s both; }
+    .in-view .launch-phone {
+      animation: phone-enter .48s var(--ease) .82s both;
+      transition: transform .35s var(--ease);
+    }
+    .process-steps li:hover .launch-phone {
+      transform: translate3d(-4px, -6px, 0) scale(1.03);
+    }
+    @keyframes phone-enter {
+      from { opacity: 0; transform: translateY(14px) scale(.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes launch-sheen {
+      from { transform: translateX(-120%); }
+      to { transform: translateX(120%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .brief-typing { display: none; }
+      .process-steps li:hover .step-visual,
+      .process-steps li:hover .launch-phone { transform: none; }
+      .in-view .launch-visual::after { animation: none; }
+    }
+
+    /* Mejoras visuales en Servicios (#servicios) */
+    .service-tabs button span {
+      display: inline-block;
+      transition: transform .22s var(--ease);
+    }
+    .service-tabs button:hover span,
+    .service-tabs button[aria-selected="true"] span {
+      transform: translate(3px, -3px);
+    }
+    .service-tabs button[aria-selected="true"] {
+      box-shadow: inset 3px 0 var(--lime), 0 0 24px rgba(217, 239, 155, .07);
+    }
+    .service-panels .service-preview,
+    .service-panels .comparison {
+      animation: service-deck-in .42s var(--ease) both;
+      box-shadow: 0 20px 44px rgba(8, 8, 16, .42);
+    }
+    .comparison .service-preview {
+      animation: none;
+      box-shadow: none;
+    }
+    @keyframes service-deck-in {
+      from { opacity: 0; transform: translateY(10px) scale(1.02); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .comparison:not(.is-interacted) .comparison-divider span {
+      animation: handle-pulse 2.2s ease-in-out infinite;
+    }
+    @keyframes handle-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(217, 239, 155, .48); }
+      60% { box-shadow: 0 0 0 10px rgba(217, 239, 155, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .service-tabs button span { transition: none; }
+      .service-panels .service-preview,
+      .service-panels .comparison { animation: none; }
+      .comparison:not(.is-interacted) .comparison-divider span { animation: none; }
+    }
+
+    /* Encuadre móvil: escena 1 en 50dvh (ambar-movil) y escenas 2-4 en 16:9 completo sin recorte */
+    @media (max-width: 860px) {
+      .sw-scene {
+        height: 50vh;
+        height: 50dvh;
+        bottom: auto;
+      }
+      .sw-scene:not(:first-child) {
+        top: 13vh;
+        top: 13dvh;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        bottom: auto;
+      }
+      .sw-scene::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        background: linear-gradient(180deg, rgba(16, 16, 27, .42) 0%, transparent 25%, rgba(16, 16, 27, .78) 82%, #10101b 100%);
+      }
+      .sw-scene__video, .sw-scene__still { object-position: center center; }
+      .sw-scene:first-child .sw-scene__video, .sw-scene:first-child .sw-scene__still { object-position: 82% center; }
+      .sw-copylayer::before {
+        height: 62%;
+        background: linear-gradient(0deg, #10101b 58%, rgba(16, 16, 27, .85) 80%, transparent 100%);
+      }
+      .sw-copy {
+        bottom: calc(clamp(46px, 8dvh, 74px) + env(safe-area-inset-bottom));
+      }
+      .sw-copy:not(:first-child) {
+        top: calc(13vh + 56.25vw + 14px);
+        top: calc(13dvh + 56.25vw + 14px);
+        bottom: auto;
+      }
+      .sw-mockup { display: none; }
+    }
+
+    footer { flex-wrap: wrap; }
+    .footer-legal { color: var(--muted); font-size: 13px; }
+  </style>
 </head>
 <body>
-  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <a class="skip" href="#servicios">Saltar al contenido</a>
   <header class="site-head">
     <a class="brand" href="#inicio" aria-label="GUX Studio, inicio"><strong>GUX</strong> Studio</a>
     <nav aria-label="Navegación principal">
-      <a href="#proyectos">Proyectos</a><a href="#servicios">Servicios</a>
+      <a href="#proyectos" id="nav-proyectos">Proyectos</a><a href="#servicios">Servicios</a>
       <a href="#proceso">Cómo trabajamos</a><a href="#contacto">Contacto ↗</a>
     </nav>
     <details class="mobile-menu">
       <summary>Menú</summary>
       <nav aria-label="Navegación móvil">
-        <a href="#proyectos">Proyectos</a><a href="#servicios">Servicios</a>
+        <a href="#proyectos" id="nav-proyectos-m">Proyectos</a><a href="#servicios">Servicios</a>
         <a href="#proceso">Cómo trabajamos</a><a href="#contacto">Contacto ↗</a>
       </nav>
     </details>
   </header>
+
   <main id="contenido">
-    <section class="opening" id="inicio" aria-labelledby="titular">
-      <div class="scenes" aria-hidden="true">
-        <div class="scene is-active">
-          <picture>
-            <source media="(max-width: 960px)" srcset="assets/ambar-movil.webp">
-            <img src="assets/ambar.webp" alt="" width="1672" height="941" fetchpriority="high">
-          </picture>
-          <video data-src="assets/ambar.mp4" muted playsinline loop preload="none" disablepictureinpicture></video>
-        </div>
-        <div class="scene">
-          <img data-src="assets/papel.webp" alt="" width="1672" height="941" decoding="async">
-          <video data-src="assets/papel.mp4" muted playsinline loop preload="none" disablepictureinpicture></video>
-        </div>
-        <div class="scene">
-          <img data-src="assets/cobalto.webp" alt="" width="1672" height="941" decoding="async">
-          <video data-src="assets/cobalto.mp4" muted playsinline loop preload="none" disablepictureinpicture></video>
-        </div>
+    <section id="inicio" aria-label="Apertura y portafolio interactivo">
+      <div id="world"></div>
+      <div hidden aria-hidden="true">
+        <article class="project linea"><div class="project-art"><img src="assets/estudio.webp" alt="" width="1344" height="752"><div class="project-top"><strong>Línea Estudio</strong><span>Estudio · Proyectos · Contacto</span></div><div class="project-copy"><small>Arquitectura interior</small><p>La forma<br>de habitar.</p><span>Conoce el estudio ↗</span></div></div></article>
+        <article class="project ritmo"><div class="project-art"><img src="assets/ritmo.webp" alt="" width="1344" height="752"><div class="project-top"><strong>Sala Ritmo</strong><span>Agenda · La sala</span></div><div class="project-copy"><small>Música en vivo</small><p>Suena<br>la noche.</p><span>Ver programación ↗</span></div></div></article>
+        <article class="project austral"><div class="project-art"><img src="assets/austral.webp" alt="" width="1344" height="752"><div class="project-top"><strong>Refugio Austral</strong><span>El refugio · Consultas</span></div><div class="project-copy"><small>Sur de Chile</small><p>A orillas<br>del bosque.</p><span>Consultar disponibilidad ↗</span></div></div></article>
       </div>
-      <div class="hero-copy">
-        <h1 id="titular">Diseñamos sitios<br>web a medida.</h1>
-        <div class="hero-actions">
-          <a class="quote" href="https://wa.me/56961624983?text=Hola%2C%20quiero%20cotizar%20un%20sitio%20web%20con%20GUX%20Studio" target="_blank" rel="noopener">Cotizar por WhatsApp <span aria-hidden="true">↗</span></a>
-          <a class="quote quote-alt" href="https://www.instagram.com/gux.web/" target="_blank" rel="noopener">Instagram @gux.web <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <section id="proyectos" aria-label="Proyectos conceptuales" aria-roledescription="carrusel">
-        <div class="carousel-track">
-          <article class="project linea" data-slot="center" data-name="Línea Estudio" data-kind="Sitio de arquitectura" data-detail="Una portada para un estudio de arquitectura interior. La composición editorial le da protagonismo a sus proyectos y deja a mano el próximo paso para conocer el estudio.">
-            <div class="project-art">
-              <img src="assets/estudio.webp" alt="Diseño web editorial para Línea Estudio de arquitectura interior" width="1344" height="752">
-              <div class="project-top"><strong>Línea Estudio</strong><span>Estudio · Proyectos · Contacto</span></div>
-              <div class="project-copy"><small>Arquitectura interior</small><p>La forma<br>de habitar.</p><span>Conoce el estudio ↗</span></div>
-            </div>
-            <button class="card-action" type="button" aria-label="Abrir proyecto Línea Estudio" hidden></button>
-          </article>
-          <article class="project ritmo" data-slot="right" data-name="Sala Ritmo" data-kind="Landing de música en vivo" data-detail="Una landing para un espacio de música en vivo. La fotografía y la tipografía recrean el ambiente de la sala, con la programación como acción principal.">
-            <div class="project-art">
-              <img src="assets/ritmo.webp" alt="Diseño de landing page interactiva para Sala Ritmo de música en vivo" width="1344" height="752">
-              <div class="project-top"><strong>Sala Ritmo</strong><span>Agenda · La sala</span></div>
-              <div class="project-copy"><small>Música en vivo</small><p>Suena<br>la noche.</p><span>Ver programación ↗</span></div>
-            </div>
-            <button class="card-action" type="button" aria-label="Abrir proyecto Sala Ritmo" hidden></button>
-          </article>
-          <article class="project austral" data-slot="left" data-name="Refugio Austral" data-kind="Sitio de turismo" data-detail="Una portada para un alojamiento en el sur. El paisaje presenta la experiencia y la consulta de disponibilidad queda visible desde el primer vistazo.">
-            <div class="project-art">
-              <img src="assets/austral.webp" alt="Diseño de sitio web turístico para Refugio Austral en el sur de Chile" width="1344" height="752">
-              <div class="project-top"><strong>Refugio Austral</strong><span>El refugio · Consultas</span></div>
-              <div class="project-copy"><small>Sur de Chile</small><p>A orillas<br>del bosque.</p><span>Consultar disponibilidad ↗</span></div>
-            </div>
-            <button class="card-action" type="button" aria-label="Abrir proyecto Refugio Austral" hidden></button>
-          </article>
-        </div>
-        <div class="project-info">
-          <div><h2 id="project-name">Línea Estudio</h2><p>Proyecto conceptual <span aria-hidden="true">/</span> <span id="project-kind">Sitio de arquitectura</span></p></div>
-          <div class="carousel-controls" hidden>
-            <span id="project-count" aria-hidden="true">01 / 03</span>
-            <button type="button" data-step="-1" aria-label="Proyecto anterior">←</button>
-            <button type="button" id="rotation" aria-label="Pausar carrusel"><span aria-hidden="true">Ⅱ</span></button>
-            <button type="button" data-step="1" aria-label="Proyecto siguiente">→</button>
-          </div>
-        </div>
-        <p id="project-status" class="visually-hidden" role="status"></p>
-      </section>
     </section>
+
     <section class="services section-pad" id="servicios" aria-labelledby="services-title">
       <div class="services-heading">
         <h2 id="services-title" class="section-title">Servicios</h2>
@@ -225,9 +367,9 @@
       <div class="services-interactive" hidden>
         <div class="service-navigation">
           <div class="service-tabs" role="tablist" aria-label="Tipos de sitio web" aria-orientation="vertical">
-          <button type="button" role="tab" id="tab-empresa" aria-controls="panel-empresa" aria-selected="true">Sitios para empresas <span aria-hidden="true">↗</span></button>
-          <button type="button" role="tab" id="tab-campana" aria-controls="panel-campana" aria-selected="false" tabindex="-1">Landing pages <span aria-hidden="true">↗</span></button>
-          <button type="button" role="tab" id="tab-rediseno" aria-controls="panel-rediseno" aria-selected="false" tabindex="-1">Rediseño web <span aria-hidden="true">↗</span></button>
+            <button type="button" role="tab" id="tab-empresa" aria-controls="panel-empresa" aria-selected="true">Sitios para empresas <span aria-hidden="true">↗</span></button>
+            <button type="button" role="tab" id="tab-campana" aria-controls="panel-campana" aria-selected="false" tabindex="-1">Landing pages <span aria-hidden="true">↗</span></button>
+            <button type="button" role="tab" id="tab-rediseno" aria-controls="panel-rediseno" aria-selected="false" tabindex="-1">Rediseño web · Antes y después <span aria-hidden="true">↗</span></button>
           </div>
           <button type="button" class="service-rotation" aria-label="Pausar rotación de servicios"><span aria-hidden="true">Ⅱ</span> <span>Pausar</span></button>
         </div>
@@ -261,11 +403,12 @@
         </div>
       </div>
     </section>
+
     <section class="process section-pad" id="proceso" aria-labelledby="process-title">
       <h2 id="process-title" class="section-title">Cómo trabajamos</h2>
       <ol class="process-steps">
         <li>
-          <div class="step-visual brief-visual" aria-hidden="true"><div>¿Qué quieres que logre tu sitio?</div><div>Que mis clientes puedan cotizar.</div></div>
+          <div class="step-visual brief-visual" aria-hidden="true"><div>¿Qué quieres que logre tu sitio?</div><span class="brief-typing"><i></i><i></i><i></i></span><div>Que mis clientes puedan cotizar.</div></div>
           <h3>Conversamos</h3><p>Nos cuentas qué haces, a quién quieres llegar y qué necesitas que las personas puedan hacer en tu sitio.</p>
         </li>
         <li>
@@ -286,14 +429,16 @@
         </li>
       </ol>
     </section>
+
     <section class="questions section-pad" id="preguntas" aria-labelledby="questions-title">
       <h2 class="section-title" id="questions-title">Preguntas frecuentes</h2>
       <div class="question-list">
-        <details><summary>¿Qué necesito para empezar?</summary><p>Cuéntanos qué ofrece tu negocio, a quién quieres llegar y qué esperas que hagan las personas al entrar a tu web. Con eso definimos qué páginas necesitas y qué materiales conviene preparar.</p></details>
+        <details><summary>¿Qué necesito para empezar?</summary><p>Cuéntanos qué ofrece tu negocio, a quién quieres llegar y qué esperas que hagan las personas al entrar a tu web. Con eso podemos definir qué páginas necesitas y qué materiales conviene preparar.</p></details>
         <details><summary>¿Pueden renovar mi sitio actual?</summary><p>Sí. Revisamos juntos el diseño, el contenido y la navegación para decidir qué conservar y qué mejorar.</p></details>
-        <details><summary>¿Cómo cotizo un sitio?</summary><p>Escríbenos por Instagram con una descripción de tu proyecto. La cotización se prepara según el alcance, las páginas y las funciones que necesites.</p></details>
+        <details><summary>¿Cómo cotizo un sitio?</summary><p>Escríbenos por WhatsApp al +56 9 6162 4983 o por Instagram a @gux.web con una descripción de tu proyecto. La cotización se prepara según el alcance, las páginas y las funciones que necesites.</p></details>
       </div>
     </section>
+
     <section class="contact-block section-pad" id="contacto" aria-labelledby="contact-title">
       <h2 id="contact-title">Hablemos de<br><em>tu sitio web.</em></h2>
       <div>
@@ -306,11 +451,151 @@
       </div>
     </section>
   </main>
-  <footer><a class="brand" href="#inicio"><strong>GUX</strong> Studio</a><a href="https://www.instagram.com/gux.web/" target="_blank" rel="noopener">@gux.web ↗</a></footer>
-  <dialog id="project-dialog" aria-labelledby="dialog-name">
-    <div class="dialog-head"><h2 id="dialog-name"></h2><form method="dialog"><button type="submit" aria-label="Cerrar proyecto">×</button></form></div>
-    <div id="dialog-preview"></div>
-    <p id="dialog-detail"></p>
-  </dialog>
+
+  <footer><a class="brand" href="#inicio"><strong>GUX</strong> Studio</a><small class="footer-legal">© 2026 GUX Studio · Todos los derechos reservados.</small><a href="https://www.instagram.com/gux.web/" target="_blank" rel="noopener">@gux.web ↗</a></footer>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const world = mountScrollWorld(document.getElementById('world'), {
+        contained: true,
+        topbar: false,
+        hint: 'desliza para ver el portafolio',
+        diveScroll: 1.25,
+        crossfade: 0.18,
+        sections: [
+          {
+            id: 'estudio',
+            label: 'Estudio',
+            still: 'assets/ambar.webp',
+            stillMobile: 'assets/ambar-movil.webp',
+            clip: 'assets/ambar.mp4',
+            accent: '#d9ef9b',
+            scroll: 1.35,
+            linger: 0.4,
+            eyebrow: 'Diseño y desarrollo web · Chile',
+            title: 'Diseñamos sitios web a medida.',
+            body: 'Páginas rápidas, diseño editorial y adaptadas a celular para empresas, marcas y campañas.',
+            cta: {
+              primary: {
+                label: 'Cotizar por WhatsApp ↗',
+                href: 'https://wa.me/56961624983?text=Hola%2C%20quiero%20cotizar%20un%20sitio%20web%20con%20GUX%20Studio',
+                external: true
+              },
+              secondary: {
+                label: 'Explorar portafolio ↓',
+                href: '#proyectos',
+                jump: 1
+              }
+            }
+          },
+          {
+            id: 'linea-estudio',
+            label: '01 · Línea Estudio',
+            still: 'assets/estudio.webp',
+            clip: 'assets/papel.mp4',
+            accent: '#e3c38d',
+            scroll: 1.25,
+            linger: 0.45,
+            eyebrow: 'Portafolio · Proyecto 01 / 03 · Arquitectura',
+            title: 'Línea Estudio.',
+            body: 'La forma de habitar. Composición editorial que da protagonismo a sus obras y deja a mano el próximo paso.',
+            tags: ['Arquitectura interior', 'Portafolio editorial', 'Desktop + Móvil'],
+            mockup: {
+              img: 'assets/estudio.webp',
+              badge: 'Portafolio · Sitio web',
+              title: 'Línea Estudio',
+              meta: 'Estudio de arquitectura'
+            }
+          },
+          {
+            id: 'sala-ritmo',
+            label: '02 · Sala Ritmo',
+            still: 'assets/ritmo.webp',
+            clip: 'assets/cobalto.mp4',
+            accent: '#7aa7ff',
+            scroll: 1.25,
+            linger: 0.45,
+            eyebrow: 'Portafolio · Proyecto 02 / 03 · Música en vivo',
+            title: 'Sala Ritmo.',
+            body: 'Suena la noche. Fotografía y tipografía recrean el ambiente de la sala con la programación como acción principal.',
+            tags: ['Música en vivo', 'Landing de campaña', 'Agenda interactiva'],
+            mockup: {
+              img: 'assets/ritmo.webp',
+              badge: 'Portafolio · Landing page',
+              title: 'Sala Ritmo',
+              meta: 'Sala de música en vivo'
+            }
+          },
+          {
+            id: 'refugio-austral',
+            label: '03 · Refugio Austral',
+            still: 'assets/austral.webp',
+            clip: 'assets/ambar.mp4',
+            accent: '#88c9a1',
+            scroll: 1.25,
+            linger: 0.45,
+            eyebrow: 'Portafolio · Proyecto 03 / 03 · Turismo',
+            title: 'Refugio Austral.',
+            body: 'A orillas del bosque. El paisaje presenta la experiencia en el sur de Chile con consulta de disponibilidad inmediata.',
+            tags: ['Sur de Chile', 'Reservas directas', 'Carga rápida'],
+            mockup: {
+              img: 'assets/austral.webp',
+              badge: 'Portafolio · Sitio turístico',
+              title: 'Refugio Austral',
+              meta: 'Alojamiento en el sur'
+            }
+          }
+        ],
+        connectors: []
+      });
+
+      ['nav-proyectos', 'nav-proyectos-m'].forEach(id => {
+        const link = document.getElementById(id);
+        if (link && world) {
+          link.addEventListener('click', e => {
+            e.preventDefault();
+            world.jumpTo(1);
+          });
+        }
+      });
+
+      // Barrido sutil la primera vez que se abre Rediseño web · Antes y después
+      const panelRediseno = document.getElementById('panel-rediseno');
+      const comparison = panelRediseno && panelRediseno.querySelector('.comparison');
+      const slider = panelRediseno && panelRediseno.querySelector('.comparison-control input');
+      if (panelRediseno && comparison && slider && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let swept = false;
+        let sweepRaf = null;
+        const stopDemo = () => {
+          comparison.classList.add('is-interacted');
+          if (sweepRaf) { cancelAnimationFrame(sweepRaf); sweepRaf = null; }
+        };
+        comparison.addEventListener('pointerdown', stopDemo, { once: true });
+        slider.addEventListener('input', stopDemo, { once: true });
+
+        const obs = new MutationObserver(() => {
+          if (swept || panelRediseno.hidden) return;
+          swept = true;
+          obs.disconnect();
+          const t0 = performance.now();
+          const dur = 1150;
+          function step(now) {
+            if (comparison.classList.contains('is-interacted')) return;
+            const p = Math.min(1, (now - t0) / dur);
+            const val = Math.round(50 + Math.sin(p * Math.PI * 2) * 14 * (1 - p * 0.35));
+            comparison.style.setProperty('--split', val + '%');
+            slider.value = val;
+            if (p < 1) sweepRaf = requestAnimationFrame(step);
+            else {
+              comparison.style.setProperty('--split', '50%');
+              slider.value = 50;
+            }
+          }
+          sweepRaf = requestAnimationFrame(step);
+        });
+        obs.observe(panelRediseno, { attributes: true, attributeFilter: ['hidden'] });
+      }
+    });
+  </script>
 </body>
 </html>

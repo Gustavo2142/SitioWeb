@@ -4,7 +4,7 @@
   const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
   const rotation = services.querySelector('.service-rotation');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const duration = 7000;
+  const duration = 4500;
   let selectedIndex = 0;
   let autoplay = !reducedMotion.matches;
   let inView = false;

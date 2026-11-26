@@ -1,12 +1,13 @@
 # GUX Studio
 
-> GUX Studio diseña y desarrolla sitios web a medida para negocios, marcas y campañas en Chile.
+> GUX Studio diseña y desarrolla sitios web a medida y asistentes comerciales 24/7 para negocios, marcas y campañas en Chile.
 
 ## Servicios
 
-- [Sitios web para empresas](https://gux-studio.pages.dev/#servicios): Presencia digital completa para presentar servicios y captar cotizaciones de clientes.
-- [Landing pages para campañas](https://gux-studio.pages.dev/#servicios): Páginas dedicadas a ofertas o anuncios con alta tasa de conversión.
+- [Sitios web para empresas](https://gux-studio.pages.dev/#servicios): Presencia digital completa para presentar servicios, proyectos y captar cotizaciones de clientes.
+- [Landing pages para campañas](https://gux-studio.pages.dev/#servicios): Páginas dedicadas a ofertas o anuncios con enfoque directo en conversión.
 - [Rediseño web](https://gux-studio.pages.dev/#servicios): Modernización de navegación, rendimiento y adaptación móvil de sitios existentes.
+- [Asistente Comercial 24/7 (WhatsApp e Instagram)](https://gux-studio.pages.dev/#servicios): Atención automática con IA las 24 horas, calificación de clientes y derivación lista para cerrar ventas.
 
 ## Portafolio y Conceptos
 
@@ -16,5 +17,7 @@
 
 ## Contacto
 
+- WhatsApp: [+56 9 6162 4983](https://wa.me/56961624983)
 - Instagram: [@gux.web](https://www.instagram.com/gux.web/)
+- Correo: guxstudio.chile@gmail.com
 - Cobertura: Todo Chile.

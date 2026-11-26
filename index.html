@@ -49,7 +49,7 @@
         "name": "GUX Studio",
         "description": "Estudio de diseño y desarrollo web a medida para negocios y marcas en Chile.",
         "inLanguage": "es-CL",
-        "dateModified": "2026-11-25",
+        "dateModified": "2026-11-26",
         "author": {
           "@type": "Organization",
           "name": "GUX Studio"
@@ -62,7 +62,7 @@
         "url": "https://gux-studio.pages.dev/",
         "logo": "https://gux-studio.pages.dev/assets/gux.png",
         "image": "https://gux-studio.pages.dev/assets/ambar.webp",
-        "description": "Servicios de diseño y desarrollo web a medida, landing pages y rediseño de sitios en Chile.",
+        "description": "Servicios de diseño y desarrollo web a medida, landing pages, rediseño de sitios y asistentes comerciales 24/7 para WhatsApp e Instagram en Chile.",
         "telephone": "+56961624983",
         "email": "guxstudio.chile@gmail.com",
         "priceRange": "$$",
@@ -80,6 +80,16 @@
           "https://www.instagram.com/gux.web/",
           "https://wa.me/56961624983"
         ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Servicios de GUX Studio",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sitios web para empresas" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Landing pages para campañas" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Rediseño web" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Asistente Comercial 24/7 para WhatsApp e Instagram" } }
+          ]
+        },
         "workExample": [
           {
             "@type": "CreativeWork",
@@ -132,6 +142,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Se conecta a tu WhatsApp e Instagram para responder en segundos con la información real de tu negocio, calificar qué necesita cada cliente y enviarte un resumen listo para cerrar la venta."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cuánto demora un proyecto y qué incluye?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Una landing page suele estar lista desde 1 semana y un sitio corporativo entre 2 y 3 semanas según el alcance. Todos incluyen diseño a medida, adaptación móvil, certificado SSL (HTTPS), optimización de velocidad y SEO técnico base."
             }
           }
         ]
@@ -701,6 +719,186 @@
 
     footer { flex-wrap: wrap; }
     .footer-legal { color: var(--muted); font-size: 13px; }
+
+    /* Chat en vivo integrado (Fase 4: botón en Servicios + burbuja flotante) */
+    .assistant-panel-cta {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .assistant-try-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--lime);
+      color: #14170c;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .assistant-try-btn:hover { background: #e9f8bb; transform: translateY(-1px); }
+    .gux-fab {
+      position: fixed;
+      right: clamp(16px, 2.4vw, 28px);
+      bottom: calc(clamp(16px, 2.4vw, 28px) + env(safe-area-inset-bottom));
+      z-index: 80;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(217, 239, 155, .42);
+      background: rgba(20, 19, 32, .92);
+      backdrop-filter: blur(12px);
+      color: var(--paper);
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 32px rgba(5, 5, 12, .55);
+      transition: transform .2s var(--ease), border-color .2s ease, background .2s ease;
+    }
+    .gux-fab:hover { transform: translateY(-2px); border-color: var(--lime); background: #1e1d30; }
+    .gux-fab i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 0 4px rgba(74, 222, 128, .22);
+    }
+    .gux-drawer {
+      position: fixed;
+      right: clamp(12px, 2.4vw, 28px);
+      bottom: calc(clamp(12px, 2.4vw, 28px) + env(safe-area-inset-bottom));
+      z-index: 90;
+      width: min(390px, calc(100vw - 24px));
+      height: min(560px, calc(100dvh - 32px));
+      display: flex;
+      flex-direction: column;
+      background: #151423;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(4, 4, 10, .72);
+      overflow: hidden;
+    }
+    .gux-drawer-head {
+      padding: 14px 16px;
+      background: #1c1b2e;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .gux-drawer-title { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 650; }
+    .gux-drawer-title i { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 3px rgba(74, 222, 128, .22); }
+    .gux-drawer-sub { font-size: 11.5px; color: var(--muted); font-weight: 400; }
+    .gux-drawer-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, .06);
+      color: var(--paper);
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+    }
+    .gux-drawer-msgs {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .gux-msg {
+      max-width: 84%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .gux-msg.is-bot {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-bottom-left-radius: 4px;
+    }
+    .gux-msg.is-user {
+      align-self: flex-end;
+      background: #232a17;
+      border: 1px solid rgba(217, 239, 155, .32);
+      border-bottom-right-radius: 4px;
+    }
+    .gux-msg.is-typing { display: inline-flex; gap: 5px; padding: 12px 14px; }
+    .gux-msg.is-typing b {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--lime);
+      animation: sw-dot-bounce .9s ease-in-out infinite;
+    }
+    .gux-msg.is-typing b:nth-child(2) { animation-delay: .15s; }
+    .gux-msg.is-typing b:nth-child(3) { animation-delay: .3s; }
+    .gux-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0 14px 10px;
+    }
+    .gux-chip {
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .gux-chip:hover { color: var(--lime); border-color: rgba(217, 239, 155, .45); }
+    .gux-drawer-form {
+      padding: 10px 12px 12px;
+      border-top: 1px solid var(--border);
+      background: #1c1b2e;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .gux-drawer-row { display: flex; gap: 8px; }
+    .gux-drawer-input {
+      flex: 1;
+      min-width: 0;
+      background: #10101b;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--paper);
+      font-size: 13.5px;
+      outline: none;
+    }
+    .gux-drawer-input:focus { border-color: var(--lime); }
+    .gux-drawer-send {
+      border: 0;
+      border-radius: 10px;
+      padding: 0 14px;
+      background: var(--lime);
+      color: #14170c;
+      font-weight: 650;
+      font-size: 13px;
+    }
+    .gux-drawer-send:disabled { opacity: .5; cursor: not-allowed; }
+    .gux-drawer-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .gux-drawer-wa a { color: var(--lime); text-decoration: underline; text-underline-offset: 3px; }
   </style>
 </head>
 <body>
@@ -855,6 +1053,9 @@
               </div>
             </div>
             <p>Responde consultas al instante en WhatsApp e Instagram las 24 horas, agenda horas automáticamente y te envía los datos listos.</p>
+            <div class="assistant-panel-cta">
+              <button type="button" class="assistant-try-btn" data-open-chat>Probar asistente en vivo ↗</button>
+            </div>
           </section>
         </div>
       </div>
@@ -893,6 +1094,7 @@
         <details><summary>¿Pueden renovar mi sitio actual?</summary><p>Sí. Revisamos juntos el diseño, el contenido y la navegación para decidir qué conservar y qué mejorar.</p></details>
         <details><summary>¿Cómo cotizo un sitio?</summary><p>Escríbenos por WhatsApp al +56 9 6162 4983 o por Instagram a @gux.web con una descripción de tu proyecto. La cotización se prepara según el alcance, las páginas y las funciones que necesites.</p></details>
         <details><summary>¿Cómo funciona el asistente comercial 24/7?</summary><p>Se conecta a tu WhatsApp e Instagram para responder en segundos con la información real de tu negocio, calificar qué necesita cada cliente y enviarte un resumen listo para cerrar la venta.</p></details>
+        <details><summary>¿Cuánto demora un proyecto y qué incluye?</summary><p>Una landing page suele estar lista desde 1 semana y un sitio corporativo entre 2 y 3 semanas según el alcance. Todos incluyen diseño a medida, adaptación móvil, certificado SSL (HTTPS), optimización de velocidad y SEO técnico base.</p></details>
       </div>
     </section>
 
@@ -910,6 +1112,33 @@
   </main>
 
   <footer><a class="brand" href="#inicio"><strong>GUX</strong> Studio</a><small class="footer-legal">© 2026 GUX Studio · Todos los derechos reservados.</small><a href="https://www.instagram.com/gux.web/" target="_blank" rel="noopener">@gux.web ↗</a></footer>
+
+  <button id="gux-chat-fab" class="gux-fab" type="button" aria-label="Probar asistente IA de GUX Studio"><i></i><span>Chatea con GUX IA</span></button>
+  <aside id="gux-chat-drawer" class="gux-drawer" role="dialog" aria-label="Asistente Comercial GUX Studio" hidden>
+    <div class="gux-drawer-head">
+      <div class="gux-drawer-title">
+        <i></i>
+        <div><div>Asistente GUX 24/7</div><div class="gux-drawer-sub">Demo real con IA · Respuesta al instante</div></div>
+      </div>
+      <button id="gux-chat-close" class="gux-drawer-close" type="button" aria-label="Cerrar chat">✕</button>
+    </div>
+    <div id="gux-chat-msgs" class="gux-drawer-msgs"></div>
+    <div id="gux-chat-chips" class="gux-chips">
+      <button class="gux-chip" type="button" data-prompt="Hola, quiero cotizar un sitio web para mi empresa">Cotizar sitio web</button>
+      <button class="gux-chip" type="button" data-prompt="Necesito una landing page para campañas">Landing campañas</button>
+      <button class="gux-chip" type="button" data-prompt="¿Cómo funciona el asistente 24/7 para WhatsApp e Instagram?">Info Asistente 24/7</button>
+    </div>
+    <form id="gux-chat-form" class="gux-drawer-form">
+      <div class="gux-drawer-row">
+        <input id="gux-chat-input" class="gux-drawer-input" type="text" maxlength="600" placeholder="Cuéntame sobre tu proyecto..." autocomplete="off" required>
+        <button id="gux-chat-send" class="gux-drawer-send" type="submit">Enviar</button>
+      </div>
+      <div class="gux-drawer-wa">
+        <span>¿Prefieres hablar directo?</span>
+        <a href="https://wa.me/56961624983?text=Hola%2C%20vengo%20desde%20el%20asistente%20web%20de%20GUX%20Studio" target="_blank" rel="noopener">Seguir en WhatsApp ↗</a>
+      </div>
+    </form>
+  </aside>
 
   <script>
     window.addEventListener('DOMContentLoaded', () => {
@@ -1011,9 +1240,107 @@
         if (link && world) {
           link.addEventListener('click', e => {
             e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
             world.jumpTo(1);
           });
         }
+      });
+
+      const handleProyectosHash = () => {
+        if (window.location.hash === '#proyectos' && world) {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+          world.jumpTo(1);
+        }
+      };
+      handleProyectosHash();
+      window.addEventListener('hashchange', handleProyectosHash);
+
+      // Chat en vivo integrado (Fase 4 conectado al Worker gux-asistente)
+      const CHAT_API = 'https://gux-asistente.gu-urbina.workers.dev/api/chat';
+      const fab = document.getElementById('gux-chat-fab');
+      const drawer = document.getElementById('gux-chat-drawer');
+      const closeBtn = document.getElementById('gux-chat-close');
+      const msgsBox = document.getElementById('gux-chat-msgs');
+      const chipsBox = document.getElementById('gux-chat-chips');
+      const chatForm = document.getElementById('gux-chat-form');
+      const chatInput = document.getElementById('gux-chat-input');
+      const chatSend = document.getElementById('gux-chat-send');
+
+      let webSessionId = sessionStorage.getItem('gux_web_sid');
+      if (!webSessionId) {
+        webSessionId = 'web-' + Math.random().toString(36).slice(2, 10);
+        sessionStorage.setItem('gux_web_sid', webSessionId);
+      }
+      let chatBooted = false;
+
+      function appendChatBubble(role, text) {
+        const div = document.createElement('div');
+        div.className = `gux-msg ${role === 'user' ? 'is-user' : 'is-bot'}`;
+        div.textContent = text;
+        msgsBox.appendChild(div);
+        msgsBox.scrollTop = msgsBox.scrollHeight;
+      }
+
+      function openChatDrawer() {
+        drawer.hidden = false;
+        fab.hidden = true;
+        if (!chatBooted) {
+          chatBooted = true;
+          appendChatBubble('bot', '¡Hola! Soy el asistente de GUX Studio. Cuéntame qué negocio tienes y qué sitio o automatización te gustaría cotizar.');
+        }
+        chatInput.focus();
+      }
+
+      function closeChatDrawer() {
+        drawer.hidden = true;
+        fab.hidden = false;
+      }
+
+      fab?.addEventListener('click', openChatDrawer);
+      closeBtn?.addEventListener('click', closeChatDrawer);
+      document.querySelectorAll('[data-open-chat]').forEach(btn => btn.addEventListener('click', openChatDrawer));
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && drawer && !drawer.hidden) closeChatDrawer();
+      });
+
+      async function sendWebChat(text) {
+        const clean = text.trim();
+        if (!clean) return;
+        chipsBox.hidden = true;
+        appendChatBubble('user', clean);
+        chatInput.value = '';
+        chatSend.disabled = true;
+
+        const typing = document.createElement('div');
+        typing.className = 'gux-msg is-bot is-typing';
+        typing.innerHTML = '<b></b><b></b><b></b>';
+        msgsBox.appendChild(typing);
+        msgsBox.scrollTop = msgsBox.scrollHeight;
+
+        try {
+          const res = await fetch(CHAT_API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ sessionId: webSessionId, message: clean })
+          });
+          const data = await res.json();
+          typing.remove();
+          appendChatBubble('bot', data.reply || 'Gracias por escribir. Si quieres avanzar directo, escríbenos por WhatsApp al +56 9 6162 4983.');
+        } catch {
+          typing.remove();
+          appendChatBubble('bot', 'Hubo un problema de conexión. Puedes escribirnos directo por WhatsApp al +56 9 6162 4983.');
+        } finally {
+          chatSend.disabled = false;
+          chatInput.focus();
+        }
+      }
+
+      chipsBox?.querySelectorAll('.gux-chip').forEach(chip => {
+        chip.addEventListener('click', () => sendWebChat(chip.dataset.prompt || chip.textContent));
+      });
+      chatForm?.addEventListener('submit', e => {
+        e.preventDefault();
+        sendWebChat(chatInput.value);
       });
 
       // Barrido sutil la primera vez que se abre Rediseño web · Antes y después

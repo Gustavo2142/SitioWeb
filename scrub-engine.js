@@ -94,13 +94,14 @@ function mountScrollWorld(container, config) {
     nodes.forEach(n => container.appendChild(n));
   }
 
-  SEGMENTS.forEach(s => {
+  SEGMENTS.forEach((s, idx) => {
     const scene = el('div', 'sw-scene');
     scene.style.setProperty('--sw-accent', s.accent || '');
     const img = el('img', 'sw-scene__still');
     img.alt = '';
     img.decoding = 'async';
-    img.loading = 'lazy';
+    img.loading = idx === 0 ? 'eager' : 'lazy';
+    if (idx === 0) img.fetchPriority = 'high';
     const poster = (isMobile() && s.stillM) ? s.stillM : s.still;
     if (poster) img.src = poster;
     scene.appendChild(img);
@@ -117,11 +118,12 @@ function mountScrollWorld(container, config) {
     if (s.id) c.id = 'sw-sec-' + s.id;
     c.style.setProperty('--sw-accent', s.accent || '');
 
+    const tag = i === 0 ? 'h1' : 'h2';
     let textHTML =
       `<div class="sw-copy__text">` +
       `<span class="sw-copy__num">${pad(i + 1)} / ${pad(N)}</span>` +
       (s.eyebrow ? `<span class="sw-copy__eyebrow">${esc(s.eyebrow)}</span>` : '') +
-      (s.title ? `<h2 class="sw-copy__title">${esc(s.title)}</h2>` : '') +
+      (s.title ? `<${tag} class="sw-copy__title">${esc(s.title)}</${tag}>` : '') +
       (s.body ? `<p class="sw-copy__body">${esc(s.body)}</p>` : '') +
       (s.tags && s.tags.length ? `<ul class="sw-copy__tags">${s.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '') +
       (s.cta ? `<div class="sw-copy__cta">${ctaBtns(s.cta)}</div>` : '') +

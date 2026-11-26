@@ -292,8 +292,237 @@
       .service-panels .comparison { animation: none; }
       .comparison:not(.is-interacted) .comparison-divider span { animation: none; }
       .assistant-typing { display: none !important; }
-      .assistant-msg, .assistant-badge { animation: none !important; opacity: 1 !important; transform: none !important; }
+      .assistant-msg, .assistant-badge, .svc-anim { animation: none !important; opacity: 1 !important; transform: none !important; }
     }
+
+    /* Maquetas visuales: Sitios para empresas & Landing pages */
+    .svc-frame {
+      aspect-ratio: 1.6;
+      position: relative;
+      container-type: inline-size;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(70% 60% at 85% 12%, rgba(217, 239, 155, .11), transparent 70%),
+        radial-gradient(50% 55% at 10% 90%, rgba(122, 167, 255, .09), transparent 70%),
+        #161524;
+      display: flex;
+      flex-direction: column;
+      color: var(--paper);
+      font-size: 2.1cqw;
+    }
+    .svc-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2cqw;
+      padding: 1.7cqw 2.8cqw;
+      background: rgba(255, 255, 255, .035);
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+    }
+    .svc-dots {
+      display: inline-flex;
+      gap: .85cqw;
+      align-items: center;
+    }
+    .svc-dots i {
+      width: 1.15cqw;
+      height: 1.15cqw;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .22);
+      display: block;
+    }
+    .svc-url {
+      padding: .5cqw 2.2cqw;
+      border-radius: 999px;
+      background: rgba(16, 16, 27, .75);
+      border: 1px solid rgba(255, 255, 255, .09);
+      color: var(--muted);
+      font-size: 1.65cqw;
+      letter-spacing: .01em;
+    }
+    .svc-tag {
+      font-size: 1.6cqw;
+      font-weight: 600;
+      color: var(--lime);
+      background: rgba(217, 239, 155, .12);
+      border: 1px solid rgba(217, 239, 155, .28);
+      padding: .45cqw 1.25cqw;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .svc-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2.6cqw 3.2cqw 2.8cqw;
+      min-height: 0;
+    }
+    .svc-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2cqw;
+      font-size: 1.7cqw;
+    }
+    .svc-nav strong {
+      font-size: 2.1cqw;
+      font-weight: 650;
+      letter-spacing: -.03em;
+    }
+    .svc-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2cqw;
+      color: var(--muted);
+    }
+    .svc-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: .7cqw;
+      background: var(--lime);
+      color: #14170c;
+      font-weight: 650;
+      font-size: 1.7cqw;
+      padding: .85cqw 1.7cqw;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .svc-corp-hero {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 3cqw;
+      align-items: center;
+      margin: 1.4cqw 0;
+    }
+    .svc-eyebrow {
+      font-size: 1.5cqw;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--lime);
+      font-weight: 600;
+    }
+    .svc-corp-hero h3,
+    .svc-landing-main h3 {
+      margin: .9cqw 0 1cqw;
+      font: 5.2cqw/.98 Georgia, serif;
+      letter-spacing: -.035em;
+      font-weight: 400;
+      color: var(--paper);
+    }
+    .svc-corp-hero p,
+    .svc-landing-main p {
+      margin: 0 0 1.6cqw;
+      font-size: 1.8cqw;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+    .svc-photo {
+      position: relative;
+      aspect-ratio: 1.55;
+      border-radius: 1.2cqw;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .14);
+    }
+    .svc-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .svc-photo span {
+      position: absolute;
+      left: 1.2cqw;
+      bottom: 1.2cqw;
+      background: rgba(16, 16, 27, .82);
+      border: 1px solid rgba(255, 255, 255, .14);
+      padding: .45cqw 1.1cqw;
+      border-radius: 999px;
+      font-size: 1.45cqw;
+      color: var(--paper);
+    }
+    .svc-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.6cqw;
+    }
+    .svc-card {
+      padding: 1.5cqw 1.7cqw;
+      border-radius: 1.1cqw;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(255, 255, 255, .09);
+    }
+    .svc-card b {
+      display: block;
+      font-size: 1.75cqw;
+      color: var(--paper);
+      margin-bottom: .45cqw;
+    }
+    .svc-card span {
+      display: block;
+      font-size: 1.5cqw;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+    /* Variante Landing Page */
+    .svc-landing .svc-body {
+      background: radial-gradient(60% 70% at 75% 50%, rgba(217, 239, 155, .08), transparent 72%);
+    }
+    .svc-landing-main {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 3.2cqw;
+      align-items: center;
+      margin: auto 0;
+    }
+    .svc-landing-checks {
+      display: flex;
+      flex-direction: column;
+      gap: .8cqw;
+      margin-bottom: 2cqw;
+      font-size: 1.8cqw;
+      color: var(--paper);
+    }
+    .svc-landing-checks span b {
+      color: var(--lime);
+      margin-right: .6cqw;
+    }
+    .svc-landing-card {
+      padding: 1.8cqw;
+      border-radius: 1.4cqw;
+      background: rgba(255, 255, 255, .045);
+      border: 1px solid rgba(217, 239, 155, .25);
+      display: flex;
+      flex-direction: column;
+      gap: 1.4cqw;
+    }
+    .svc-landing-card .svc-photo {
+      aspect-ratio: 1.65;
+    }
+    .svc-landing-stat {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1.65cqw;
+      color: var(--muted);
+    }
+    .svc-landing-stat strong {
+      color: var(--lime);
+      font-weight: 650;
+    }
+    .svc-anim { opacity: 0; }
+    #panel-empresa:not([hidden]) .svc-anim,
+    #panel-campana:not([hidden]) .svc-anim {
+      animation: msg-in .38s var(--ease) both;
+    }
+    #panel-empresa:not([hidden]) .svc-d1,
+    #panel-campana:not([hidden]) .svc-d1 { animation-delay: .06s; }
+    #panel-empresa:not([hidden]) .svc-d2,
+    #panel-campana:not([hidden]) .svc-d2 { animation-delay: .18s; }
+    #panel-empresa:not([hidden]) .svc-d3,
+    #panel-campana:not([hidden]) .svc-d3 { animation-delay: .3s; }
 
     /* Simulador visual Asistente Comercial 24/7 */
     .assistant-demo {
@@ -524,11 +753,73 @@
         </div>
         <div class="service-panels">
           <section id="panel-empresa" role="tabpanel" aria-labelledby="tab-empresa" tabindex="0">
-            <div class="service-preview linea" data-preview="linea" aria-hidden="true"></div>
+            <div class="service-preview svc-frame svc-corp" aria-hidden="true">
+              <div class="svc-chrome">
+                <span class="svc-dots"><i></i><i></i><i></i></span>
+                <span class="svc-url">tuempresa.cl</span>
+                <span class="svc-tag">Sitio corporativo</span>
+              </div>
+              <div class="svc-body">
+                <div class="svc-nav svc-anim svc-d1">
+                  <strong>Línea Estudio</strong>
+                  <div class="svc-nav-links">
+                    <span>Inicio</span><span>Servicios</span><span>Proyectos</span>
+                    <span class="svc-cta">Cotizar ↗</span>
+                  </div>
+                </div>
+                <div class="svc-corp-hero svc-anim svc-d2">
+                  <div>
+                    <div class="svc-eyebrow">Arquitectura &amp; Diseño</div>
+                    <h3>Tu negocio, en un solo lugar.</h3>
+                    <p>Presenta lo que haces, muestra tu experiencia y recibe solicitudes directas.</p>
+                    <span class="svc-cta">Cotizar proyecto ↗</span>
+                  </div>
+                  <div class="svc-photo">
+                    <img src="assets/estudio.webp" loading="lazy" alt="">
+                    <span>Portafolio real</span>
+                  </div>
+                </div>
+                <div class="svc-cards svc-anim svc-d3">
+                  <div class="svc-card"><b>Servicios</b><span>Explicados con claridad</span></div>
+                  <div class="svc-card"><b>Proyectos</b><span>Galería y casos de éxito</span></div>
+                  <div class="svc-card"><b>Contacto</b><span>WhatsApp y formulario</span></div>
+                </div>
+              </div>
+            </div>
             <p>Reúne tus servicios y proyectos en un solo sitio para que tus clientes conozcan tu negocio y puedan cotizar contigo.</p>
           </section>
           <section id="panel-campana" role="tabpanel" aria-labelledby="tab-campana" tabindex="0" hidden>
-            <div class="service-preview ritmo" data-preview="ritmo" aria-hidden="true"></div>
+            <div class="service-preview svc-frame svc-landing" aria-hidden="true">
+              <div class="svc-chrome">
+                <span class="svc-dots"><i></i><i></i><i></i></span>
+                <span class="svc-url">oferta.tunegocio.cl</span>
+                <span class="svc-tag">Anuncio → Conversión</span>
+              </div>
+              <div class="svc-body">
+                <div class="svc-nav svc-anim svc-d1">
+                  <strong>Sala Ritmo</strong>
+                  <div class="svc-nav-links"><span>★ 4.9 · Sin distracciones</span></div>
+                </div>
+                <div class="svc-landing-main">
+                  <div class="svc-anim svc-d2">
+                    <div class="svc-eyebrow">Página de campaña</div>
+                    <h3>Una oferta clara, directo a la venta.</h3>
+                    <div class="svc-landing-checks">
+                      <span><b>✓</b> Sin menús que desvíen la atención</span>
+                      <span><b>✓</b> Diseñada para tráfico de anuncios</span>
+                    </div>
+                    <span class="svc-cta">Reservar ahora ↗</span>
+                  </div>
+                  <div class="svc-landing-card svc-anim svc-d3">
+                    <div class="svc-photo">
+                      <img src="assets/ritmo.webp" loading="lazy" alt="">
+                      <span>Cupos limitados</span>
+                    </div>
+                    <div class="svc-landing-stat"><span>Meta / Google Ads</span><strong>1 clic → WhatsApp</strong></div>
+                  </div>
+                </div>
+              </div>
+            </div>
             <p>Dedica una página a tu oferta o campaña y guía a quienes llegan desde un anuncio a reservar, escribirte o cotizar.</p>
           </section>
           <section id="panel-rediseno" role="tabpanel" aria-labelledby="tab-rediseno" hidden>

@@ -291,7 +291,7 @@
             target?.classList.add('is-inview');
             observer.unobserve(entry.target);
           });
-        }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
+        }, { threshold: 0.01, rootMargin: '0px 0px 120px 0px' });
         if (aboutPillars) revealObs.observe(aboutPillars);
         if (pricingGrid) revealObs.observe(pricingGrid);
       }

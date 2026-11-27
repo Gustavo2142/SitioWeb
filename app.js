@@ -5,6 +5,7 @@
         hint: 'desliza para ver el portafolio',
         diveScroll: 1.25,
         crossfade: 0.18,
+        videoEaseMobile: 0.32,
         sections: [
           {
             id: 'estudio',
@@ -14,6 +15,7 @@
             clip: 'assets/ambar.mp4',
             accent: '#d9ef9b',
             scroll: 1.35,
+            scrollMobile: 0.85,
             linger: 0.4,
             eyebrow: 'Diseño y desarrollo web · Chile',
             title: 'Diseñamos sitios web a medida.',
@@ -28,6 +30,10 @@
                 label: 'Explorar portafolio ↓',
                 href: '#proyectos',
                 jump: 1
+              },
+              mobileShortcut: {
+                label: 'Ir a servicios',
+                href: '#servicios'
               }
             }
           },
@@ -38,6 +44,7 @@
             clip: 'assets/papel.mp4',
             accent: '#e3c38d',
             scroll: 1.25,
+            scrollMobile: 0.75,
             linger: 0.45,
             eyebrow: 'Concepto de diseño · 01 / 03 · Arquitectura',
             title: 'Línea Estudio.',
@@ -57,6 +64,7 @@
             clip: 'assets/cobalto.mp4',
             accent: '#7aa7ff',
             scroll: 1.25,
+            scrollMobile: 0.75,
             linger: 0.45,
             eyebrow: 'Concepto de diseño · 02 / 03 · Música en vivo',
             title: 'Sala Ritmo.',
@@ -76,6 +84,7 @@
             clip: 'assets/ambar.mp4',
             accent: '#88c9a1',
             scroll: 1.25,
+            scrollMobile: 0.75,
             linger: 0.45,
             eyebrow: 'Concepto de diseño · 03 / 03 · Turismo',
             title: 'Refugio Austral.',

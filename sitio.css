@@ -1330,3 +1330,20 @@
 .footer-privacy { display: inline-block; margin-inline-start: 8px; text-decoration: underline; }
 .chat-privacy-note { margin: 0; padding: 0 14px 8px; color: var(--muted); font-size: 12px; }
 .chat-privacy-note a { color: var(--lime); text-decoration: underline; }
+
+.sw-copy__cta .sw-btn--mobile-shortcut { display: none; }
+
+@media (max-width: 860px) {
+  .sw-copy__cta .sw-btn--mobile-shortcut {
+    display: inline-flex;
+    min-height: 44px;
+    padding: 8px 0;
+    color: var(--paper);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+@media (max-width: 860px) and (max-height: 500px) {
+  .sw-copy__cta { gap: 8px; }
+}

@@ -26,7 +26,7 @@ function mountScrollWorld(container, config) {
     const dive = {
       kind: 'dive', si: i, clip: s.clip, clipM: s.clipMobile,
       still: s.still, stillM: s.stillMobile,
-      accent: s.accent, w: s.scroll || DIVE_W, linger: s.linger || 0
+      accent: s.accent, w: s.scroll || DIVE_W, mobileWidth: s.scrollMobile, linger: s.linger || 0
     };
     SEGMENTS.push(dive);
     s._seg = dive;
@@ -184,7 +184,12 @@ function mountScrollWorld(container, config) {
     laidOutW = window.innerWidth;
     stageX = window.innerWidth > 860 ? 4 : 0;
     let off = 0;
-    SEGMENTS.forEach(s => { s.start = off * vh; off += s.w; s.end = off * vh; });
+    const compact = smallMQ.matches;
+    for (const segment of SEGMENTS) {
+      segment.start = off * vh;
+      off += compact ? (segment.mobileWidth ?? segment.w) : segment.w;
+      segment.end = off * vh;
+    }
     totalW = off;
     track.style.height = (CONTAINED ? totalW * vh : totalW * vh + vh) + 'px';
     updateContainerTop();
@@ -274,12 +279,13 @@ function mountScrollWorld(container, config) {
 
   function raf() {
     const eps = isMobile() ? 0.02 : 0.008;
+    const ease = reduce ? 1 : (smallMQ.matches ? (config.videoEaseMobile ?? 0.18) : 0.18);
     for (let i = 0; i < NSEG; i++) {
       const s = SEGMENTS[i];
       if (!s.hasClip || !s.ready || !s.video) continue;
       if (s.video.seeking) continue;
       if (!s.visible && Math.abs(s.cur - s.target) < 0.002) continue;
-      s.cur += (s.target - s.cur) * (reduce ? 1 : 0.18);
+      s.cur += (s.target - s.cur) * ease;
       const dur = s.video.duration || 1;
       const t = clamp(s.cur, 0, 0.999) * dur;
       if (Math.abs(s.video.currentTime - t) > eps) { try { s.video.currentTime = t; } catch (e) {} }
@@ -329,6 +335,9 @@ function mountScrollWorld(container, config) {
       const jump = cta.secondary.jump != null ? ` data-sw-jump="${cta.secondary.jump}"` : '';
       const target = cta.secondary.external ? ' target="_blank" rel="noopener"' : '';
       h += `<a class="sw-btn sw-btn--ghost" href="${esc(cta.secondary.href || '#')}"${jump}${target}>${esc(cta.secondary.label)}</a>`;
+    }
+    if (cta.mobileShortcut) {
+      h += `<a class="sw-btn sw-btn--mobile-shortcut" href="${esc(cta.mobileShortcut.href)}">${esc(cta.mobileShortcut.label)}</a>`;
     }
     return h;
   }

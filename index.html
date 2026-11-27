@@ -1157,25 +1157,40 @@
       align-items: flex-start;
     }
     .guarantee-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 22px;
-      height: 22px;
+      font-size: 20px;
       color: var(--lime);
-      flex-shrink: 0;
-      margin-top: 1px;
+      line-height: 1;
+      padding-top: 2px;
     }
     .pricing-guarantee strong {
       display: block;
       font-size: 14px;
       color: var(--paper);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
-    .pricing-guarantee p {
+    .pricing-guarantee-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
       font-size: 13px;
       color: var(--muted);
-      line-height: 1.5;
+      line-height: 1.45;
+    }
+    .pricing-guarantee-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .pricing-guarantee-list li::before {
+      content: "✓";
+      color: var(--lime);
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1.2;
+      flex-shrink: 0;
     }
     .pricing-custom {
       font-size: 13.5px;
@@ -1565,15 +1580,14 @@
       <!-- Garantía, costos de mensajes y proyecto a medida -->
       <div class="pricing-footer">
         <div class="pricing-guarantee">
-          <span class="guarantee-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5" fill="rgba(217, 239, 155, 0.12)"/>
-              <path d="M6 10.2L8.7 13L14 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
+          <span class="guarantee-icon" aria-hidden="true">✦</span>
           <div>
             <strong>Transparencia total sin costos ocultos</strong>
-            <p>El diseño y la instalación se pagan una sola vez (50% anticipo y 50% contra entrega). WhatsApp incluye <strong>1.000 conversaciones gratis todos los meses</strong> e Instagram es <strong>100% gratis</strong>. En planes con bandeja para tu equipo (Chatwoot), el primer mes de servidor va incluido y luego la mantención mensual es opcional desde $25.000 CLP/mes.</p>
+            <ul class="pricing-guarantee-list">
+              <li>El diseño y la instalación se pagan una sola vez (50% anticipo y 50% contra entrega).</li>
+              <li>WhatsApp incluye <strong>1.000 conversaciones gratis todos los meses</strong> e Instagram es <strong>100% gratis</strong>.</li>
+              <li>En planes con bandeja para tu equipo (Chatwoot), el primer mes de servidor va incluido y luego la mantención mensual es opcional desde $25.000 CLP/mes.</li>
+            </ul>
           </div>
         </div>
         <div class="pricing-custom">

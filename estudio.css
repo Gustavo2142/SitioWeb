@@ -91,7 +91,7 @@ h1 { font-size: clamp(56px, 6.14vw, 108px); line-height: .99; letter-spacing: -.
 .carousel-controls button:hover, .dialog-head button:hover { background: #ffffff21 }
 #rotation { font-size: 14px }
 .section-pad { padding: clamp(50px,8vw,100px) var(--pad); background: #151522 }
-.services { position: relative; background: radial-gradient(ellipse at 85% 30%, #242038, transparent 65%), #151522 }
+.services { position: relative; background: #151522 }
 .questions { display: grid; grid-template-columns: 1fr 1.5fr; gap: 6vw; position: relative }
 .services::before { content: ""; position: absolute; inset: 0 var(--pad) auto; height: 1px; background: var(--border) }
 .section-title,.contact-block h2 { font: clamp(44px,5.8vw,82px)/.99 Georgia,serif; letter-spacing: -.045em }
@@ -191,7 +191,7 @@ h1 { font-size: clamp(56px, 6.14vw, 108px); line-height: .99; letter-spacing: -.
   .question-list details::details-content { height: 0; overflow: clip; opacity: 0; transition: height .26s var(--ease), opacity .22s ease, content-visibility .26s allow-discrete }
   .question-list details[open]::details-content { height: auto; opacity: 1 }
 }
-.contact-block { background: radial-gradient(ellipse at 12% 110%, #342846, transparent 72%), #1d1a2c; display: flex; align-items: end; justify-content: space-between; gap: 24px }
+.contact-block { background: #1d1a2c; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px }
 .contact-block .quote { margin-top: 18px }
 .contact-handle { display: block; margin-top: 14px; color: var(--muted); width: fit-content }
 .contact-handle:hover { text-decoration: underline }

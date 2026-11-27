@@ -859,6 +859,10 @@
       background: #13131f;
       border-top: 1px solid var(--border);
     }
+    .services + .process,
+    .questions + .contact-block {
+      border-top: 1px solid var(--border);
+    }
     .questions {
       background: #1a1929;
       border-top: 1px solid var(--border);

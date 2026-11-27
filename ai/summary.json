@@ -7,32 +7,38 @@
     {
       "name": "Landing Esencial",
       "priceCLP": 220000,
-      "delivery": "4 a 6 días hábiles"
+      "delivery": "4 a 6 días hábiles",
+      "category": "Planes principales"
     },
     {
-      "name": "Asistente IA 24/7 (Solo Bot)",
-      "priceCLP": 290000,
-      "delivery": "3 a 5 días hábiles"
-    },
-    {
-      "name": "Web Corporativa + IA",
+      "name": "Web para captar clientes",
       "priceCLP": 450000,
-      "delivery": "7 a 10 días hábiles"
+      "delivery": "7 a 10 días hábiles",
+      "category": "Planes principales"
     },
     {
-      "name": "Tienda Online (WooCommerce)",
-      "priceCLP": 650000,
-      "delivery": "10 a 15 días hábiles"
-    },
-    {
-      "name": "Web + IA + Chatwoot",
+      "name": "Web + atención para equipos",
       "priceCLP": 790000,
-      "delivery": "10 a 14 días hábiles"
+      "delivery": "10 a 14 días hábiles",
+      "category": "Planes principales"
     },
     {
-      "name": "Sistema Full Atención + IA",
+      "name": "Tienda Online",
+      "priceCLP": 650000,
+      "delivery": "10 a 15 días hábiles",
+      "category": "Soluciones específicas"
+    },
+    {
+      "name": "Asistente IA 24/7",
+      "priceCLP": 290000,
+      "delivery": "3 a 5 días hábiles",
+      "category": "Soluciones específicas"
+    },
+    {
+      "name": "Full Omnicanal",
       "priceCLP": 1150000,
-      "delivery": "15 a 20 días hábiles"
+      "delivery": "15 a 20 días hábiles",
+      "category": "Soluciones específicas"
     }
   ],
   "contact": {
@@ -42,7 +48,7 @@
   },
   "lastModified": "2026-11-27",
   "commercialTerms": {
-    "pricing": "Los precios de referencia cubren la puesta en marcha. Confirmamos cargos de terceros, renovaciones y fecha de inicio antes de contratar.",
+    "pricing": "La cotización detalla el total a pagar, si corresponde IVA, qué incluye la puesta en marcha y cuáles serían los costos recurrentes de dominio, alojamiento, mantenimiento y servicios externos.",
     "whatsappAndAI": "La configuración se paga una vez. Meta no cobra los mensajes de servicio de WhatsApp. Las plantillas pueden tener costo según su categoría y el país del destinatario. Antes de contratar te indicamos los posibles cargos de Meta y del proveedor de IA por separado. Si el plan incluye Chatwoot, el primer mes de servidor está incluido. Después, la continuidad de la bandeja requiere un servidor activo.",
     "domain": "La cotización confirma la cobertura del registro y la renovación del dominio .cl."
   }

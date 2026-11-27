@@ -1134,7 +1134,7 @@
       .guarantee-icon {
         display: none;
       }
-      .pricing-guarantee strong::before {
+      .pricing-guarantee > div > strong::before {
         content: "✦ ";
         color: var(--lime);
         margin-right: 4px;
@@ -1156,7 +1156,7 @@
       line-height: 1;
       padding-top: 2px;
     }
-    .pricing-guarantee strong {
+    .pricing-guarantee > div > strong {
       display: block;
       font-size: 14px;
       color: var(--paper);

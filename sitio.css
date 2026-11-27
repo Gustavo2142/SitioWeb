@@ -792,12 +792,42 @@
       background: #1a192b;
       border: 1px solid var(--border);
       border-radius: 12px;
+      transition: background-color .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease);
+    }
+    .about-pillar:hover {
+      background: #1e1d32;
+      border-color: rgba(217, 239, 155, .32);
+      transform: translateY(-2px);
     }
     .about-pillar strong {
       display: block;
       font-size: 15px;
       color: var(--paper);
       margin-bottom: 6px;
+      transition: color .25s var(--ease);
+    }
+    .about-pillar:hover strong {
+      color: var(--lime);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .about-pillars:not(.is-inview) .about-pillar {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      .about-pillars.is-inview .about-pillar {
+        transition: opacity .5s var(--ease), transform .5s var(--ease), background-color .25s var(--ease), border-color .25s var(--ease);
+      }
+      .about-pillars.is-inview .about-pillar:nth-child(2) { transition-delay: 90ms; }
+      .about-pillars.is-inview .about-pillar:nth-child(3) { transition-delay: 180ms; }
+      .about-pillars.is-inview .about-pillar:hover {
+        transition-delay: 0ms;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .about-pillar,
+      .about-pillar strong {
+        transition: none;
+      }
     }
     .about-pillar p {
       font-size: 13.5px;
@@ -899,6 +929,36 @@
       transform: translateY(-4px);
       border-color: rgba(255, 255, 255, .24);
       box-shadow: 0 16px 36px rgba(8, 8, 16, .45);
+    }
+    @keyframes pricing-card-in {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .pricing:not(.is-inview) .pricing-card {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      .pricing.is-inview .pricing-panel:not([hidden]) .pricing-card {
+        animation: pricing-card-in .45s var(--ease) backwards;
+      }
+      .pricing.is-inview .pricing-panel:not([hidden]) .pricing-card:nth-child(2) {
+        animation-delay: 85ms;
+      }
+      .pricing.is-inview .pricing-panel:not([hidden]) .pricing-card:nth-child(3) {
+        animation-delay: 170ms;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pricing-card {
+        transition: none;
+      }
     }
     .pricing-card.is-featured {
       border-color: rgba(217, 239, 155, .42);
@@ -1039,6 +1099,7 @@
       background: #ffffff20;
       border-color: rgba(255, 255, 255, .3);
       color: var(--paper);
+      transform: translateY(-1px);
     }
     .pricing-card.is-featured .pricing-cta {
       background: var(--lime);

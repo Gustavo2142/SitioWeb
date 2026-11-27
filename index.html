@@ -799,71 +799,72 @@
     .gux-drawer-title i { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 3px rgba(74, 222, 128, .22); }
     .gux-drawer-sub { font-size: 11.5px; color: var(--muted); font-weight: 400; }
     .gux-drawer-close {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, .06);
-      color: var(--paper);
-      font-size: 16px;
-      display: grid;
-      place-items: center;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 18px;
+      padding: 4px;
+      border-radius: 6px;
     }
+    .gux-drawer-close:hover { color: var(--paper); background: rgba(255, 255, 255, .08); }
     .gux-drawer-msgs {
       flex: 1;
       overflow-y: auto;
-      padding: 14px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
     .gux-msg {
       max-width: 84%;
-      padding: 10px 13px;
+      padding: 10px 14px;
       border-radius: 14px;
-      font-size: 13.5px;
+      font-size: 13px;
       line-height: 1.45;
-      white-space: pre-wrap;
-      word-break: break-word;
     }
     .gux-msg.is-bot {
       align-self: flex-start;
       background: rgba(255, 255, 255, .07);
       border: 1px solid rgba(255, 255, 255, .1);
-      border-bottom-left-radius: 4px;
+      color: var(--paper);
     }
     .gux-msg.is-user {
       align-self: flex-end;
-      background: #232a17;
-      border: 1px solid rgba(217, 239, 155, .32);
-      border-bottom-right-radius: 4px;
+      background: rgba(217, 239, 155, .16);
+      border: 1px solid rgba(217, 239, 155, .35);
+      color: #f6f4ed;
     }
-    .gux-msg.is-typing { display: inline-flex; gap: 5px; padding: 12px 14px; }
     .gux-msg.is-typing b {
-      width: 6px; height: 6px; border-radius: 50%; background: var(--lime);
-      animation: sw-dot-bounce .9s ease-in-out infinite;
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--lime);
+      margin: 0 2px;
+      animation: sw-dot-bounce .8s infinite;
     }
     .gux-msg.is-typing b:nth-child(2) { animation-delay: .15s; }
     .gux-msg.is-typing b:nth-child(3) { animation-delay: .3s; }
     .gux-chips {
+      padding: 0 14px 10px;
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      padding: 0 14px 10px;
     }
     .gux-chip {
-      background: rgba(255, 255, 255, .05);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 12px;
+      border: 1px solid rgba(255, 255, 255, .14);
+      background: rgba(255, 255, 255, .04);
       color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      transition: all .18s ease;
     }
-    .gux-chip:hover { color: var(--lime); border-color: rgba(217, 239, 155, .45); }
+    .gux-chip:hover { border-color: var(--lime); color: var(--lime); background: rgba(217, 239, 155, .08); }
     .gux-drawer-form {
-      padding: 10px 12px 12px;
+      padding: 12px 14px 14px;
       border-top: 1px solid var(--border);
-      background: #1c1b2e;
+      background: #181728;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -871,11 +872,11 @@
     .gux-drawer-row { display: flex; gap: 8px; }
     .gux-drawer-input {
       flex: 1;
-      min-width: 0;
-      background: #10101b;
-      border: 1px solid var(--border);
+      height: 42px;
       border-radius: 10px;
-      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      background: rgba(10, 10, 18, .6);
+      padding: 0 12px;
       color: var(--paper);
       font-size: 13.5px;
       outline: none;
@@ -899,6 +900,276 @@
       color: var(--muted);
     }
     .gux-drawer-wa a { color: var(--lime); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Sección de Planes y Paquetes (#precios) */
+    .pricing {
+      position: relative;
+      background: radial-gradient(ellipse at 50% 0%, rgba(36, 32, 56, .65), transparent 70%), #151522;
+      border-top: 1px solid var(--border);
+    }
+    .pricing-heading {
+      max-width: 65ch;
+      margin-bottom: 28px;
+    }
+    .pricing-heading p {
+      color: var(--muted);
+      line-height: 1.55;
+      margin-top: 14px;
+      font-size: clamp(15px, 1.3vw, 17px);
+    }
+    .pricing-tabs-wrapper {
+      display: flex;
+      justify-content: flex-start;
+      margin-bottom: 34px;
+    }
+    .pricing-tabs {
+      display: inline-flex;
+      background: #0d0d17;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .pricing-tabs button {
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 550;
+      transition: all .2s var(--ease);
+      cursor: pointer;
+    }
+    .pricing-tabs button:hover {
+      color: var(--paper);
+    }
+    .pricing-tabs button[aria-selected="true"] {
+      background: var(--lime);
+      color: #10101b;
+      font-weight: 650;
+      box-shadow: 0 4px 14px rgba(217, 239, 155, .25);
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(16px, 2.2vw, 26px);
+      align-items: stretch;
+    }
+    @media (max-width: 980px) {
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+    .pricing-card {
+      background: #181726;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: clamp(24px, 2.5vw, 32px) clamp(20px, 2vw, 28px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform .25s var(--ease), border-color .25s var(--ease), box-shadow .25s var(--ease);
+    }
+    .pricing-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, .24);
+      box-shadow: 0 16px 36px rgba(8, 8, 16, .45);
+    }
+    .pricing-card.is-featured {
+      border-color: rgba(217, 239, 155, .42);
+      background: linear-gradient(180deg, #1e1c30 0%, #171625 100%);
+      box-shadow: 0 12px 32px rgba(217, 239, 155, .08);
+      position: relative;
+    }
+    .pricing-card.is-featured:hover {
+      border-color: var(--lime);
+      box-shadow: 0 18px 44px rgba(217, 239, 155, .18);
+    }
+    .pricing-badge {
+      display: inline-block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .08);
+      color: var(--muted);
+      margin-bottom: 14px;
+      align-self: flex-start;
+    }
+    .pricing-badge.is-featured-badge {
+      background: rgba(217, 239, 155, .15);
+      color: var(--lime);
+      border: 1px solid rgba(217, 239, 155, .35);
+    }
+    .pricing-card h3 {
+      font-size: clamp(21px, 1.8vw, 25px);
+      font-weight: 650;
+      letter-spacing: -.03em;
+      color: var(--paper);
+      margin-bottom: 8px;
+    }
+    .pricing-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      min-height: 40px;
+      margin-bottom: 16px;
+    }
+    .pricing-price-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .pricing-price {
+      font-size: clamp(32px, 2.8vw, 42px);
+      font-weight: 700;
+      letter-spacing: -.035em;
+      color: var(--paper);
+      line-height: 1;
+    }
+    .pricing-currency {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .pricing-delivery {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      color: var(--muted);
+      padding: 6px 10px;
+      background: rgba(255, 255, 255, .04);
+      border-radius: 6px;
+      margin-bottom: 20px;
+      width: fit-content;
+    }
+    .pricing-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 8px var(--lime);
+    }
+    .pricing-delivery strong {
+      color: var(--paper);
+    }
+    .pricing-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 28px;
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 13.5px;
+      color: #dfdbe8;
+      line-height: 1.45;
+    }
+    .pricing-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .pricing-features li::before {
+      content: "✓";
+      color: var(--lime);
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+    .pricing-features strong {
+      color: var(--paper);
+    }
+    .pricing-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 48px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      transition: all .2s ease;
+      border: 1px solid var(--border);
+      background: #ffffff0a;
+      color: var(--paper);
+      margin-top: auto;
+    }
+    .pricing-cta:hover {
+      background: #ffffff20;
+      border-color: rgba(255, 255, 255, .3);
+      color: var(--paper);
+    }
+    .pricing-card.is-featured .pricing-cta {
+      background: var(--lime);
+      color: #10101b;
+      border: 0;
+      box-shadow: 0 4px 16px rgba(217, 239, 155, .22);
+    }
+    .pricing-card.is-featured .pricing-cta:hover {
+      background: #e9f8bb;
+      box-shadow: 0 6px 20px rgba(217, 239, 155, .32);
+      color: #10101b;
+    }
+    .pricing-footer {
+      margin-top: clamp(36px, 4vw, 54px);
+      padding-top: 30px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      .pricing-footer { grid-template-columns: 1fr; }
+    }
+    .pricing-guarantee {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .guarantee-icon {
+      font-size: 20px;
+      color: var(--lime);
+      line-height: 1;
+      padding-top: 2px;
+    }
+    .pricing-guarantee strong {
+      display: block;
+      font-size: 14px;
+      color: var(--paper);
+      margin-bottom: 4px;
+    }
+    .pricing-guarantee p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .pricing-custom {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      text-align: right;
+    }
+    @media (max-width: 820px) {
+      .pricing-custom { text-align: left; }
+    }
+    .pricing-custom a {
+      color: var(--lime);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 550;
+    }
+    .pricing-custom a:hover {
+      color: #e9f8bb;
+    }
   </style>
 </head>
 <body>
@@ -907,13 +1178,13 @@
     <a class="brand" href="#inicio" aria-label="GUX Studio, inicio"><strong>GUX</strong> Studio</a>
     <nav aria-label="Navegación principal">
       <a href="#proyectos" id="nav-proyectos">Proyectos</a><a href="#servicios">Servicios</a>
-      <a href="#proceso">Cómo trabajamos</a><a href="#contacto">Contacto ↗</a>
+      <a href="#proceso">Cómo trabajamos</a><a href="#precios">Planes</a><a href="#contacto">Contacto ↗</a>
     </nav>
     <details class="mobile-menu">
       <summary>Menú</summary>
       <nav aria-label="Navegación móvil">
         <a href="#proyectos" id="nav-proyectos-m">Proyectos</a><a href="#servicios">Servicios</a>
-        <a href="#proceso">Cómo trabajamos</a><a href="#contacto">Contacto ↗</a>
+        <a href="#proceso">Cómo trabajamos</a><a href="#precios">Planes</a><a href="#contacto">Contacto ↗</a>
       </nav>
     </details>
   </header>
@@ -1085,6 +1356,198 @@
           <h3>Publicamos</h3><p>Desarrollamos el sitio, lo probamos en computador y celular, y coordinamos contigo su publicación.</p>
         </li>
       </ol>
+    </section>
+
+    <section class="pricing section-pad" id="precios" aria-labelledby="pricing-title">
+      <div class="pricing-heading">
+        <h2 id="pricing-title" class="section-title">Planes y paquetes</h2>
+        <p>Inversión transparente sin costos ocultos. Diseñados para responder a cada etapa de tu negocio, con entrega ágil y soporte dedicado.</p>
+      </div>
+
+      <div class="pricing-tabs-wrapper">
+        <div class="pricing-tabs" role="tablist" aria-label="Categorías de paquetes comerciales">
+          <button type="button" role="tab" id="ptab-web" aria-controls="ppanel-web" aria-selected="true" tabindex="0">
+            Sitios Web &amp; Landing
+          </button>
+          <button type="button" role="tab" id="ptab-ia" aria-controls="ppanel-ia" aria-selected="false" tabindex="-1">
+            Web + IA &amp; Chatwoot
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel 1: Sitios Web & Landing -->
+      <div class="pricing-panel" id="ppanel-web" role="tabpanel" aria-labelledby="ptab-web" tabindex="0">
+        <div class="pricing-grid">
+          <!-- Card 1: Landing Esencial -->
+          <article class="pricing-card">
+            <div class="pricing-card-top">
+              <span class="pricing-badge">Presencia Rápida</span>
+              <h3>Landing Esencial</h3>
+              <p class="pricing-desc">Para emprendedores y servicios locales que buscan presencia ágil y captar contactos desde anuncios.</p>
+              <div class="pricing-price-wrap">
+                <span class="pricing-price">$220.000</span>
+                <span class="pricing-currency">CLP · Pago único</span>
+              </div>
+              <div class="pricing-delivery">
+                <span class="pricing-dot"></span>
+                <span>Entrega: <strong>4 a 6 días hábiles</strong></span>
+              </div>
+            </div>
+            <ul class="pricing-features">
+              <li><strong>1 página de alto impacto</strong> (hasta 5 secciones optimizadas)</li>
+              <li>Botón flotante directo a WhatsApp + Formulario de contacto</li>
+              <li>Dominio <strong>.cl</strong> y certificado de seguridad SSL gratis</li>
+              <li>Carga ultra rápida y adaptación móvil 100%</li>
+              <li>Píxel de Meta, Google Analytics y SEO base listos</li>
+            </ul>
+            <a class="pricing-cta" href="https://wa.me/56961624983?text=Hola%20GUX%20Studio%2C%20me%20interesa%20contratar%20el%20plan%20Landing%20Esencial%20(%24220.000%20CLP)" target="_blank" rel="noopener">Elegir Landing Esencial <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <!-- Card 2: Web Corporativa + IA (Featured) -->
+          <article class="pricing-card is-featured">
+            <div class="pricing-card-top">
+              <span class="pricing-badge is-featured-badge">⭐ Más Elegido</span>
+              <h3>Web Corporativa + IA</h3>
+              <p class="pricing-desc">Para pymes y marcas que quieren presencia formal, autoridad, SEO en Google y calificar clientes 24/7.</p>
+              <div class="pricing-price-wrap">
+                <span class="pricing-price">$450.000</span>
+                <span class="pricing-currency">CLP · Pago único</span>
+              </div>
+              <div class="pricing-delivery">
+                <span class="pricing-dot"></span>
+                <span>Entrega: <strong>7 a 10 días hábiles</strong></span>
+              </div>
+            </div>
+            <ul class="pricing-features">
+              <li><strong>Hasta 5 páginas internas</strong> (Inicio, Nosotros, Servicios, FAQ, Contacto)</li>
+              <li><strong>Asistente IA Web 24/7</strong> entrenado con datos y servicios de tu negocio</li>
+              <li>Filtro y calificación automática de prospectos hacia WhatsApp</li>
+              <li>Dominio <strong>.cl</strong>, certificado SSL y SEO local en Google</li>
+              <li>Diseño editorial a medida, velocidad optimizada y CMS editable</li>
+            </ul>
+            <a class="pricing-cta is-featured-cta" href="https://wa.me/56961624983?text=Hola%20GUX%20Studio%2C%20me%20interesa%20contratar%20el%20plan%20Web%20Corporativa%20%2B%20IA%20(%24450.000%20CLP)" target="_blank" rel="noopener">Elegir Web Corporativa <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <!-- Card 3: Tienda Online -->
+          <article class="pricing-card">
+            <div class="pricing-card-top">
+              <span class="pricing-badge">Ventas Online</span>
+              <h3>Tienda Online</h3>
+              <p class="pricing-desc">Para negocios que venden productos físicos y necesitan carrito, stock y pagos con tarjeta automáticos.</p>
+              <div class="pricing-price-wrap">
+                <span class="pricing-price">$650.000</span>
+                <span class="pricing-currency">CLP · Pago único</span>
+              </div>
+              <div class="pricing-delivery">
+                <span class="pricing-dot"></span>
+                <span>Entrega: <strong>10 a 15 días hábiles</strong></span>
+              </div>
+            </div>
+            <ul class="pricing-features">
+              <li>Plataforma WordPress + WooCommerce (hasta 30 productos cargados)</li>
+              <li>Pasarela de pago <strong>Webpay Plus o Mercado Pago</strong> integrada</li>
+              <li>Carrito, cálculo de costo de envíos y checkout seguro</li>
+              <li>Correos automáticos de pedido para el cliente y tu equipo</li>
+              <li>Dominio <strong>.cl</strong>, SSL y optimización de velocidad en servidor</li>
+            </ul>
+            <a class="pricing-cta" href="https://wa.me/56961624983?text=Hola%20GUX%20Studio%2C%20me%20interesa%20contratar%20el%20plan%20Tienda%20Online%20(%24650.000%20CLP)" target="_blank" rel="noopener">Elegir Tienda Online <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+
+      <!-- Panel 2: Web + IA & Chatwoot -->
+      <div class="pricing-panel" id="ppanel-ia" role="tabpanel" aria-labelledby="ptab-ia" tabindex="0" hidden>
+        <div class="pricing-grid">
+          <!-- Card 1: Web Corporativa + IA -->
+          <article class="pricing-card">
+            <div class="pricing-card-top">
+              <span class="pricing-badge">Punto de Entrada</span>
+              <h3>Web Corporativa + IA</h3>
+              <p class="pricing-desc">Para empresas que quieren automatizar la atención en su web sin costos mensuales obligatorios de servidor.</p>
+              <div class="pricing-price-wrap">
+                <span class="pricing-price">$450.000</span>
+                <span class="pricing-currency">CLP · Pago único</span>
+              </div>
+              <div class="pricing-delivery">
+                <span class="pricing-dot"></span>
+                <span>Entrega: <strong>7 a 10 días hábiles</strong></span>
+              </div>
+            </div>
+            <ul class="pricing-features">
+              <li>Web corporativa moderna personalizada (hasta 5 páginas)</li>
+              <li><strong>Chatbot IA Web 24/7</strong> con respuestas instantáneas del negocio</li>
+              <li>Captura de datos de leads (nombre, empresa, interés y resumen)</li>
+              <li>Alerta inmediata a Telegram cuando un cliente queda calificado</li>
+              <li>Sin costo mensual obligatorio de plataforma externa</li>
+            </ul>
+            <a class="pricing-cta" href="https://wa.me/56961624983?text=Hola%20GUX%20Studio%2C%20me%20interesa%20el%20plan%20Web%20Corporativa%20%2B%20IA%20(%24450.000%20CLP)" target="_blank" rel="noopener">Elegir Web + IA <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <!-- Card 2: Web + IA + Chatwoot (Featured) -->
+          <article class="pricing-card is-featured">
+            <div class="pricing-card-top">
+              <span class="pricing-badge is-featured-badge">⭐ Recomendado Equipos</span>
+              <h3>Web + IA + Chatwoot</h3>
+              <p class="pricing-desc">Para pymes comerciales con 1 a 2 ejecutivos que necesitan bandeja unificada en vivo y traspaso bot a humano.</p>
+              <div class="pricing-price-wrap">
+                <span class="pricing-price">$790.000</span>
+                <span class="pricing-currency">CLP · Pago único</span>
+              </div>
+              <div class="pricing-delivery">
+                <span class="pricing-dot"></span>
+                <span>Entrega: <strong>10 a 14 días hábiles</strong></span>
+              </div>
+            </div>
+            <ul class="pricing-features">
+              <li>Web corporativa personalizada de alto impacto (hasta 6 páginas)</li>
+              <li><strong>Asistente IA + Bandeja Chatwoot</strong> (Web + WhatsApp o Instagram)</li>
+              <li>Configuración completa para <strong>1 a 2 agentes</strong> comerciales</li>
+              <li>Traspaso inteligente bot → humano, etiquetas de lead y respuestas rápidas</li>
+              <li>1 mes de servidor Cloud y soporte de puesta en marcha incluido</li>
+            </ul>
+            <a class="pricing-cta is-featured-cta" href="https://wa.me/56961624983?text=Hola%20GUX%20Studio%2C%20me%20interesa%20el%20plan%20Web%20%2B%20IA%20%2B%20Chatwoot%20(%24790.000%20CLP)" target="_blank" rel="noopener">Elegir Web + Chatwoot <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <!-- Card 3: Sistema Full Atención + IA -->
+          <article class="pricing-card">
+            <div class="pricing-card-top">
+              <span class="pricing-badge">Enterprise Omnicanal</span>
+              <h3>Sistema Full Atención + IA</h3>
+              <p class="pricing-desc">Para empresas con alto volumen de consultas en WhatsApp, Instagram, Web y equipo comercial estructurado.</p>
+              <div class="pricing-price-wrap">
+                <span class="pricing-price">$1.150.000</span>
+                <span class="pricing-currency">CLP · Pago único</span>
+              </div>
+              <div class="pricing-delivery">
+                <span class="pricing-dot"></span>
+                <span>Entrega: <strong>15 a 20 días hábiles</strong></span>
+              </div>
+            </div>
+            <ul class="pricing-features">
+              <li>Web corporativa completa a medida + Landing pages de campaña</li>
+              <li><strong>IA Omnicanal oficial</strong> (Meta Cloud API: WhatsApp + Instagram + Web)</li>
+              <li>Chatwoot multi-agente (hasta 5 ejecutivos, horarios y reglas de derivación)</li>
+              <li>Integración con CRM, webhooks de notificación inmediata y reportes</li>
+              <li>Arquitectura dedicada en VPS con alta disponibilidad y redundancia</li>
+            </ul>
+            <a class="pricing-cta" href="https://wa.me/56961624983?text=Hola%20GUX%20Studio%2C%20me%20interesa%20cotizar%20el%20Sistema%20Full%20Atenci%C3%B3n%20%2B%20IA%20(%241.150.000%20CLP)" target="_blank" rel="noopener">Cotizar Full Omnicanal <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+
+      <!-- Garantía y proyecto a medida -->
+      <div class="pricing-footer">
+        <div class="pricing-guarantee">
+          <span class="guarantee-icon" aria-hidden="true">✦</span>
+          <div>
+            <strong>Condiciones de pago claras y transparentes</strong>
+            <p>50% de anticipo para iniciar el desarrollo y 50% contra entrega con tu aprobación final. Todos los planes cuentan con soporte técnico posterior y boleta o factura de servicios.</p>
+          </div>
+        </div>
+        <div class="pricing-custom">
+          <p>¿Tu proyecto requiere integraciones especiales o más páginas? <a href="https://wa.me/56961624983?text=Hola%20GUX%20Studio%2C%20tengo%20un%20proyecto%20con%20requerimientos%20especiales%20a%20medida..." target="_blank" rel="noopener">Conversemos tu alcance específico ↗</a></p>
+        </div>
+      </div>
     </section>
 
     <section class="questions section-pad" id="preguntas" aria-labelledby="questions-title">
@@ -1342,6 +1805,37 @@
         e.preventDefault();
         sendWebChat(chatInput.value);
       });
+
+      // Pestañas interactivas de Planes y Paquetes (#precios)
+      const pTabWeb = document.getElementById('ptab-web');
+      const pTabIa = document.getElementById('ptab-ia');
+      const pPanelWeb = document.getElementById('ppanel-web');
+      const pPanelIa = document.getElementById('ppanel-ia');
+
+      if (pTabWeb && pTabIa && pPanelWeb && pPanelIa) {
+        const switchPricingTab = (isIa) => {
+          pTabWeb.setAttribute('aria-selected', isIa ? 'false' : 'true');
+          pTabWeb.tabIndex = isIa ? -1 : 0;
+          pTabIa.setAttribute('aria-selected', isIa ? 'true' : 'false');
+          pTabIa.tabIndex = isIa ? 0 : -1;
+          pPanelWeb.hidden = isIa;
+          pPanelIa.hidden = !isIa;
+        };
+
+        pTabWeb.addEventListener('click', () => switchPricingTab(false));
+        pTabIa.addEventListener('click', () => switchPricingTab(true));
+
+        [pTabWeb, pTabIa].forEach((btn, idx, arr) => {
+          btn.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+              e.preventDefault();
+              const next = arr[1 - idx];
+              next.focus();
+              next.click();
+            }
+          });
+        });
+      }
 
       // Barrido sutil la primera vez que se abre Rediseño web · Antes y después
       const panelRediseno = document.getElementById('panel-rediseno');

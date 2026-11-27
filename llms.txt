@@ -2,12 +2,13 @@
 
 > GUX Studio diseña y desarrolla sitios web a medida y asistentes comerciales 24/7 para negocios, marcas y campañas en Chile.
 
-## Servicios
+## Servicios y Paquetes de Referencia
 
-- [Sitios web para empresas](https://gux-studio.pages.dev/#servicios): Presencia digital completa para presentar servicios, proyectos y captar cotizaciones de clientes.
-- [Landing pages para campañas](https://gux-studio.pages.dev/#servicios): Páginas dedicadas a ofertas o anuncios con enfoque directo en conversión.
-- [Rediseño web](https://gux-studio.pages.dev/#servicios): Modernización de navegación, rendimiento y adaptación móvil de sitios existentes.
-- [Asistente Comercial 24/7 (WhatsApp e Instagram)](https://gux-studio.pages.dev/#servicios): Atención automática con IA las 24 horas, calificación de clientes y derivación lista para cerrar ventas.
+- [Landing Esencial](https://gux-studio.pages.dev/#precios): Desde $220.000 CLP. 1 página enfocada en conversión, botón WhatsApp, dominio .cl y SSL. Entrega 4 a 6 días hábiles.
+- [Web Corporativa + IA](https://gux-studio.pages.dev/#precios): Desde $450.000 CLP. Hasta 5 páginas internas, Asistente IA Web 24/7 integrado, SEO local. Entrega 7 a 10 días hábiles.
+- [Tienda Online (WooCommerce)](https://gux-studio.pages.dev/#precios): Desde $650.000 CLP. Catálogo hasta 30 productos con pasarela Webpay/Mercado Pago. Entrega 10 a 15 días hábiles.
+- [Web + IA + Chatwoot](https://gux-studio.pages.dev/#precios): Desde $790.000 CLP. Web moderna con bandeja Chatwoot multiagente (Web + WhatsApp/IG) para 1-2 ejecutivos. Entrega 10 a 14 días hábiles.
+- [Sistema Full Atención + IA](https://gux-studio.pages.dev/#precios): Desde $1.150.000 CLP. Web corporativa + Meta Cloud API omnicanal (WhatsApp API, IG, Web), Chatwoot hasta 5 agentes y CRM. Entrega 15 a 20 días hábiles.
 
 ## Portafolio y Conceptos
 

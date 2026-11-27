@@ -1063,17 +1063,18 @@
       line-height: 1.45;
     }
     .pricing-features li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
+      position: relative;
+      padding-left: 18px;
     }
     .pricing-features li::before {
       content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
       color: var(--lime);
       font-weight: 700;
       font-size: 18px;
-      line-height: 1;
-      flex-shrink: 0;
+      line-height: 1.1;
     }
     .pricing-features strong {
       color: var(--paper);
@@ -1153,17 +1154,21 @@
       line-height: 1.45;
     }
     .pricing-guarantee-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
+      position: relative;
+      padding-left: 16px;
     }
     .pricing-guarantee-list li::before {
       content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
       color: var(--lime);
       font-weight: 700;
       font-size: 16px;
-      line-height: 1;
-      flex-shrink: 0;
+      line-height: 1.15;
+    }
+    .contact-block > div {
+      max-width: 56ch;
     }
     .pricing-custom {
       font-size: 13.5px;

@@ -12,7 +12,7 @@
 
 - [Tienda Online](https://gux-studio.pages.dev/#precios): Desde $650.000 CLP. Catálogo hasta 30 productos con pasarela Webpay/Mercado Pago. Entrega 10 a 15 días hábiles.
 - [Asistente IA 24/7](https://gux-studio.pages.dev/#precios): Desde $290.000 CLP. Automatización con IA para WhatsApp, Instagram o una web existente sin requerir web nueva. Entrega 3 a 5 días hábiles.
-- [Full Omnicanal](https://gux-studio.pages.dev/#precios): Desde $1.150.000 CLP. Web corporativa + Meta Cloud API omnicanal (WhatsApp API, IG, Web), Chatwoot hasta 5 agentes y CRM. Primer mes de servidor y soporte incluido. Continuidad opcional con GUX Studio por $35.000 CLP al mes. Entrega 15 a 20 días hábiles.
+- [Atención por WhatsApp, Instagram y web](https://gux-studio.pages.dev/#precios): Desde $1.150.000 CLP. Web corporativa + Meta Cloud API omnicanal (WhatsApp API, IG, Web), Chatwoot hasta 5 agentes y CRM. Primer mes de servidor y soporte incluido. Continuidad opcional con GUX Studio por $35.000 CLP al mes. Entrega 15 a 20 días hábiles.
 
 ## Condiciones de los planes
 

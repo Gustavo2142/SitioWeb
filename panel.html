@@ -3,6 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <script>
+    (() => {
+      const viewport = document.querySelector('meta[name="viewport"]');
+      const desktopContent = viewport.content;
+      const narrowScreen = matchMedia('(width < 1024px)');
+      const syncViewport = () => {
+        const content = narrowScreen.matches ? 'width=device-width, initial-scale=1' : desktopContent;
+        if (viewport.content !== content) viewport.content = content;
+      };
+      syncViewport();
+      narrowScreen.addEventListener('change', syncViewport);
+    })();
+  </script>
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#10101b">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -324,6 +337,12 @@
       .app:not(.has-chat) .main { display: none; }
       .back-btn { display: inline-flex; }
       .bubble { max-width: 88%; }
+    }
+    @media (width < 1024px) {
+      .login-card .input,
+      .composer textarea {
+        font-size: 16px;
+      }
     }
   </style>
 </head>

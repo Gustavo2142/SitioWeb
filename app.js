@@ -123,6 +123,35 @@
       const chatInput = document.getElementById('gux-chat-input');
       const chatSend = document.getElementById('gux-chat-send');
 
+      const footerInstagram = document.querySelector('footer a[href*="instagram.com"]');
+      const desktopChat = window.matchMedia('(min-width: 1024px)');
+
+      function positionChatButton() {
+        if (!desktopChat.matches || fab.hidden) return;
+
+        const link = footerInstagram.getBoundingClientRect();
+        const button = fab.getBoundingClientRect();
+        const defaultBottom = window.innerHeight - parseFloat(getComputedStyle(fab).bottom);
+        const defaultTop = defaultBottom - fab.offsetHeight;
+        const gap = 12;
+        const overlapsHorizontally = button.left < link.right && button.right > link.left;
+        const needsLift = overlapsHorizontally && link.bottom > defaultTop - gap && link.top < defaultBottom + gap;
+        const lift = needsLift ? Math.ceil(defaultBottom + gap - link.top) : 0;
+        const offset = lift ? `${lift}px` : '';
+
+        if (fab.style.getPropertyValue('--footer-lift') !== offset) {
+          fab.style.setProperty('--footer-lift', offset);
+        }
+      }
+
+      if (fab && footerInstagram) {
+        window.addEventListener('scroll', positionChatButton, { passive: true });
+        window.addEventListener('resize', positionChatButton);
+        desktopChat.addEventListener('change', positionChatButton);
+        document.fonts.ready.then(positionChatButton);
+        positionChatButton();
+      }
+
       let webSessionId = sessionStorage.getItem('gux_web_sid');
       if (!webSessionId) {
         webSessionId = 'web-' + Math.random().toString(36).slice(2, 10);
@@ -153,6 +182,7 @@
       function closeChatDrawer() {
         drawer.hidden = true;
         fab.hidden = false;
+        if (footerInstagram) positionChatButton();
         if (lastChatTrigger && typeof lastChatTrigger.focus === 'function') {
           lastChatTrigger.focus();
         } else {

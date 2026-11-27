@@ -1131,14 +1131,6 @@
       .pricing-guarantee {
         display: block;
       }
-      .guarantee-icon {
-        display: none;
-      }
-      .pricing-guarantee > div > strong::before {
-        content: "✦ ";
-        color: var(--lime);
-        margin-right: 4px;
-      }
     }
     .pricing-guarantee {
       display: flex;
@@ -1149,12 +1141,6 @@
     .pricing-guarantee > div {
       min-width: 0;
       flex: 1;
-    }
-    .guarantee-icon {
-      font-size: 20px;
-      color: var(--lime);
-      line-height: 1;
-      padding-top: 2px;
     }
     .pricing-guarantee > div > strong {
       display: block;

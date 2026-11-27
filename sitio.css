@@ -795,9 +795,9 @@
       transition: background-color .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease);
     }
     .about-pillar:hover {
-      background: #1e1d32;
-      border-color: rgba(217, 239, 155, .32);
-      transform: translateY(-2px);
+      background: #212036;
+      border-color: rgba(217, 239, 155, .45);
+      transform: translateY(-3px);
     }
     .about-pillar strong {
       display: block;
@@ -812,13 +812,13 @@
     @media (prefers-reduced-motion: no-preference) {
       .about-pillars:not(.is-inview) .about-pillar {
         opacity: 0;
-        transform: translateY(14px);
+        transform: translateY(28px);
       }
       .about-pillars.is-inview .about-pillar {
-        transition: opacity .5s var(--ease), transform .5s var(--ease), background-color .25s var(--ease), border-color .25s var(--ease);
+        transition: opacity .75s cubic-bezier(.16, 1, .3, 1), transform .75s cubic-bezier(.16, 1, .3, 1), background-color .25s var(--ease), border-color .25s var(--ease);
       }
-      .about-pillars.is-inview .about-pillar:nth-child(2) { transition-delay: 90ms; }
-      .about-pillars.is-inview .about-pillar:nth-child(3) { transition-delay: 180ms; }
+      .about-pillars.is-inview .about-pillar:nth-child(2) { transition-delay: 160ms; }
+      .about-pillars.is-inview .about-pillar:nth-child(3) { transition-delay: 320ms; }
       .about-pillars.is-inview .about-pillar:hover {
         transition-delay: 0ms;
       }
@@ -933,26 +933,26 @@
     @keyframes pricing-card-in {
       from {
         opacity: 0;
-        transform: translateY(16px);
+        transform: translateY(32px) scale(.98);
       }
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
       }
     }
     @media (prefers-reduced-motion: no-preference) {
       .pricing:not(.is-inview) .pricing-card {
         opacity: 0;
-        transform: translateY(16px);
+        transform: translateY(32px) scale(.98);
       }
       .pricing.is-inview .pricing-panel:not([hidden]) .pricing-card {
-        animation: pricing-card-in .45s var(--ease) backwards;
+        animation: pricing-card-in .72s cubic-bezier(.16, 1, .3, 1) backwards;
       }
       .pricing.is-inview .pricing-panel:not([hidden]) .pricing-card:nth-child(2) {
-        animation-delay: 85ms;
+        animation-delay: 150ms;
       }
       .pricing.is-inview .pricing-panel:not([hidden]) .pricing-card:nth-child(3) {
-        animation-delay: 170ms;
+        animation-delay: 300ms;
       }
     }
     @media (prefers-reduced-motion: reduce) {

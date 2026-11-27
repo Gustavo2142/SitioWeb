@@ -276,20 +276,23 @@
       }
 
       // Animación de entrada al hacer scroll para Nosotros y Planes
-      const revealTargets = document.querySelectorAll('.about-pillars, #precios');
-      if (revealTargets.length) {
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduceMotion || !('IntersectionObserver' in window)) {
-          revealTargets.forEach((el) => el.classList.add('is-inview'));
-        } else {
-          const revealObs = new IntersectionObserver((entries, observer) => {
-            entries.forEach((entry) => {
-              if (!entry.isIntersecting) return;
-              entry.target.classList.add('is-inview');
-              observer.unobserve(entry.target);
-            });
-          }, { threshold: 0.15 });
-          revealTargets.forEach((el) => revealObs.observe(el));
-        }
+      const aboutPillars = document.querySelector('.about-pillars');
+      const pricingSection = document.getElementById('precios');
+      const pricingGrid = pricingSection?.querySelector('.pricing-grid');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        aboutPillars?.classList.add('is-inview');
+        pricingSection?.classList.add('is-inview');
+      } else {
+        const revealObs = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const target = entry.target === pricingGrid ? pricingSection : entry.target;
+            target?.classList.add('is-inview');
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
+        if (aboutPillars) revealObs.observe(aboutPillars);
+        if (pricingGrid) revealObs.observe(pricingGrid);
       }
     });

@@ -7,8 +7,9 @@
 - [Landing Esencial](https://gux-studio.pages.dev/#precios): Desde $220.000 CLP. 1 página enfocada en conversión, botón WhatsApp, dominio .cl y SSL. Entrega 4 a 6 días hábiles.
 - [Web Corporativa + IA](https://gux-studio.pages.dev/#precios): Desde $450.000 CLP. Hasta 5 páginas internas, Asistente IA Web 24/7 integrado, SEO local. Entrega 7 a 10 días hábiles.
 - [Tienda Online (WooCommerce)](https://gux-studio.pages.dev/#precios): Desde $650.000 CLP. Catálogo hasta 30 productos con pasarela Webpay/Mercado Pago. Entrega 10 a 15 días hábiles.
-- [Web + IA + Chatwoot](https://gux-studio.pages.dev/#precios): Desde $790.000 CLP. Web moderna con bandeja Chatwoot multiagente (Web + WhatsApp/IG) para 1-2 ejecutivos. Entrega 10 a 14 días hábiles.
-- [Sistema Full Atención + IA](https://gux-studio.pages.dev/#precios): Desde $1.150.000 CLP. Web corporativa + Meta Cloud API omnicanal (WhatsApp API, IG, Web), Chatwoot hasta 5 agentes y CRM. Entrega 15 a 20 días hábiles.
+- [Asistente IA 24/7 (Solo Bot)](https://gux-studio.pages.dev/#precios): Desde $290.000 CLP. Automatización con IA para WhatsApp o web existente sin requerir web nueva. Entrega 3 a 5 días hábiles.
+- [Web + IA + Chatwoot](https://gux-studio.pages.dev/#precios): Desde $790.000 CLP. Web moderna con bandeja Chatwoot multiagente (Web + WhatsApp/IG) para 1-2 ejecutivos. 1° mes de servidor incluido. Entrega 10 a 14 días hábiles.
+- [Sistema Full Atención + IA](https://gux-studio.pages.dev/#precios): Desde $1.150.000 CLP. Web corporativa + Meta Cloud API omnicanal (WhatsApp API, IG, Web), Chatwoot hasta 5 agentes y CRM. 1° mes de servidor incluido. Entrega 15 a 20 días hábiles.
 
 ## Portafolio y Conceptos
 

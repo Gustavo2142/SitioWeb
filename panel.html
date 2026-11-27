@@ -338,7 +338,9 @@
       .back-btn { display: inline-flex; }
       .bubble { max-width: 88%; }
     }
+    .login-label { display: none; }
     @media (width < 1024px) {
+      .login-label { display: block; font-size: 14px; font-weight: 650; }
       .login-card .input,
       .composer textarea {
         font-size: 16px;
@@ -351,7 +353,8 @@
     <form id="loginForm" class="login-card">
       <div class="brand"><strong>GUX</strong> Studio · Panel</div>
       <p>Ingresa tu clave de administrador para ver y responder conversaciones de WhatsApp e Instagram en vivo.</p>
-      <input id="tokenInput" class="input" type="password" placeholder="Clave de administrador" autocomplete="current-password" required>
+      <label for="tokenInput" class="login-label">Clave de administrador</label>
+      <input id="tokenInput" aria-label="Clave de administrador" class="input" type="password" placeholder="Clave de administrador" autocomplete="current-password" required>
       <div id="loginError" class="error-msg"></div>
       <button id="loginBtn" class="btn" type="submit">Entrar al panel</button>
     </form>

@@ -167,6 +167,34 @@
         msgsBox.scrollTop = msgsBox.scrollHeight;
       }
 
+      const chatScroll = drawer.querySelector('.gux-chat-scroll');
+      const chatWhatsApp = drawer.querySelector('.gux-drawer-wa');
+      const pageBehindChat = document.querySelectorAll('body > .skip, body > .site-head, body > main, body > footer');
+
+      function syncMobileChat() {
+        const mobileOpen = !desktopChat.matches && !drawer.hidden;
+        pageBehindChat.forEach(element => { element.inert = mobileOpen; });
+        if (!mobileOpen) {
+          chatForm.appendChild(chatWhatsApp);
+          drawer.removeAttribute('data-compact');
+          return;
+        }
+
+        const viewport = window.visualViewport;
+        const visibleHeight = viewport?.height ?? window.innerHeight;
+        const keyboardInset = viewport ? Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop) : 0;
+        const compact = visibleHeight <= 320;
+        drawer.style.setProperty('--chat-viewport-height', Math.floor(visibleHeight) + 'px');
+        drawer.style.setProperty('--chat-keyboard-inset', Math.ceil(keyboardInset) + 'px');
+        drawer.toggleAttribute('data-compact', compact);
+        const whatsAppContainer = compact ? chatScroll : chatForm;
+        if (chatWhatsApp.parentElement !== whatsAppContainer) whatsAppContainer.appendChild(chatWhatsApp);
+      }
+
+      window.visualViewport?.addEventListener('resize', () => { if (!drawer.hidden) syncMobileChat(); });
+      window.visualViewport?.addEventListener('scroll', () => { if (!drawer.hidden) syncMobileChat(); });
+      window.addEventListener('resize', () => { if (!drawer.hidden) syncMobileChat(); });
+
       let lastChatTrigger = null;
       function openChatDrawer(e) {
         lastChatTrigger = e?.currentTarget || document.activeElement;
@@ -176,12 +204,15 @@
           chatBooted = true;
           appendChatBubble('bot', '¡Hola! Soy el asistente de GUX Studio. Cuéntame qué negocio tienes y qué sitio o automatización te gustaría cotizar.');
         }
-        chatInput.focus();
+        syncMobileChat();
+        if (desktopChat.matches) chatInput.focus();
+        else closeBtn.focus({ preventScroll: true });
       }
 
       function closeChatDrawer() {
         drawer.hidden = true;
         fab.hidden = false;
+        syncMobileChat();
         if (footerInstagram) positionChatButton();
         if (lastChatTrigger && typeof lastChatTrigger.focus === 'function') {
           lastChatTrigger.focus();
@@ -194,7 +225,23 @@
       closeBtn?.addEventListener('click', closeChatDrawer);
       document.querySelectorAll('[data-open-chat]').forEach(btn => btn.addEventListener('click', openChatDrawer));
       document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && drawer && !drawer.hidden) closeChatDrawer();
+        if (drawer.hidden) return;
+        if (e.key === 'Escape') {
+          closeChatDrawer();
+          return;
+        }
+        if (e.key !== 'Tab' || desktopChat.matches) return;
+
+        const controls = [...drawer.querySelectorAll('button, input, a[href]')].filter(control =>
+          !control.disabled && control.getClientRects().length
+        );
+        const first = controls[0];
+        const last = controls.at(-1);
+        const active = document.activeElement;
+        if (!drawer.contains(active) || (e.shiftKey ? active === first : active === last)) {
+          e.preventDefault();
+          (e.shiftKey ? last : first)?.focus();
+        }
       });
 
       async function sendWebChat(text) {
@@ -225,7 +272,10 @@
           appendChatBubble('bot', 'Hubo un problema de conexión. Puedes escribirnos directo por WhatsApp al +56 9 6162 4983.');
         } finally {
           chatSend.disabled = false;
-          chatInput.focus();
+          if (!drawer.hidden) {
+            if (desktopChat.matches) chatInput.focus();
+            else if (!drawer.contains(document.activeElement)) closeBtn.focus({ preventScroll: true });
+          }
         }
       }
 
@@ -238,6 +288,32 @@
       });
 
       // Pestañas interactivas de Planes y Paquetes (#precios)
+      const planDetails = [...document.querySelectorAll('.pricing-card')].map(card => {
+        const features = card.querySelector('.pricing-features');
+        const action = card.querySelector('.pricing-cta');
+        const details = document.createElement('details');
+        const summary = document.createElement('summary');
+        details.className = 'pricing-details';
+        summary.textContent = 'Ver todo lo incluido';
+        details.append(summary);
+        return { features, action, details };
+      });
+
+      function syncPlanDetails() {
+        planDetails.forEach(({ features, action, details }) => {
+          if (!desktopChat.matches && !details.isConnected) {
+            action.after(details);
+            details.append(features);
+          } else if (desktopChat.matches && details.isConnected) {
+            action.before(features);
+            details.remove();
+          }
+        });
+      }
+
+      desktopChat.addEventListener('change', syncPlanDetails);
+      syncPlanDetails();
+
       const pTabWeb = document.getElementById('ptab-web');
       const pTabIa = document.getElementById('ptab-ia');
       const pPanelWeb = document.getElementById('ppanel-web');

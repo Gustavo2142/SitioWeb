@@ -1256,3 +1256,57 @@
 @media (min-width: 1024px) {
   .gux-fab { margin-bottom: var(--footer-lift, 0px); }
 }
+
+.gux-chat-scroll { display: contents; }
+
+@media (width < 1024px) {
+  .gux-drawer {
+    bottom: calc(8px + max(env(safe-area-inset-bottom), var(--chat-keyboard-inset, 0px)));
+    height: min(560px, calc(var(--chat-viewport-height, 100dvh) - 16px));
+  }
+
+  .gux-chat-scroll {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .gux-drawer-msgs { min-height: 0; }
+  .gux-drawer-head, .gux-drawer-form, .gux-chips { flex-shrink: 0; }
+  .gux-drawer-close { width: 44px; height: 44px; flex-shrink: 0; }
+  .gux-chips { gap: 8px; }
+  .gux-chip, .gux-drawer-input, .gux-drawer-send, .gux-drawer-wa a {
+    min-height: 44px;
+  }
+  .gux-drawer-label.visually-hidden {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    font-size: 13px;
+  }
+  .gux-drawer-wa a { display: inline-flex; align-items: center; }
+
+  .gux-drawer[data-compact] .gux-drawer-head { padding-block: 2px; }
+  .gux-drawer[data-compact] .gux-drawer-sub { display: none; }
+  .gux-drawer[data-compact] .gux-chat-scroll { overflow-y: auto; }
+  .gux-drawer[data-compact] .gux-drawer-msgs { flex: 1 0 auto; overflow: visible; }
+  .gux-drawer[data-compact] .gux-drawer-wa { margin: 0 14px; gap: 8px; }
+  .gux-drawer[data-compact] .gux-drawer-form { padding-block: 4px; gap: 2px; }
+
+  .pricing-card:has(.pricing-details) { justify-content: flex-start; }
+  .pricing-details { margin-top: 12px; }
+  .pricing-details summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .pricing-details summary::before { content: "▸"; }
+  .pricing-details[open] summary::before { content: "▾"; }
+  .comparison-control input[type="range"] { min-height: 44px; }
+}

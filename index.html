@@ -623,16 +623,18 @@
       </div>
       <button id="gux-chat-close" class="gux-drawer-close" type="button" aria-label="Cerrar chat">✕</button>
     </div>
-    <div id="gux-chat-msgs" class="gux-drawer-msgs" aria-live="polite" aria-relevant="additions"></div>
-    <div id="gux-chat-chips" class="gux-chips">
-      <button class="gux-chip" type="button" data-prompt="Hola, quiero cotizar un sitio web para mi empresa">Cotizar sitio web</button>
-      <button class="gux-chip" type="button" data-prompt="Necesito una landing page para campañas">Landing campañas</button>
-      <button class="gux-chip" type="button" data-prompt="¿Cómo funciona el asistente 24/7 para WhatsApp e Instagram?">Info Asistente 24/7</button>
+    <div class="gux-chat-scroll">
+      <div id="gux-chat-msgs" class="gux-drawer-msgs" aria-live="polite" aria-relevant="additions"></div>
+      <div id="gux-chat-chips" class="gux-chips">
+        <button class="gux-chip" type="button" data-prompt="Hola, quiero cotizar un sitio web para mi empresa">Cotizar sitio web</button>
+        <button class="gux-chip" type="button" data-prompt="Necesito una landing page para campañas">Landing campañas</button>
+        <button class="gux-chip" type="button" data-prompt="¿Cómo funciona el asistente 24/7 para WhatsApp e Instagram?">Info Asistente 24/7</button>
+      </div>
     </div>
     <form id="gux-chat-form" class="gux-drawer-form">
+      <label for="gux-chat-input" class="gux-drawer-label visually-hidden">Escribe tu mensaje para el asistente</label>
       <div class="gux-drawer-row">
-        <label for="gux-chat-input" class="visually-hidden">Escribe tu mensaje para el asistente</label>
-        <input id="gux-chat-input" class="gux-drawer-input" type="text" maxlength="600" placeholder="Cuéntame sobre tu proyecto..." autocomplete="off" required>
+        <input id="gux-chat-input" class="gux-drawer-input" type="text" maxlength="600" enterkeyhint="send" placeholder="Cuéntame sobre tu proyecto..." autocomplete="off" required>
         <button id="gux-chat-send" class="gux-drawer-send" type="submit">Enviar</button>
       </div>
       <div class="gux-drawer-wa">

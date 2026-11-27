@@ -1310,3 +1310,23 @@
   .pricing-details[open] summary::before { content: "▾"; }
   .comparison-control input[type="range"] { min-height: 44px; }
 }
+
+/* Portafolio en HTML y avisos de privacidad. */
+#inicio > #proyectos { margin: 0; padding: 0; }
+.portfolio-fallback { padding-top: 112px; }
+.portfolio-fallback > p { margin: 16px 0; }
+.portfolio-fallback-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+.portfolio-fallback-grid article { min-width: 0; }
+.portfolio-fallback-grid img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.portfolio-fallback-grid h3 { margin: 10px 0 4px; }
+.portfolio-fallback-grid p { margin: 0; color: var(--muted); }
+
+#privacidad { scroll-margin-top: 100px; }
+.footer-privacy { display: inline-block; margin-inline-start: 8px; text-decoration: underline; }
+.chat-privacy-note { margin: 0; padding: 0 14px 8px; color: var(--muted); font-size: 12px; }
+.chat-privacy-note a { color: var(--lime); text-decoration: underline; }

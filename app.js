@@ -1,5 +1,5 @@
     window.addEventListener('DOMContentLoaded', () => {
-      const world = mountScrollWorld(document.getElementById('world'), {
+      const world = typeof mountScrollWorld === 'function' && mountScrollWorld(document.getElementById('world'), {
         contained: true,
         topbar: false,
         hint: 'desliza para ver el portafolio',
@@ -39,7 +39,7 @@
             accent: '#e3c38d',
             scroll: 1.25,
             linger: 0.45,
-            eyebrow: 'Portafolio · Proyecto 01 / 03 · Arquitectura',
+            eyebrow: 'Concepto de diseño · 01 / 03 · Arquitectura',
             title: 'Línea Estudio.',
             body: 'La forma de habitar. Composición editorial que da protagonismo a sus obras y deja a mano el próximo paso.',
             tags: ['Arquitectura interior', 'Portafolio editorial', 'Desktop + Móvil'],
@@ -58,7 +58,7 @@
             accent: '#7aa7ff',
             scroll: 1.25,
             linger: 0.45,
-            eyebrow: 'Portafolio · Proyecto 02 / 03 · Música en vivo',
+            eyebrow: 'Concepto de diseño · 02 / 03 · Música en vivo',
             title: 'Sala Ritmo.',
             body: 'Suena la noche. Fotografía y tipografía recrean el ambiente de la sala con la programación como acción principal.',
             tags: ['Música en vivo', 'Landing de campaña', 'Agenda interactiva'],
@@ -77,7 +77,7 @@
             accent: '#88c9a1',
             scroll: 1.25,
             linger: 0.45,
-            eyebrow: 'Portafolio · Proyecto 03 / 03 · Turismo',
+            eyebrow: 'Concepto de diseño · 03 / 03 · Turismo',
             title: 'Refugio Austral.',
             body: 'A orillas del bosque. El paisaje presenta la experiencia en el sur de Chile con consulta de disponibilidad inmediata.',
             tags: ['Sur de Chile', 'Reservas directas', 'Carga rápida'],
@@ -92,24 +92,25 @@
         connectors: []
       });
 
+      if (world) document.getElementById('portfolio-fallback').hidden = true;
+
       ['nav-proyectos', 'nav-proyectos-m'].forEach(id => {
         const link = document.getElementById(id);
         if (link && world) {
           link.addEventListener('click', e => {
             e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            world.jumpTo(1);
+            if (location.hash === '#proyectos') world.jumpTo(1);
+            else location.hash = 'proyectos';
           });
         }
       });
 
       const handleProyectosHash = () => {
         if (window.location.hash === '#proyectos' && world) {
-          window.scrollTo({ top: 0, behavior: 'auto' });
           world.jumpTo(1);
         }
       };
-      handleProyectosHash();
+      window.addEventListener('load', () => requestAnimationFrame(handleProyectosHash), { once: true });
       window.addEventListener('hashchange', handleProyectosHash);
 
       // Chat en vivo integrado (Fase 4 conectado al Worker gux-asistente)
@@ -220,6 +221,19 @@
           fab?.focus();
         }
       }
+
+      const privacy = document.getElementById('privacidad');
+      const openPrivacyFromHash = () => {
+        if (location.hash === '#privacidad') privacy.open = true;
+      };
+      window.addEventListener('hashchange', openPrivacyFromHash);
+      openPrivacyFromHash();
+      document.querySelectorAll('a[href="#privacidad"]').forEach(link => {
+        link.addEventListener('click', () => {
+          if (!drawer.hidden) closeChatDrawer();
+          privacy.open = true;
+        });
+      });
 
       fab?.addEventListener('click', openChatDrawer);
       closeBtn?.addEventListener('click', closeChatDrawer);

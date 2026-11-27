@@ -4,17 +4,46 @@
   "description": "Estudio digital independiente en Santiago de Chile especializado en sitios web a medida y asistentes comerciales 24/7 para WhatsApp e Instagram.",
   "areaServed": "Chile",
   "services": [
-    { "name": "Landing Esencial", "priceCLP": 220000, "delivery": "4 a 6 días hábiles" },
-    { "name": "Asistente IA 24/7 (Solo Bot)", "priceCLP": 290000, "delivery": "3 a 5 días hábiles" },
-    { "name": "Web Corporativa + IA", "priceCLP": 450000, "delivery": "7 a 10 días hábiles" },
-    { "name": "Tienda Online (WooCommerce)", "priceCLP": 650000, "delivery": "10 a 15 días hábiles" },
-    { "name": "Web + IA + Chatwoot", "priceCLP": 790000, "delivery": "10 a 14 días hábiles" },
-    { "name": "Sistema Full Atención + IA", "priceCLP": 1150000, "delivery": "15 a 20 días hábiles" }
+    {
+      "name": "Landing Esencial",
+      "priceCLP": 220000,
+      "delivery": "4 a 6 días hábiles"
+    },
+    {
+      "name": "Asistente IA 24/7 (Solo Bot)",
+      "priceCLP": 290000,
+      "delivery": "3 a 5 días hábiles"
+    },
+    {
+      "name": "Web Corporativa + IA",
+      "priceCLP": 450000,
+      "delivery": "7 a 10 días hábiles"
+    },
+    {
+      "name": "Tienda Online (WooCommerce)",
+      "priceCLP": 650000,
+      "delivery": "10 a 15 días hábiles"
+    },
+    {
+      "name": "Web + IA + Chatwoot",
+      "priceCLP": 790000,
+      "delivery": "10 a 14 días hábiles"
+    },
+    {
+      "name": "Sistema Full Atención + IA",
+      "priceCLP": 1150000,
+      "delivery": "15 a 20 días hábiles"
+    }
   ],
   "contact": {
     "whatsapp": "+56 9 6162 4983",
     "instagram": "@gux.web",
     "email": "guxstudio.chile@gmail.com"
   },
-  "lastModified": "2026-11-26"
+  "lastModified": "2026-11-27",
+  "commercialTerms": {
+    "pricing": "Los precios de referencia cubren la puesta en marcha. Confirmamos cargos de terceros, renovaciones y fecha de inicio antes de contratar.",
+    "whatsappAndAI": "La configuración se paga una vez. Meta no cobra los mensajes de servicio de WhatsApp. Las plantillas pueden tener costo según su categoría y el país del destinatario. Antes de contratar te indicamos los posibles cargos de Meta y del proveedor de IA por separado. Si el plan incluye Chatwoot, el primer mes de servidor está incluido. Después, la continuidad de la bandeja requiere un servidor activo.",
+    "domain": "La cotización confirma la cobertura del registro y la renovación del dominio .cl."
+  }
 }

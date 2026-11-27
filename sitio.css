@@ -1129,8 +1129,15 @@
     @media (max-width: 820px) {
       .pricing-footer { grid-template-columns: 1fr; }
       .pricing-guarantee {
-        flex-direction: column;
-        gap: 8px;
+        display: block;
+      }
+      .guarantee-icon {
+        display: none;
+      }
+      .pricing-guarantee strong::before {
+        content: "✦ ";
+        color: var(--lime);
+        margin-right: 4px;
       }
     }
     .pricing-guarantee {

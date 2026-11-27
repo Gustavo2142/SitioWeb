@@ -40,7 +40,7 @@
       height: 5px;
       border-radius: 50%;
       background: var(--lime);
-      animation: sw-dot-bounce .9s ease-in-out infinite;
+      animation: sw-dot-bounce .75s ease-in-out 2;
     }
     .brief-typing i:nth-child(2) { animation-delay: .15s; }
     .brief-typing i:nth-child(3) { animation-delay: .3s; }
@@ -122,7 +122,7 @@
       transform: translate(3px, -3px);
     }
     .service-tabs button[aria-selected="true"] {
-      box-shadow: inset 3px 0 var(--lime), 0 0 24px rgba(217, 239, 155, .07);
+      box-shadow: inset 3px 0 var(--lime);
     }
     .service-panels .service-preview,
     .service-panels .comparison {
@@ -822,7 +822,7 @@
     /* Sección de Planes y Paquetes (#precios) */
     .pricing {
       position: relative;
-      background: radial-gradient(ellipse at 50% 0%, rgba(36, 32, 56, .55), transparent 68%), #13131f;
+      background: #13131f;
       border-top: 1px solid var(--border);
     }
     .questions {
@@ -874,7 +874,7 @@
       background: var(--lime);
       color: #10101b;
       font-weight: 650;
-      box-shadow: 0 4px 14px rgba(217, 239, 155, .25);
+      box-shadow: 0 4px 14px rgba(5, 5, 12, .45);
     }
     .pricing-grid {
       display: grid;
@@ -903,12 +903,12 @@
     .pricing-card.is-featured {
       border-color: rgba(217, 239, 155, .42);
       background: linear-gradient(180deg, #1e1c30 0%, #171625 100%);
-      box-shadow: 0 12px 32px rgba(217, 239, 155, .08);
+      box-shadow: 0 14px 36px rgba(5, 5, 12, .5);
       position: relative;
     }
     .pricing-card.is-featured:hover {
       border-color: var(--lime);
-      box-shadow: 0 18px 44px rgba(217, 239, 155, .18);
+      box-shadow: 0 20px 44px rgba(5, 5, 12, .65);
     }
     .pricing-badge {
       display: inline-block;
@@ -985,7 +985,6 @@
       height: 7px;
       border-radius: 50%;
       background: var(--lime);
-      box-shadow: 0 0 8px var(--lime);
     }
     .pricing-delivery strong {
       color: var(--paper);
@@ -1045,11 +1044,11 @@
       background: var(--lime);
       color: #10101b;
       border: 0;
-      box-shadow: 0 4px 16px rgba(217, 239, 155, .22);
+      box-shadow: 0 4px 14px rgba(5, 5, 12, .35);
     }
     .pricing-card.is-featured .pricing-cta:hover {
       background: #e9f8bb;
-      box-shadow: 0 6px 20px rgba(217, 239, 155, .32);
+      box-shadow: 0 8px 20px rgba(5, 5, 12, .45);
       color: #10101b;
     }
     .pricing-footer {

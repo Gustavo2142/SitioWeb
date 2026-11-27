@@ -118,7 +118,7 @@ function mountScrollWorld(container, config) {
     if (s.id) c.id = 'sw-sec-' + s.id;
     c.style.setProperty('--sw-accent', s.accent || '');
 
-    const tag = i === 0 ? 'h1' : 'h2';
+    const tag = 'h2';
     let textHTML =
       `<div class="sw-copy__text">` +
       `<span class="sw-copy__num">${pad(i + 1)} / ${pad(N)}</span>` +

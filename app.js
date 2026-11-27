@@ -103,7 +103,7 @@
 
       if (world) document.getElementById('portfolio-fallback').hidden = true;
 
-      ['nav-proyectos', 'nav-proyectos-m'].forEach(id => {
+      ['nav-proyectos', 'nav-proyectos-m', 'footer-proyectos'].forEach(id => {
         const link = document.getElementById(id);
         if (link && world) {
           link.addEventListener('click', e => {
@@ -133,20 +133,25 @@
       const chatInput = document.getElementById('gux-chat-input');
       const chatSend = document.getElementById('gux-chat-send');
 
-      const footerInstagram = document.querySelector('footer a[href*="instagram.com"]');
+      const footerLinks = document.querySelectorAll('.site-footer a');
       const desktopChat = window.matchMedia('(min-width: 1024px)');
 
       function positionChatButton() {
         if (!desktopChat.matches || fab.hidden) return;
 
-        const link = footerInstagram.getBoundingClientRect();
         const button = fab.getBoundingClientRect();
         const defaultBottom = window.innerHeight - parseFloat(getComputedStyle(fab).bottom);
         const defaultTop = defaultBottom - fab.offsetHeight;
         const gap = 12;
-        const overlapsHorizontally = button.left < link.right && button.right > link.left;
-        const needsLift = overlapsHorizontally && link.bottom > defaultTop - gap && link.top < defaultBottom + gap;
-        const lift = needsLift ? Math.ceil(defaultBottom + gap - link.top) : 0;
+        const nearbyLinks = Array.from(footerLinks, link => link.getBoundingClientRect())
+          .filter(link => button.left < link.right && button.right > link.left)
+          .sort((a, b) => b.top - a.top);
+        let lift = 0;
+        for (const link of nearbyLinks) {
+          if (link.bottom > defaultTop - lift - gap && link.top < defaultBottom - lift + gap) {
+            lift = Math.ceil(defaultBottom + gap - link.top);
+          }
+        }
         const offset = lift ? `${lift}px` : '';
 
         if (fab.style.getPropertyValue('--footer-lift') !== offset) {
@@ -154,7 +159,7 @@
         }
       }
 
-      if (fab && footerInstagram) {
+      if (fab && footerLinks.length) {
         window.addEventListener('scroll', positionChatButton, { passive: true });
         window.addEventListener('resize', positionChatButton);
         desktopChat.addEventListener('change', positionChatButton);
@@ -223,7 +228,7 @@
         drawer.hidden = true;
         fab.hidden = false;
         syncMobileChat();
-        if (footerInstagram) positionChatButton();
+        if (footerLinks.length) positionChatButton();
         if (lastChatTrigger && typeof lastChatTrigger.focus === 'function') {
           lastChatTrigger.focus();
         } else {

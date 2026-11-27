@@ -1327,7 +1327,6 @@
 .portfolio-fallback-grid p { margin: 0; color: var(--muted); }
 
 #privacidad { scroll-margin-top: 100px; }
-.footer-privacy { display: inline-block; margin-inline-start: 8px; text-decoration: underline; }
 .chat-privacy-note { margin: 0; padding: 0 14px 8px; color: var(--muted); font-size: 12px; }
 .chat-privacy-note a { color: var(--lime); text-decoration: underline; }
 
@@ -1346,4 +1345,69 @@
 
 @media (max-width: 860px) and (max-height: 500px) {
   .sw-copy__cta { gap: 8px; }
+}
+
+.site-footer {
+  display: grid;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.site-footer-main {
+  display: grid;
+  gap: 12px;
+  align-items: center;
+}
+
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.site-footer .brand { gap: .24em; justify-self: start; }
+
+.site-footer-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+  font-size: 14px;
+}
+
+.site-footer-top {
+  justify-self: start;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--lime);
+}
+
+.site-footer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.site-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.site-footer-links a { gap: 4px; }
+
+@media (min-width: 760px) {
+  .site-footer-main { grid-template-columns: 1fr auto 1fr; gap: 24px; }
+  .site-footer-nav { grid-template-columns: repeat(4, auto); column-gap: 20px; }
+  .site-footer-top { justify-self: end; }
+  .site-footer-meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 16px;
+  }
 }

@@ -1,0 +1,277 @@
+    window.addEventListener('DOMContentLoaded', () => {
+      const world = mountScrollWorld(document.getElementById('world'), {
+        contained: true,
+        topbar: false,
+        hint: 'desliza para ver el portafolio',
+        diveScroll: 1.25,
+        crossfade: 0.18,
+        sections: [
+          {
+            id: 'estudio',
+            label: 'Estudio',
+            still: 'assets/ambar.webp',
+            stillMobile: 'assets/ambar-movil.webp',
+            clip: 'assets/ambar.mp4',
+            accent: '#d9ef9b',
+            scroll: 1.35,
+            linger: 0.4,
+            eyebrow: 'Diseño y desarrollo web · Chile',
+            title: 'Diseñamos sitios web a medida.',
+            body: 'Páginas rápidas, diseño editorial y asistentes comerciales 24/7 para empresas, marcas y campañas.',
+            cta: {
+              primary: {
+                label: 'Cotizar por WhatsApp ↗',
+                href: 'https://wa.me/56961624983?text=Hola%2C%20quiero%20cotizar%20un%20sitio%20web%20con%20GUX%20Studio',
+                external: true
+              },
+              secondary: {
+                label: 'Explorar portafolio ↓',
+                href: '#proyectos',
+                jump: 1
+              }
+            }
+          },
+          {
+            id: 'linea-estudio',
+            label: '01 · Línea Estudio',
+            still: 'assets/estudio.webp',
+            clip: 'assets/papel.mp4',
+            accent: '#e3c38d',
+            scroll: 1.25,
+            linger: 0.45,
+            eyebrow: 'Portafolio · Proyecto 01 / 03 · Arquitectura',
+            title: 'Línea Estudio.',
+            body: 'La forma de habitar. Composición editorial que da protagonismo a sus obras y deja a mano el próximo paso.',
+            tags: ['Arquitectura interior', 'Portafolio editorial', 'Desktop + Móvil'],
+            mockup: {
+              img: 'assets/estudio.webp',
+              badge: 'Portafolio · Sitio web',
+              title: 'Línea Estudio',
+              meta: 'Estudio de arquitectura'
+            }
+          },
+          {
+            id: 'sala-ritmo',
+            label: '02 · Sala Ritmo',
+            still: 'assets/ritmo.webp',
+            clip: 'assets/cobalto.mp4',
+            accent: '#7aa7ff',
+            scroll: 1.25,
+            linger: 0.45,
+            eyebrow: 'Portafolio · Proyecto 02 / 03 · Música en vivo',
+            title: 'Sala Ritmo.',
+            body: 'Suena la noche. Fotografía y tipografía recrean el ambiente de la sala con la programación como acción principal.',
+            tags: ['Música en vivo', 'Landing de campaña', 'Agenda interactiva'],
+            mockup: {
+              img: 'assets/ritmo.webp',
+              badge: 'Portafolio · Landing page',
+              title: 'Sala Ritmo',
+              meta: 'Sala de música en vivo'
+            }
+          },
+          {
+            id: 'refugio-austral',
+            label: '03 · Refugio Austral',
+            still: 'assets/austral.webp',
+            clip: 'assets/ambar.mp4',
+            accent: '#88c9a1',
+            scroll: 1.25,
+            linger: 0.45,
+            eyebrow: 'Portafolio · Proyecto 03 / 03 · Turismo',
+            title: 'Refugio Austral.',
+            body: 'A orillas del bosque. El paisaje presenta la experiencia en el sur de Chile con consulta de disponibilidad inmediata.',
+            tags: ['Sur de Chile', 'Reservas directas', 'Carga rápida'],
+            mockup: {
+              img: 'assets/austral.webp',
+              badge: 'Portafolio · Sitio turístico',
+              title: 'Refugio Austral',
+              meta: 'Alojamiento en el sur'
+            }
+          }
+        ],
+        connectors: []
+      });
+
+      ['nav-proyectos', 'nav-proyectos-m'].forEach(id => {
+        const link = document.getElementById(id);
+        if (link && world) {
+          link.addEventListener('click', e => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            world.jumpTo(1);
+          });
+        }
+      });
+
+      const handleProyectosHash = () => {
+        if (window.location.hash === '#proyectos' && world) {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+          world.jumpTo(1);
+        }
+      };
+      handleProyectosHash();
+      window.addEventListener('hashchange', handleProyectosHash);
+
+      // Chat en vivo integrado (Fase 4 conectado al Worker gux-asistente)
+      const CHAT_API = 'https://gux-asistente.gu-urbina.workers.dev/api/chat';
+      const fab = document.getElementById('gux-chat-fab');
+      const drawer = document.getElementById('gux-chat-drawer');
+      const closeBtn = document.getElementById('gux-chat-close');
+      const msgsBox = document.getElementById('gux-chat-msgs');
+      const chipsBox = document.getElementById('gux-chat-chips');
+      const chatForm = document.getElementById('gux-chat-form');
+      const chatInput = document.getElementById('gux-chat-input');
+      const chatSend = document.getElementById('gux-chat-send');
+
+      let webSessionId = sessionStorage.getItem('gux_web_sid');
+      if (!webSessionId) {
+        webSessionId = 'web-' + Math.random().toString(36).slice(2, 10);
+        sessionStorage.setItem('gux_web_sid', webSessionId);
+      }
+      let chatBooted = false;
+
+      function appendChatBubble(role, text) {
+        const div = document.createElement('div');
+        div.className = `gux-msg ${role === 'user' ? 'is-user' : 'is-bot'}`;
+        div.textContent = text;
+        msgsBox.appendChild(div);
+        msgsBox.scrollTop = msgsBox.scrollHeight;
+      }
+
+      let lastChatTrigger = null;
+      function openChatDrawer(e) {
+        lastChatTrigger = e?.currentTarget || document.activeElement;
+        drawer.hidden = false;
+        fab.hidden = true;
+        if (!chatBooted) {
+          chatBooted = true;
+          appendChatBubble('bot', '¡Hola! Soy el asistente de GUX Studio. Cuéntame qué negocio tienes y qué sitio o automatización te gustaría cotizar.');
+        }
+        chatInput.focus();
+      }
+
+      function closeChatDrawer() {
+        drawer.hidden = true;
+        fab.hidden = false;
+        if (lastChatTrigger && typeof lastChatTrigger.focus === 'function') {
+          lastChatTrigger.focus();
+        } else {
+          fab?.focus();
+        }
+      }
+
+      fab?.addEventListener('click', openChatDrawer);
+      closeBtn?.addEventListener('click', closeChatDrawer);
+      document.querySelectorAll('[data-open-chat]').forEach(btn => btn.addEventListener('click', openChatDrawer));
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && drawer && !drawer.hidden) closeChatDrawer();
+      });
+
+      async function sendWebChat(text) {
+        const clean = text.trim();
+        if (!clean) return;
+        chipsBox.hidden = true;
+        appendChatBubble('user', clean);
+        chatInput.value = '';
+        chatSend.disabled = true;
+
+        const typing = document.createElement('div');
+        typing.className = 'gux-msg is-bot is-typing';
+        typing.innerHTML = '<b></b><b></b><b></b>';
+        msgsBox.appendChild(typing);
+        msgsBox.scrollTop = msgsBox.scrollHeight;
+
+        try {
+          const res = await fetch(CHAT_API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ sessionId: webSessionId, message: clean })
+          });
+          const data = await res.json();
+          typing.remove();
+          appendChatBubble('bot', data.reply || 'Gracias por escribir. Si quieres avanzar directo, escríbenos por WhatsApp al +56 9 6162 4983.');
+        } catch {
+          typing.remove();
+          appendChatBubble('bot', 'Hubo un problema de conexión. Puedes escribirnos directo por WhatsApp al +56 9 6162 4983.');
+        } finally {
+          chatSend.disabled = false;
+          chatInput.focus();
+        }
+      }
+
+      chipsBox?.querySelectorAll('.gux-chip').forEach(chip => {
+        chip.addEventListener('click', () => sendWebChat(chip.dataset.prompt || chip.textContent));
+      });
+      chatForm?.addEventListener('submit', e => {
+        e.preventDefault();
+        sendWebChat(chatInput.value);
+      });
+
+      // Pestañas interactivas de Planes y Paquetes (#precios)
+      const pTabWeb = document.getElementById('ptab-web');
+      const pTabIa = document.getElementById('ptab-ia');
+      const pPanelWeb = document.getElementById('ppanel-web');
+      const pPanelIa = document.getElementById('ppanel-ia');
+
+      if (pTabWeb && pTabIa && pPanelWeb && pPanelIa) {
+        const switchPricingTab = (isIa) => {
+          pTabWeb.setAttribute('aria-selected', isIa ? 'false' : 'true');
+          pTabWeb.tabIndex = isIa ? -1 : 0;
+          pTabIa.setAttribute('aria-selected', isIa ? 'true' : 'false');
+          pTabIa.tabIndex = isIa ? 0 : -1;
+          pPanelWeb.hidden = isIa;
+          pPanelIa.hidden = !isIa;
+        };
+
+        pTabWeb.addEventListener('click', () => switchPricingTab(false));
+        pTabIa.addEventListener('click', () => switchPricingTab(true));
+
+        [pTabWeb, pTabIa].forEach((btn, idx, arr) => {
+          btn.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+              e.preventDefault();
+              const next = arr[1 - idx];
+              next.focus();
+              next.click();
+            }
+          });
+        });
+      }
+
+      // Barrido sutil la primera vez que se abre Rediseño web · Antes y después
+      const panelRediseno = document.getElementById('panel-rediseno');
+      const comparison = panelRediseno && panelRediseno.querySelector('.comparison');
+      const slider = panelRediseno && panelRediseno.querySelector('.comparison-control input');
+      if (panelRediseno && comparison && slider && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let swept = false;
+        let sweepRaf = null;
+        const stopDemo = () => {
+          comparison.classList.add('is-interacted');
+          if (sweepRaf) { cancelAnimationFrame(sweepRaf); sweepRaf = null; }
+        };
+        comparison.addEventListener('pointerdown', stopDemo, { once: true });
+        slider.addEventListener('input', stopDemo, { once: true });
+
+        const obs = new MutationObserver(() => {
+          if (swept || panelRediseno.hidden) return;
+          swept = true;
+          obs.disconnect();
+          const t0 = performance.now();
+          const dur = 1150;
+          function step(now) {
+            if (comparison.classList.contains('is-interacted')) return;
+            const p = Math.min(1, (now - t0) / dur);
+            const val = Math.round(50 + Math.sin(p * Math.PI * 2) * 14 * (1 - p * 0.35));
+            comparison.style.setProperty('--split', val + '%');
+            slider.value = val;
+            if (p < 1) sweepRaf = requestAnimationFrame(step);
+            else {
+              comparison.style.setProperty('--split', '50%');
+              slider.value = 50;
+            }
+          }
+          sweepRaf = requestAnimationFrame(step);
+        });
+        obs.observe(panelRediseno, { attributes: true, attributeFilter: ['hidden'] });
+      }
+    });

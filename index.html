@@ -82,12 +82,14 @@
         ],
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
-          "name": "Servicios de GUX Studio",
+          "name": "Planes y Servicios de GUX Studio",
           "itemListElement": [
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sitios web para empresas" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Landing pages para campañas" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Rediseño web" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Asistente Comercial 24/7 para WhatsApp e Instagram" } }
+            { "@type": "Offer", "name": "Landing Esencial", "price": "220000", "priceCurrency": "CLP", "url": "https://gux-studio.pages.dev/#precios", "itemOffered": { "@type": "Service", "name": "Landing Esencial" } },
+            { "@type": "Offer", "name": "Asistente IA 24/7 (Solo Bot)", "price": "290000", "priceCurrency": "CLP", "url": "https://gux-studio.pages.dev/#precios", "itemOffered": { "@type": "Service", "name": "Asistente IA 24/7 (Solo Bot)" } },
+            { "@type": "Offer", "name": "Web Corporativa + IA", "price": "450000", "priceCurrency": "CLP", "url": "https://gux-studio.pages.dev/#precios", "itemOffered": { "@type": "Service", "name": "Web Corporativa + IA" } },
+            { "@type": "Offer", "name": "Tienda Online (WooCommerce)", "price": "650000", "priceCurrency": "CLP", "url": "https://gux-studio.pages.dev/#precios", "itemOffered": { "@type": "Service", "name": "Tienda Online (WooCommerce)" } },
+            { "@type": "Offer", "name": "Web + IA + Chatwoot", "price": "790000", "priceCurrency": "CLP", "url": "https://gux-studio.pages.dev/#precios", "itemOffered": { "@type": "Service", "name": "Web + IA + Chatwoot" } },
+            { "@type": "Offer", "name": "Sistema Full Atención + IA", "price": "1150000", "priceCurrency": "CLP", "url": "https://gux-studio.pages.dev/#precios", "itemOffered": { "@type": "Service", "name": "Sistema Full Atención + IA" } }
           ]
         },
         "workExample": [
@@ -146,6 +148,14 @@
           },
           {
             "@type": "Question",
+            "name": "¿El asistente tiene costos mensuales de WhatsApp o Inteligencia Artificial?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "La instalación y puesta en marcha se pagan una sola vez. Meta otorga 1.000 conversaciones gratuitas todos los meses en WhatsApp e Instagram es 100% gratis, por lo que para la mayoría de los negocios el costo mensual en mensajes es $0. La inteligencia artificial también está configurada para operar sin costo en el volumen habitual. Solo en los planes que llevan bandeja para ejecutivos (Chatwoot), el primer mes de servidor va incluido y luego la mantención mensual y hosting es opcional desde $25.000 CLP/mes."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "¿Cuánto demora un proyecto y qué incluye?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -157,1104 +167,33 @@
     ]
   }
   </script>
-  <style>
-    /* Header por encima del escenario sticky y fix de contraste sobre a { color: inherit } */
-    .site-head { z-index: 60; }
-    .sw-contained { border-bottom: 1px solid var(--border); }
-    .sw-copy__cta a.sw-btn--primary { color: #10101b; background: #f6f4ed; }
-    .sw-copy__cta a.sw-btn--primary:hover { color: #10101b; background: var(--sw-accent, #d9ef9b); }
-    .sw-copy__cta a.sw-btn--ghost { color: var(--sw-ink, #f6f4ed); }
-
-    /* Mejoras de animación y profundidad en Cómo trabajamos (#proceso) */
-    .process-steps li {
-      transition: transform .35s var(--ease);
-    }
-    .process-steps li:nth-child(1)::before { transition-delay: .05s; }
-    .process-steps li:nth-child(2)::before { transition-delay: .28s; }
-    .process-steps li:nth-child(3)::before { transition-delay: .52s; }
-
-    .process-steps .step-visual {
-      position: relative;
-      transition: border-color .35s var(--ease), box-shadow .35s var(--ease), transform .35s var(--ease);
-    }
-    .process-steps li:hover .step-visual {
-      border-color: color-mix(in srgb, var(--lime) 55%, transparent);
-      box-shadow: 0 18px 40px rgba(8, 8, 16, .48);
-      transform: translateY(-4px);
-    }
-
-    /* Etapa 01: Conversamos (indicador escribiendo + respuesta) */
-    .brief-visual { position: relative; }
-    .brief-typing {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      align-self: end;
-      padding: 8px 12px;
-      border-radius: 9px 9px 0 9px;
-      background: #2f2a42;
-      opacity: 0;
-    }
-    .brief-typing i {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--lime);
-      animation: sw-dot-bounce .9s ease-in-out infinite;
-    }
-    .brief-typing i:nth-child(2) { animation-delay: .15s; }
-    .brief-typing i:nth-child(3) { animation-delay: .3s; }
-    .in-view .brief-visual div:first-child { animation: step-in .35s var(--ease) .05s both; }
-    .in-view .brief-visual .brief-typing { animation: typing-window .75s var(--ease) .25s both; }
-    .in-view .brief-visual div:last-child { animation: step-in .38s var(--ease) .85s both; }
-
-    @keyframes sw-dot-bounce {
-      0%, 80%, 100% { transform: translateY(0); opacity: .45; }
-      40% { transform: translateY(-3px); opacity: 1; }
-    }
-    @keyframes typing-window {
-      0% { opacity: 0; transform: translateY(4px); max-height: 40px; margin-bottom: 0; }
-      15%, 78% { opacity: 1; transform: translateY(0); max-height: 40px; margin-bottom: 0; }
-      100% { opacity: 0; max-height: 0; padding-block: 0; margin: -6% 0 0; overflow: hidden; }
-    }
-
-    /* Etapa 02: Diseñamos (ensamblado magnético + pulso en CTA) */
-    .in-view .wireframe-visual .wireframe { animation: service-fade .3s var(--ease) .25s both; }
-    .in-view .wireframe-visual i:nth-child(1) { animation: wire-pop .38s var(--ease) .32s both; }
-    .in-view .wireframe-visual i:nth-child(2) { animation: wire-pop .38s var(--ease) .42s both; }
-    .in-view .wireframe-visual i:nth-child(3) { animation: wire-pop .38s var(--ease) .50s both; }
-    .in-view .wireframe-visual i:nth-child(5) { animation: wire-pop .42s var(--ease) .60s both; }
-    .in-view .wireframe-visual i:nth-child(4) { animation: wire-pop .42s var(--ease) .72s both, cta-pulse 2.4s ease-in-out 1.2s infinite; }
-    @keyframes wire-pop {
-      from { opacity: 0; transform: scale(.88) translateY(6px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    @keyframes cta-pulse {
-      0%, 100% { filter: brightness(1); }
-      50% { filter: brightness(1.25); }
-    }
-
-    /* Etapa 03: Publicamos (cross-morph + sheen + profundidad del móvil) */
-    .launch-visual::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 5;
-      pointer-events: none;
-      background: linear-gradient(115deg, transparent 30%, rgba(217, 239, 155, .18) 50%, transparent 70%);
-      transform: translateX(-120%);
-    }
-    .in-view .launch-visual::after {
-      animation: launch-sheen 1.1s var(--ease) .95s 1;
-    }
-    .in-view .launch-draft { animation: draft-out .55s ease-out .45s both; }
-    .in-view .launch-desktop { animation: step-in .45s var(--ease) .62s both; }
-    .in-view .launch-phone {
-      animation: phone-enter .48s var(--ease) .82s both;
-      transition: transform .35s var(--ease);
-    }
-    .process-steps li:hover .launch-phone {
-      transform: translate3d(-4px, -6px, 0) scale(1.03);
-    }
-    @keyframes phone-enter {
-      from { opacity: 0; transform: translateY(14px) scale(.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @keyframes launch-sheen {
-      from { transform: translateX(-120%); }
-      to { transform: translateX(120%); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .brief-typing { display: none; }
-      .process-steps li:hover .step-visual,
-      .process-steps li:hover .launch-phone { transform: none; }
-      .in-view .launch-visual::after { animation: none; }
-    }
-
-    /* Mejoras visuales en Servicios (#servicios) */
-    .service-tabs button span {
-      display: inline-block;
-      transition: transform .22s var(--ease);
-    }
-    .service-tabs button:hover span,
-    .service-tabs button[aria-selected="true"] span {
-      transform: translate(3px, -3px);
-    }
-    .service-tabs button[aria-selected="true"] {
-      box-shadow: inset 3px 0 var(--lime), 0 0 24px rgba(217, 239, 155, .07);
-    }
-    .service-panels .service-preview,
-    .service-panels .comparison {
-      animation: service-deck-in .42s var(--ease) both;
-      box-shadow: 0 20px 44px rgba(8, 8, 16, .42);
-    }
-    .comparison .service-preview {
-      animation: none;
-      box-shadow: none;
-    }
-    @keyframes service-deck-in {
-      from { opacity: 0; transform: translateY(10px) scale(1.02); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .comparison:not(.is-interacted) .comparison-divider span {
-      animation: handle-pulse 2.2s ease-in-out infinite;
-    }
-    @keyframes handle-pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(217, 239, 155, .48); }
-      60% { box-shadow: 0 0 0 10px rgba(217, 239, 155, 0); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .service-tabs button span { transition: none; }
-      .service-panels .service-preview,
-      .service-panels .comparison { animation: none; }
-      .comparison:not(.is-interacted) .comparison-divider span { animation: none; }
-      .assistant-typing { display: none !important; }
-      .assistant-msg, .assistant-badge, .svc-anim { animation: none !important; opacity: 1 !important; transform: none !important; }
-    }
-
-    /* Maquetas visuales: Sitios para empresas & Landing pages */
-    .svc-frame {
-      aspect-ratio: 1.6;
-      position: relative;
-      container-type: inline-size;
-      overflow: hidden;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background:
-        radial-gradient(70% 60% at 85% 12%, rgba(217, 239, 155, .11), transparent 70%),
-        radial-gradient(50% 55% at 10% 90%, rgba(122, 167, 255, .09), transparent 70%),
-        #161524;
-      display: flex;
-      flex-direction: column;
-      color: var(--paper);
-      font-size: 2.1cqw;
-    }
-    .svc-chrome {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2cqw;
-      padding: 1.7cqw 2.8cqw;
-      background: rgba(255, 255, 255, .035);
-      border-bottom: 1px solid rgba(255, 255, 255, .08);
-    }
-    .svc-dots {
-      display: inline-flex;
-      gap: .85cqw;
-      align-items: center;
-    }
-    .svc-dots i {
-      width: 1.15cqw;
-      height: 1.15cqw;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, .22);
-      display: block;
-    }
-    .svc-url {
-      padding: .5cqw 2.2cqw;
-      border-radius: 999px;
-      background: rgba(16, 16, 27, .75);
-      border: 1px solid rgba(255, 255, 255, .09);
-      color: var(--muted);
-      font-size: 1.65cqw;
-      letter-spacing: .01em;
-    }
-    .svc-tag {
-      font-size: 1.6cqw;
-      font-weight: 600;
-      color: var(--lime);
-      background: rgba(217, 239, 155, .12);
-      border: 1px solid rgba(217, 239, 155, .28);
-      padding: .45cqw 1.25cqw;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .svc-body {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 2.6cqw 3.2cqw 2.8cqw;
-      min-height: 0;
-    }
-    .svc-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2cqw;
-      font-size: 1.7cqw;
-    }
-    .svc-nav strong {
-      font-size: 2.1cqw;
-      font-weight: 650;
-      letter-spacing: -.03em;
-    }
-    .svc-nav-links {
-      display: flex;
-      align-items: center;
-      gap: 2cqw;
-      color: var(--muted);
-    }
-    .svc-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: .7cqw;
-      background: var(--lime);
-      color: #14170c;
-      font-weight: 650;
-      font-size: 1.7cqw;
-      padding: .85cqw 1.7cqw;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .svc-corp-hero {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 3cqw;
-      align-items: center;
-      margin: 1.4cqw 0;
-    }
-    .svc-eyebrow {
-      font-size: 1.5cqw;
-      text-transform: uppercase;
-      letter-spacing: .12em;
-      color: var(--lime);
-      font-weight: 600;
-    }
-    .svc-corp-hero h3,
-    .svc-landing-main h3 {
-      margin: .9cqw 0 1cqw;
-      font: 5.2cqw/.98 Georgia, serif;
-      letter-spacing: -.035em;
-      font-weight: 400;
-      color: var(--paper);
-    }
-    .svc-corp-hero p,
-    .svc-landing-main p {
-      margin: 0 0 1.6cqw;
-      font-size: 1.8cqw;
-      line-height: 1.4;
-      color: var(--muted);
-    }
-    .svc-photo {
-      position: relative;
-      aspect-ratio: 1.55;
-      border-radius: 1.2cqw;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, .14);
-    }
-    .svc-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .svc-photo span {
-      position: absolute;
-      left: 1.2cqw;
-      bottom: 1.2cqw;
-      background: rgba(16, 16, 27, .82);
-      border: 1px solid rgba(255, 255, 255, .14);
-      padding: .45cqw 1.1cqw;
-      border-radius: 999px;
-      font-size: 1.45cqw;
-      color: var(--paper);
-    }
-    .svc-cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.6cqw;
-    }
-    .svc-card {
-      padding: 1.5cqw 1.7cqw;
-      border-radius: 1.1cqw;
-      background: rgba(255, 255, 255, .04);
-      border: 1px solid rgba(255, 255, 255, .09);
-    }
-    .svc-card b {
-      display: block;
-      font-size: 1.75cqw;
-      color: var(--paper);
-      margin-bottom: .45cqw;
-    }
-    .svc-card span {
-      display: block;
-      font-size: 1.5cqw;
-      color: var(--muted);
-      line-height: 1.3;
-    }
-    /* Variante Landing Page */
-    .svc-landing .svc-body {
-      background: radial-gradient(60% 70% at 75% 50%, rgba(217, 239, 155, .08), transparent 72%);
-    }
-    .svc-landing-main {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 3.2cqw;
-      align-items: center;
-      margin: auto 0;
-    }
-    .svc-landing-checks {
-      display: flex;
-      flex-direction: column;
-      gap: .8cqw;
-      margin-bottom: 2cqw;
-      font-size: 1.8cqw;
-      color: var(--paper);
-    }
-    .svc-landing-checks span b {
-      color: var(--lime);
-      margin-right: .6cqw;
-    }
-    .svc-landing-card {
-      padding: 1.8cqw;
-      border-radius: 1.4cqw;
-      background: rgba(255, 255, 255, .045);
-      border: 1px solid rgba(217, 239, 155, .25);
-      display: flex;
-      flex-direction: column;
-      gap: 1.4cqw;
-    }
-    .svc-landing-card .svc-photo {
-      aspect-ratio: 1.65;
-    }
-    .svc-landing-stat {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 1.65cqw;
-      color: var(--muted);
-    }
-    .svc-landing-stat strong {
-      color: var(--lime);
-      font-weight: 650;
-    }
-    .svc-anim { opacity: 0; }
-    #panel-empresa:not([hidden]) .svc-anim,
-    #panel-campana:not([hidden]) .svc-anim {
-      animation: msg-in .38s var(--ease) both;
-    }
-    #panel-empresa:not([hidden]) .svc-d1,
-    #panel-campana:not([hidden]) .svc-d1 { animation-delay: .06s; }
-    #panel-empresa:not([hidden]) .svc-d2,
-    #panel-campana:not([hidden]) .svc-d2 { animation-delay: .18s; }
-    #panel-empresa:not([hidden]) .svc-d3,
-    #panel-campana:not([hidden]) .svc-d3 { animation-delay: .3s; }
-
-    /* Simulador visual Asistente Comercial 24/7 */
-    .assistant-demo {
-      aspect-ratio: 1.6;
-      position: relative;
-      container-type: inline-size;
-      overflow: hidden;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background:
-        radial-gradient(65% 55% at 85% 15%, rgba(217, 239, 155, .13), transparent 70%),
-        radial-gradient(50% 50% at 15% 85%, rgba(122, 167, 255, .10), transparent 70%),
-        #171625;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 3.4cqw 4cqw;
-      color: var(--paper);
-      font-size: 2.35cqw;
-    }
-    .assistant-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2cqw;
-      padding-bottom: 2.2cqw;
-      border-bottom: 1px solid rgba(255, 255, 255, .09);
-    }
-    .assistant-channels {
-      display: inline-flex;
-      align-items: center;
-      gap: 1.4cqw;
-      font-weight: 600;
-      font-size: 2.05cqw;
-      letter-spacing: .02em;
-    }
-    .assistant-channels i {
-      width: 1.25cqw;
-      height: 1.25cqw;
-      border-radius: 50%;
-      background: #4ade80;
-      box-shadow: 0 0 0 .5cqw rgba(74, 222, 128, .22);
-      display: inline-block;
-    }
-    .assistant-channels span {
-      color: var(--muted);
-      font-weight: 500;
-      padding: .55cqw 1.3cqw;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, .06);
-      border: 1px solid rgba(255, 255, 255, .1);
-      font-size: 1.75cqw;
-    }
-    .assistant-badge {
-      font-size: 1.75cqw;
-      font-weight: 600;
-      color: #10101b;
-      background: var(--lime);
-      padding: .6cqw 1.4cqw;
-      border-radius: 999px;
-      white-space: nowrap;
-      opacity: 0;
-    }
-    #panel-asistente:not([hidden]) .assistant-badge {
-      animation: msg-in .4s var(--ease) 2.55s both;
-    }
-    .assistant-chat {
-      display: flex;
-      flex-direction: column;
-      gap: 1.6cqw;
-      margin-top: 2.2cqw;
-    }
-    .assistant-msg {
-      max-width: 78%;
-      padding: 1.7cqw 2.2cqw;
-      border-radius: 2cqw;
-      line-height: 1.38;
-      font-size: 2.15cqw;
-      opacity: 0;
-    }
-    .assistant-msg.is-user {
-      align-self: flex-start;
-      background: rgba(255, 255, 255, .08);
-      border: 1px solid rgba(255, 255, 255, .1);
-      border-bottom-left-radius: .5cqw;
-      color: var(--paper);
-    }
-    .assistant-msg.is-bot {
-      align-self: flex-end;
-      background: rgba(217, 239, 155, .13);
-      border: 1px solid rgba(217, 239, 155, .32);
-      border-bottom-right-radius: .5cqw;
-      color: #f6f4ed;
-    }
-    .assistant-msg small {
-      display: block;
-      margin-top: .7cqw;
-      font-size: 1.7cqw;
-      color: var(--lime);
-      font-weight: 600;
-    }
-    .assistant-typing {
-      align-self: flex-end;
-      display: inline-flex;
-      align-items: center;
-      gap: .7cqw;
-      padding: 1.3cqw 1.9cqw;
-      border-radius: 2cqw;
-      border-bottom-right-radius: .5cqw;
-      background: rgba(217, 239, 155, .1);
-      border: 1px solid rgba(217, 239, 155, .2);
-      opacity: 0;
-    }
-    .assistant-typing i {
-      width: .9cqw;
-      height: .9cqw;
-      border-radius: 50%;
-      background: var(--lime);
-      animation: sw-dot-bounce .9s ease-in-out infinite;
-    }
-    .assistant-typing i:nth-child(2) { animation-delay: .15s; }
-    .assistant-typing i:nth-child(3) { animation-delay: .3s; }
-    #panel-asistente:not([hidden]) .assistant-m1 { animation: msg-in .35s var(--ease) .15s both; }
-    #panel-asistente:not([hidden]) .assistant-typing { animation: typing-brief .7s var(--ease) .55s both; }
-    #panel-asistente:not([hidden]) .assistant-m2 { animation: msg-in .38s var(--ease) 1.15s both; }
-    #panel-asistente:not([hidden]) .assistant-m3 { animation: msg-in .35s var(--ease) 1.85s both; }
-    #panel-asistente:not([hidden]) .assistant-m4 { animation: msg-in .38s var(--ease) 2.45s both; }
-    @keyframes msg-in {
-      from { opacity: 0; transform: translateY(1.2cqw); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes typing-brief {
-      0% { opacity: 0; transform: translateY(.8cqw); }
-      20%, 75% { opacity: 1; transform: translateY(0); }
-      100% { opacity: 0; display: none; }
-    }
-
-    /* Encuadre móvil: escena 1 en 50dvh (ambar-movil) y escenas 2-4 en 16:9 completo sin recorte */
-    @media (max-width: 860px) {
-      .sw-scene {
-        height: 50vh;
-        height: 50dvh;
-        bottom: auto;
-      }
-      .sw-scene:not(:first-child) {
-        top: 13vh;
-        top: 13dvh;
-        height: auto;
-        aspect-ratio: 16 / 9;
-        bottom: auto;
-      }
-      .sw-scene::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: 2;
-        pointer-events: none;
-        background: linear-gradient(180deg, rgba(16, 16, 27, .42) 0%, transparent 25%, rgba(16, 16, 27, .78) 82%, #10101b 100%);
-      }
-      .sw-scene__video, .sw-scene__still { object-position: center center; }
-      .sw-scene:first-child .sw-scene__video, .sw-scene:first-child .sw-scene__still { object-position: 82% center; }
-      .sw-copylayer::before {
-        height: 62%;
-        background: linear-gradient(0deg, #10101b 58%, rgba(16, 16, 27, .85) 80%, transparent 100%);
-      }
-      .sw-copy {
-        bottom: calc(clamp(46px, 8dvh, 74px) + env(safe-area-inset-bottom));
-      }
-      .sw-copy:not(:first-child) {
-        top: calc(13vh + 56.25vw + 14px);
-        top: calc(13dvh + 56.25vw + 14px);
-        bottom: auto;
-      }
-      .sw-mockup { display: none; }
-    }
-
-    footer { flex-wrap: wrap; }
-    .footer-legal { color: var(--muted); font-size: 13px; }
-
-    /* Chat en vivo integrado (Fase 4: botón en Servicios + burbuja flotante) */
-    .assistant-panel-cta {
-      margin-top: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-    }
-    .assistant-try-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 44px;
-      padding: 10px 18px;
-      border-radius: 999px;
-      border: 0;
-      background: var(--lime);
-      color: #14170c;
-      font-size: 14px;
-      font-weight: 600;
-      transition: background .2s ease, transform .2s ease;
-    }
-    .assistant-try-btn:hover { background: #e9f8bb; transform: translateY(-1px); }
-    .gux-fab {
-      position: fixed;
-      right: clamp(16px, 2.4vw, 28px);
-      bottom: calc(clamp(16px, 2.4vw, 28px) + env(safe-area-inset-bottom));
-      z-index: 80;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      min-height: 48px;
-      padding: 10px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(217, 239, 155, .42);
-      background: rgba(20, 19, 32, .92);
-      backdrop-filter: blur(12px);
-      color: var(--paper);
-      font-size: 13.5px;
-      font-weight: 600;
-      box-shadow: 0 12px 32px rgba(5, 5, 12, .55);
-      transition: transform .2s var(--ease), border-color .2s ease, background .2s ease;
-    }
-    .gux-fab:hover { transform: translateY(-2px); border-color: var(--lime); background: #1e1d30; }
-    .gux-fab i {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #4ade80;
-      box-shadow: 0 0 0 4px rgba(74, 222, 128, .22);
-    }
-    .gux-drawer {
-      position: fixed;
-      right: clamp(12px, 2.4vw, 28px);
-      bottom: calc(clamp(12px, 2.4vw, 28px) + env(safe-area-inset-bottom));
-      z-index: 90;
-      width: min(390px, calc(100vw - 24px));
-      height: min(560px, calc(100dvh - 32px));
-      display: flex;
-      flex-direction: column;
-      background: #151423;
-      border: 1px solid rgba(255, 255, 255, .16);
-      border-radius: 18px;
-      box-shadow: 0 24px 60px rgba(4, 4, 10, .72);
-      overflow: hidden;
-    }
-    .gux-drawer-head {
-      padding: 14px 16px;
-      background: #1c1b2e;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .gux-drawer-title { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 650; }
-    .gux-drawer-title i { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 3px rgba(74, 222, 128, .22); }
-    .gux-drawer-sub { font-size: 11.5px; color: var(--muted); font-weight: 400; }
-    .gux-drawer-close {
-      background: transparent;
-      border: 0;
-      color: var(--muted);
-      font-size: 16px;
-      cursor: pointer;
-      padding: 4px;
-      line-height: 1;
-      border-radius: 4px;
-      transition: color .2s ease;
-    }
-    .gux-drawer-close:hover { color: var(--paper); }
-    .gux-drawer-msgs {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      scroll-behavior: smooth;
-    }
-    .gux-msg {
-      max-width: 82%;
-      padding: 10px 14px;
-      border-radius: 14px;
-      font-size: 13.5px;
-      line-height: 1.42;
-      word-break: break-word;
-    }
-    .gux-msg.is-user {
-      align-self: flex-end;
-      background: var(--lime);
-      color: #10101b;
-      border-bottom-right-radius: 2px;
-      font-weight: 500;
-    }
-    .gux-msg.is-bot {
-      align-self: flex-start;
-      background: rgba(255, 255, 255, .08);
-      border: 1px solid rgba(255, 255, 255, .1);
-      color: #f6f4ed;
-      border-bottom-left-radius: 2px;
-    }
-    .gux-msg.is-typing {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 12px 16px;
-    }
-    .gux-msg.is-typing b {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--lime);
-      animation: sw-dot-bounce .9s ease-in-out infinite;
-      display: inline-block;
-    }
-    .gux-msg.is-typing b:nth-child(2) { animation-delay: .15s; }
-    .gux-msg.is-typing b:nth-child(3) { animation-delay: .3s; }
-    .gux-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 0 16px 10px;
-    }
-    .gux-chip {
-      background: rgba(255, 255, 255, .06);
-      border: 1px solid rgba(255, 255, 255, .14);
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 11.5px;
-      font-weight: 500;
-      transition: all .2s ease;
-    }
-    .gux-chip:hover {
-      background: rgba(217, 239, 155, .15);
-      border-color: var(--lime);
-      color: var(--paper);
-    }
-    .gux-drawer-form {
-      padding: 12px 14px;
-      background: #181728;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .gux-drawer-row { display: flex; gap: 8px; }
-    .gux-drawer-input {
-      flex: 1;
-      background: rgba(255, 255, 255, .06);
-      border: 1px solid rgba(255, 255, 255, .14);
-      border-radius: 999px;
-      padding: 9px 15px;
-      color: var(--paper);
-      font-size: 13px;
-      outline: none;
-    }
-    .gux-drawer-input:focus { border-color: var(--lime); }
-    .gux-drawer-send {
-      background: var(--lime);
-      color: #10101b;
-      border: 0;
-      border-radius: 999px;
-      padding: 0 16px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background .2s ease;
-    }
-    .gux-drawer-send:hover { background: #e9f8bb; }
-    .gux-drawer-send:disabled { opacity: .5; cursor: not-allowed; }
-    .gux-drawer-wa {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--muted);
-      padding: 0 4px;
-    }
-    .gux-drawer-wa a { color: var(--lime); text-decoration: underline; }
-
-    /* Estilos de Sección Planes y Paquetes (#precios) */
-    .pricing {
-      position: relative;
-      background: radial-gradient(ellipse at 50% 0%, rgba(36, 32, 56, .55), transparent 68%), #13131f;
-      border-top: 1px solid var(--border);
-    }
-    .questions {
-      background: #1a1929;
-      border-top: 1px solid var(--border);
-    }
-    .pricing-heading {
-      max-width: 65ch;
-      margin-bottom: 32px;
-    }
-    .pricing-heading .section-title {
-      line-height: 1.12;
-      margin-bottom: 16px;
-    }
-    .pricing-heading p {
-      color: var(--muted);
-      line-height: 1.6;
-      margin-top: 0;
-      font-size: clamp(15px, 1.3vw, 17px);
-    }
-    .pricing-tabs-wrapper {
-      display: flex;
-      justify-content: flex-start;
-      margin-bottom: 34px;
-    }
-    .pricing-tabs {
-      display: inline-flex;
-      background: #0d0d17;
-      border: 1px solid var(--border);
-      padding: 4px;
-      border-radius: 999px;
-      gap: 4px;
-    }
-    .pricing-tabs button {
-      background: transparent;
-      border: 0;
-      color: var(--muted);
-      font-size: 13.5px;
-      font-weight: 550;
-      padding: 10px 22px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all .22s var(--ease);
-      white-space: nowrap;
-    }
-    .pricing-tabs button:hover {
-      color: var(--paper);
-    }
-    .pricing-tabs button[aria-selected="true"] {
-      background: var(--lime);
-      color: #10101b;
-      font-weight: 650;
-    }
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: clamp(16px, 2.2vw, 26px);
-      align-items: stretch;
-    }
-    @media (max-width: 960px) {
-      .pricing-grid {
-        grid-template-columns: 1fr;
-        max-width: 520px;
-        margin: 0 auto;
-      }
-    }
-    .pricing-card {
-      position: relative;
-      background: #181726;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: clamp(24px, 2.5vw, 32px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform .28s var(--ease), border-color .28s var(--ease), box-shadow .28s var(--ease);
-    }
-    .pricing-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(255, 255, 255, .24);
-      box-shadow: 0 16px 36px rgba(8, 8, 16, .45);
-    }
-    .pricing-card.is-featured {
-      background: linear-gradient(180deg, #1e1c30 0%, #171625 100%);
-      border-color: rgba(217, 239, 155, .42);
-      box-shadow: 0 12px 32px rgba(217, 239, 155, .08);
-    }
-    .pricing-card.is-featured:hover {
-      border-color: var(--lime);
-      box-shadow: 0 18px 44px rgba(217, 239, 155, .18);
-    }
-    .pricing-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 650;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, .06);
-      color: var(--muted);
-      margin-bottom: 14px;
-      border: 1px solid rgba(255, 255, 255, .1);
-    }
-    .pricing-badge.is-featured-badge {
-      background: rgba(217, 239, 155, .15);
-      color: var(--lime);
-      border: 1px solid rgba(217, 239, 155, .35);
-    }
-    .pricing-card h3 {
-      font-size: clamp(21px, 1.8vw, 25px);
-      font-weight: 650;
-      letter-spacing: -.03em;
-      color: var(--paper);
-      margin-bottom: 8px;
-    }
-    .pricing-desc {
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.5;
-      min-height: 40px;
-      margin-bottom: 16px;
-    }
-    .pricing-price-wrap {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .pricing-subnote {
-      font-size: 11.5px;
-      color: var(--lime);
-      margin-top: -2px;
-      margin-bottom: 12px;
-      font-weight: 500;
-      line-height: 1.35;
-    }
-    .pricing-price {
-      font-size: clamp(32px, 2.8vw, 42px);
-      font-weight: 700;
-      letter-spacing: -.035em;
-      color: var(--paper);
-      line-height: 1;
-    }
-    .pricing-currency {
-      font-size: 12.5px;
-      color: var(--muted);
-      font-weight: 500;
-    }
-    .pricing-delivery {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 12.5px;
-      color: var(--muted);
-      padding: 6px 10px;
-      background: rgba(255, 255, 255, .04);
-      border-radius: 6px;
-      margin-bottom: 20px;
-      width: fit-content;
-    }
-    .pricing-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--lime);
-      box-shadow: 0 0 8px var(--lime);
-    }
-    .pricing-delivery strong {
-      color: var(--paper);
-    }
-    .pricing-features {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 28px;
-      border-top: 1px solid rgba(255, 255, 255, .08);
-      padding-top: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      font-size: 13.5px;
-      color: #dfdbe8;
-      line-height: 1.45;
-    }
-    .pricing-features li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-    }
-    .pricing-features li::before {
-      content: "•";
-      color: var(--lime);
-      font-weight: 700;
-      font-size: 18px;
-      line-height: 1;
-      flex-shrink: 0;
-    }
-    .pricing-features strong {
-      color: var(--paper);
-    }
-    .pricing-cta {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      min-height: 48px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      text-align: center;
-      transition: all .2s ease;
-      border: 1px solid var(--border);
-      background: #ffffff0a;
-      color: var(--paper);
-      margin-top: auto;
-    }
-    .pricing-cta:hover {
-      background: #ffffff20;
-      border-color: rgba(255, 255, 255, .3);
-      color: var(--paper);
-    }
-    .pricing-card.is-featured .pricing-cta {
-      background: var(--lime);
-      color: #10101b;
-      border: 0;
-      box-shadow: 0 4px 16px rgba(217, 239, 155, .22);
-    }
-    .pricing-card.is-featured .pricing-cta:hover {
-      background: #e9f8bb;
-      box-shadow: 0 6px 20px rgba(217, 239, 155, .32);
-      color: #10101b;
-    }
-    .pricing-footer {
-      margin-top: clamp(36px, 4vw, 54px);
-      padding-top: 30px;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 24px;
-      align-items: center;
-    }
-    @media (max-width: 820px) {
-      .pricing-footer { grid-template-columns: 1fr; }
-    }
-    .pricing-guarantee {
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-    }
-    .guarantee-icon {
-      font-size: 20px;
-      color: var(--lime);
-      line-height: 1;
-      padding-top: 2px;
-    }
-    .pricing-guarantee strong {
-      display: block;
-      font-size: 14px;
-      color: var(--paper);
-      margin-bottom: 6px;
-    }
-    .pricing-guarantee-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-    .pricing-guarantee-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
-    .pricing-guarantee-list li::before {
-      content: "•";
-      color: var(--lime);
-      font-weight: 700;
-      font-size: 16px;
-      line-height: 1;
-      flex-shrink: 0;
-    }
-    .pricing-custom {
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.5;
-      text-align: right;
-    }
-    @media (max-width: 820px) {
-      .pricing-custom { text-align: left; }
-    }
-    .pricing-custom a {
-      color: var(--lime);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      font-weight: 550;
-    }
-    .pricing-custom a:hover {
-      color: #e9f8bb;
-    }
-  </style>
+  <link rel="stylesheet" href="sitio.css">
 </head>
 <body>
-  <a class="skip" href="#servicios">Saltar al contenido</a>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-head">
     <a class="brand" href="#inicio" aria-label="GUX Studio, inicio"><strong>GUX</strong> Studio</a>
     <nav aria-label="Navegación principal">
       <a href="#proyectos" id="nav-proyectos">Proyectos</a><a href="#servicios">Servicios</a>
-      <a href="#proceso">Cómo trabajamos</a><a href="#precios">Planes</a><a href="#contacto">Contacto ↗</a>
+      <a href="#proceso">Cómo trabajamos</a><a href="#nosotros">Nosotros</a><a href="#precios">Planes</a><a href="#contacto">Contacto ↗</a>
     </nav>
     <details class="mobile-menu">
       <summary>Menú</summary>
       <nav aria-label="Navegación móvil">
         <a href="#proyectos" id="nav-proyectos-m">Proyectos</a><a href="#servicios">Servicios</a>
-        <a href="#proceso">Cómo trabajamos</a><a href="#precios">Planes</a><a href="#contacto">Contacto ↗</a>
+        <a href="#proceso">Cómo trabajamos</a><a href="#nosotros">Nosotros</a><a href="#precios">Planes</a><a href="#contacto">Contacto ↗</a>
       </nav>
     </details>
   </header>
 
   <main id="contenido">
     <section id="inicio" aria-label="Apertura y portafolio interactivo">
+      <h1 class="visually-hidden">GUX Studio · Diseño de sitios web a medida y asistentes comerciales 24/7 en Chile</h1>
       <div id="world"></div>
       <div hidden aria-hidden="true">
-        <article class="project linea"><div class="project-art"><img src="assets/estudio.webp" alt="" width="1344" height="752"><div class="project-top"><strong>Línea Estudio</strong><span>Estudio · Proyectos · Contacto</span></div><div class="project-copy"><small>Arquitectura interior</small><p>La forma<br>de habitar.</p><span>Conoce el estudio ↗</span></div></div></article>
-        <article class="project ritmo"><div class="project-art"><img src="assets/ritmo.webp" alt="" width="1344" height="752"><div class="project-top"><strong>Sala Ritmo</strong><span>Agenda · La sala</span></div><div class="project-copy"><small>Música en vivo</small><p>Suena<br>la noche.</p><span>Ver programación ↗</span></div></div></article>
-        <article class="project austral"><div class="project-art"><img src="assets/austral.webp" alt="" width="1344" height="752"><div class="project-top"><strong>Refugio Austral</strong><span>El refugio · Consultas</span></div><div class="project-copy"><small>Sur de Chile</small><p>A orillas<br>del bosque.</p><span>Consultar disponibilidad ↗</span></div></div></article>
+        <article class="project linea"><div class="project-art"><img src="assets/estudio.webp" alt="Portafolio Línea Estudio, arquitectura interior" width="1344" height="752"><div class="project-top"><strong>Línea Estudio</strong><span>Estudio · Proyectos · Contacto</span></div><div class="project-copy"><small>Arquitectura interior</small><p>La forma<br>de habitar.</p><span>Conoce el estudio ↗</span></div></div></article>
+        <article class="project ritmo"><div class="project-art"><img src="assets/ritmo.webp" alt="Landing page Sala Ritmo, música en vivo" width="1344" height="752"><div class="project-top"><strong>Sala Ritmo</strong><span>Agenda · La sala</span></div><div class="project-copy"><small>Música en vivo</small><p>Suena<br>la noche.</p><span>Ver programación ↗</span></div></div></article>
+        <article class="project austral"><div class="project-art"><img src="assets/austral.webp" alt="Sitio web turístico Refugio Austral en el sur de Chile" width="1344" height="752"><div class="project-top"><strong>Refugio Austral</strong><span>El refugio · Consultas</span></div><div class="project-copy"><small>Sur de Chile</small><p>A orillas<br>del bosque.</p><span>Consultar disponibilidad ↗</span></div></div></article>
       </div>
     </section>
 
@@ -1303,7 +242,7 @@
                     <span class="svc-cta">Cotizar proyecto ↗</span>
                   </div>
                   <div class="svc-photo">
-                    <img src="assets/estudio.webp" loading="lazy" alt="">
+                    <img src="assets/estudio.webp" width="1344" height="752" loading="lazy" alt="Ejemplo de sitio web corporativo para estudio de arquitectura">
                     <span>Portafolio real</span>
                   </div>
                 </div>
@@ -1340,7 +279,7 @@
                   </div>
                   <div class="svc-landing-card svc-anim svc-d3">
                     <div class="svc-photo">
-                      <img src="assets/ritmo.webp" loading="lazy" alt="">
+                      <img src="assets/ritmo.webp" width="1344" height="752" loading="lazy" alt="Ejemplo de landing page enfocada en conversión para campañas">
                       <span>Cupos limitados</span>
                     </div>
                     <div class="svc-landing-stat"><span>Meta / Google Ads</span><strong>1 clic → WhatsApp</strong></div>
@@ -1355,7 +294,7 @@
               <div class="comparison-old" aria-hidden="true">
                 <strong>Refugio Austral</strong>
                 <div class="comparison-old-body">
-                  <img src="assets/austral.webp" loading="lazy" alt="Diseño web para Refugio Austral">
+                  <img src="assets/austral.webp" width="1344" height="752" loading="lazy" alt="Diseño web para Refugio Austral">
                   <div><b>Bienvenidos al refugio</b><p>Alojamiento en el sur de Chile.</p><span>Más información</span></div>
                 </div>
               </div>
@@ -1415,6 +354,35 @@
           <h3>Publicamos</h3><p>Desarrollamos el sitio, lo probamos en computador y celular, y coordinamos contigo su publicación.</p>
         </li>
       </ol>
+    </section>
+
+    <section class="about section-pad" id="nosotros" aria-labelledby="about-title">
+      <div class="about-grid">
+        <div class="about-lead">
+          <span class="about-eyebrow">Sobre GUX Studio · Santiago, Chile</span>
+          <h2 id="about-title" class="section-title">Diseño a medida,<br>trato directo.</h2>
+          <p>Somos un estudio digital independiente en Santiago de Chile enfocado en pymes, marcas y servicios locales. Diseñamos sitios web rápidos y asistentes comerciales 24/7 sin plantillas genéricas ni intermediarios: trabajas directo con quien diseña, programa y deja funcionando tu canal de ventas.</p>
+          <div class="about-meta">
+            <span>Atención a todo Chile</span>
+            <span>·</span>
+            <span>Actualizado: noviembre 2026</span>
+          </div>
+        </div>
+        <div class="about-pillars">
+          <div class="about-pillar">
+            <strong>Trato directo de principio a fin</strong>
+            <p>Sin ejecutivos intermedios ni tickets eternos: conversas directo por WhatsApp con quien construye tu proyecto.</p>
+          </div>
+          <div class="about-pillar">
+            <strong>Tecnología rápida y propia</strong>
+            <p>Código limpio desplegado en infraestructura de borde (Cloudflare), optimizado para cargar en segundos desde el celular.</p>
+          </div>
+          <div class="about-pillar">
+            <strong>Pensado para convertir</strong>
+            <p>Cada sitio y asistente IA se arma con la información real de tu negocio para filtrar curiosos y entregar cotizaciones listas.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="pricing section-pad" id="precios" aria-labelledby="pricing-title">
@@ -1565,7 +533,7 @@
               <li>Traspaso inteligente bot → humano, etiquetas de lead y respuestas rápidas</li>
               <li>1° mes de servidor Cloud y soporte de puesta en marcha incluido</li>
             </ul>
-            <a class="pricing-cta is-featured-cta" href="https://wa.me/56961624983?text=Hola%20GUX%20Studio%2C%20me%20interesa%20el%20plan%20Web%20%2B%20IA%20%2B%20Chatwoot%20(%24790.000%20CLP)" target="_blank" rel="noopener">Elegir Web + Chatwoot <span aria-hidden="true">↗</span></a>
+            <a class="pricing-cta is-featured-cta" href="https://wa.me/56961624983?text=Hola%20GUX%20Studio%2C%20me%20interesa%20contratar%20el%20plan%20Web%20%2B%20IA%20%2B%20Chatwoot%20(%24790.000%20CLP)" target="_blank" rel="noopener">Elegir Web + Chatwoot <span aria-hidden="true">↗</span></a>
           </article>
 
           <!-- Card 3: Sistema Full Atención + IA -->
@@ -1611,6 +579,7 @@
         </div>
         <div class="pricing-custom">
           <p>¿Tu negocio necesita integraciones especiales o más páginas? <a href="https://wa.me/56961624983?text=Hola%20GUX%20Studio%2C%20tengo%20un%20proyecto%20con%20requerimientos%20especiales%20a%20medida..." target="_blank" rel="noopener">Conversemos tu alcance específico ↗</a></p>
+          <button type="button" class="pricing-ask-btn" data-open-chat>¿Dudas sobre qué plan elegir? Pregúntale al asistente IA ↗</button>
         </div>
       </div>
     </section>
@@ -1636,6 +605,10 @@
           <a class="quote quote-alt" href="https://www.instagram.com/gux.web/" target="_blank" rel="noopener">Instagram @gux.web <span aria-hidden="true">↗</span></a>
         </div>
         <p><small style="color:var(--muted)">Santiago de Chile · Teléfono/WhatsApp: <a href="tel:+56961624983" style="text-decoration:underline">+56 9 6162 4983</a> · Correo: <a href="mailto:guxstudio.chile@gmail.com" style="text-decoration:underline">guxstudio.chile@gmail.com</a></small></p>
+        <details style="margin-top:12px; color:var(--muted); font-size:12.5px; max-width:56ch;">
+          <summary style="cursor:pointer; text-decoration:underline; text-underline-offset:3px;">Política de privacidad y uso de datos</summary>
+          <p style="margin-top:8px; line-height:1.5;">Los datos ingresados en el asistente web o enviados por WhatsApp e Instagram (nombre, rubro y requerimientos del proyecto) se utilizan exclusivamente para responder tu consulta y preparar tu cotización comercial. No vendemos ni compartimos tu información con terceros. Puedes solicitar la eliminación de tu historial escribiendo a guxstudio.chile@gmail.com.</p>
+        </details>
       </div>
     </section>
   </main>
@@ -1643,7 +616,7 @@
   <footer><a class="brand" href="#inicio"><strong>GUX</strong> Studio</a><small class="footer-legal">© 2026 GUX Studio · Todos los derechos reservados.</small><a href="https://www.instagram.com/gux.web/" target="_blank" rel="noopener">@gux.web ↗</a></footer>
 
   <button id="gux-chat-fab" class="gux-fab" type="button" aria-label="Probar asistente IA de GUX Studio"><i></i><span>Chatea con GUX IA</span></button>
-  <aside id="gux-chat-drawer" class="gux-drawer" role="dialog" aria-label="Asistente Comercial GUX Studio" hidden>
+  <aside id="gux-chat-drawer" class="gux-drawer" role="dialog" aria-modal="true" aria-label="Asistente Comercial GUX Studio" hidden>
     <div class="gux-drawer-head">
       <div class="gux-drawer-title">
         <i></i>
@@ -1651,7 +624,7 @@
       </div>
       <button id="gux-chat-close" class="gux-drawer-close" type="button" aria-label="Cerrar chat">✕</button>
     </div>
-    <div id="gux-chat-msgs" class="gux-drawer-msgs"></div>
+    <div id="gux-chat-msgs" class="gux-drawer-msgs" aria-live="polite" aria-relevant="additions"></div>
     <div id="gux-chat-chips" class="gux-chips">
       <button class="gux-chip" type="button" data-prompt="Hola, quiero cotizar un sitio web para mi empresa">Cotizar sitio web</button>
       <button class="gux-chip" type="button" data-prompt="Necesito una landing page para campañas">Landing campañas</button>
@@ -1659,6 +632,7 @@
     </div>
     <form id="gux-chat-form" class="gux-drawer-form">
       <div class="gux-drawer-row">
+        <label for="gux-chat-input" class="visually-hidden">Escribe tu mensaje para el asistente</label>
         <input id="gux-chat-input" class="gux-drawer-input" type="text" maxlength="600" placeholder="Cuéntame sobre tu proyecto..." autocomplete="off" required>
         <button id="gux-chat-send" class="gux-drawer-send" type="submit">Enviar</button>
       </div>
@@ -1669,277 +643,6 @@
     </form>
   </aside>
 
-  <script>
-    window.addEventListener('DOMContentLoaded', () => {
-      const world = mountScrollWorld(document.getElementById('world'), {
-        contained: true,
-        topbar: false,
-        hint: 'desliza para ver el portafolio',
-        diveScroll: 1.25,
-        crossfade: 0.18,
-        sections: [
-          {
-            id: 'estudio',
-            label: 'Estudio',
-            still: 'assets/ambar.webp',
-            stillMobile: 'assets/ambar-movil.webp',
-            clip: 'assets/ambar.mp4',
-            accent: '#d9ef9b',
-            scroll: 1.35,
-            linger: 0.4,
-            eyebrow: 'Diseño y desarrollo web · Chile',
-            title: 'Diseñamos sitios web a medida.',
-            body: 'Páginas rápidas, diseño editorial y asistentes comerciales 24/7 para empresas, marcas y campañas.',
-            cta: {
-              primary: {
-                label: 'Cotizar por WhatsApp ↗',
-                href: 'https://wa.me/56961624983?text=Hola%2C%20quiero%20cotizar%20un%20sitio%20web%20con%20GUX%20Studio',
-                external: true
-              },
-              secondary: {
-                label: 'Explorar portafolio ↓',
-                href: '#proyectos',
-                jump: 1
-              }
-            }
-          },
-          {
-            id: 'linea-estudio',
-            label: '01 · Línea Estudio',
-            still: 'assets/estudio.webp',
-            clip: 'assets/papel.mp4',
-            accent: '#e3c38d',
-            scroll: 1.25,
-            linger: 0.45,
-            eyebrow: 'Portafolio · Proyecto 01 / 03 · Arquitectura',
-            title: 'Línea Estudio.',
-            body: 'La forma de habitar. Composición editorial que da protagonismo a sus obras y deja a mano el próximo paso.',
-            tags: ['Arquitectura interior', 'Portafolio editorial', 'Desktop + Móvil'],
-            mockup: {
-              img: 'assets/estudio.webp',
-              badge: 'Portafolio · Sitio web',
-              title: 'Línea Estudio',
-              meta: 'Estudio de arquitectura'
-            }
-          },
-          {
-            id: 'sala-ritmo',
-            label: '02 · Sala Ritmo',
-            still: 'assets/ritmo.webp',
-            clip: 'assets/cobalto.mp4',
-            accent: '#7aa7ff',
-            scroll: 1.25,
-            linger: 0.45,
-            eyebrow: 'Portafolio · Proyecto 02 / 03 · Música en vivo',
-            title: 'Sala Ritmo.',
-            body: 'Suena la noche. Fotografía y tipografía recrean el ambiente de la sala con la programación como acción principal.',
-            tags: ['Música en vivo', 'Landing de campaña', 'Agenda interactiva'],
-            mockup: {
-              img: 'assets/ritmo.webp',
-              badge: 'Portafolio · Landing page',
-              title: 'Sala Ritmo',
-              meta: 'Sala de música en vivo'
-            }
-          },
-          {
-            id: 'refugio-austral',
-            label: '03 · Refugio Austral',
-            still: 'assets/austral.webp',
-            clip: 'assets/ambar.mp4',
-            accent: '#88c9a1',
-            scroll: 1.25,
-            linger: 0.45,
-            eyebrow: 'Portafolio · Proyecto 03 / 03 · Turismo',
-            title: 'Refugio Austral.',
-            body: 'A orillas del bosque. El paisaje presenta la experiencia en el sur de Chile con consulta de disponibilidad inmediata.',
-            tags: ['Sur de Chile', 'Reservas directas', 'Carga rápida'],
-            mockup: {
-              img: 'assets/austral.webp',
-              badge: 'Portafolio · Sitio turístico',
-              title: 'Refugio Austral',
-              meta: 'Alojamiento en el sur'
-            }
-          }
-        ],
-        connectors: []
-      });
-
-      ['nav-proyectos', 'nav-proyectos-m'].forEach(id => {
-        const link = document.getElementById(id);
-        if (link && world) {
-          link.addEventListener('click', e => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            world.jumpTo(1);
-          });
-        }
-      });
-
-      const handleProyectosHash = () => {
-        if (window.location.hash === '#proyectos' && world) {
-          window.scrollTo({ top: 0, behavior: 'auto' });
-          world.jumpTo(1);
-        }
-      };
-      handleProyectosHash();
-      window.addEventListener('hashchange', handleProyectosHash);
-
-      // Chat en vivo integrado (Fase 4 conectado al Worker gux-asistente)
-      const CHAT_API = 'https://gux-asistente.gu-urbina.workers.dev/api/chat';
-      const fab = document.getElementById('gux-chat-fab');
-      const drawer = document.getElementById('gux-chat-drawer');
-      const closeBtn = document.getElementById('gux-chat-close');
-      const msgsBox = document.getElementById('gux-chat-msgs');
-      const chipsBox = document.getElementById('gux-chat-chips');
-      const chatForm = document.getElementById('gux-chat-form');
-      const chatInput = document.getElementById('gux-chat-input');
-      const chatSend = document.getElementById('gux-chat-send');
-
-      let webSessionId = sessionStorage.getItem('gux_web_sid');
-      if (!webSessionId) {
-        webSessionId = 'web-' + Math.random().toString(36).slice(2, 10);
-        sessionStorage.setItem('gux_web_sid', webSessionId);
-      }
-      let chatBooted = false;
-
-      function appendChatBubble(role, text) {
-        const div = document.createElement('div');
-        div.className = `gux-msg ${role === 'user' ? 'is-user' : 'is-bot'}`;
-        div.textContent = text;
-        msgsBox.appendChild(div);
-        msgsBox.scrollTop = msgsBox.scrollHeight;
-      }
-
-      function openChatDrawer() {
-        drawer.hidden = false;
-        fab.hidden = true;
-        if (!chatBooted) {
-          chatBooted = true;
-          appendChatBubble('bot', '¡Hola! Soy el asistente de GUX Studio. Cuéntame qué negocio tienes y qué sitio o automatización te gustaría cotizar.');
-        }
-        chatInput.focus();
-      }
-
-      function closeChatDrawer() {
-        drawer.hidden = true;
-        fab.hidden = false;
-      }
-
-      fab?.addEventListener('click', openChatDrawer);
-      closeBtn?.addEventListener('click', closeChatDrawer);
-      document.querySelectorAll('[data-open-chat]').forEach(btn => btn.addEventListener('click', openChatDrawer));
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && drawer && !drawer.hidden) closeChatDrawer();
-      });
-
-      async function sendWebChat(text) {
-        const clean = text.trim();
-        if (!clean) return;
-        chipsBox.hidden = true;
-        appendChatBubble('user', clean);
-        chatInput.value = '';
-        chatSend.disabled = true;
-
-        const typing = document.createElement('div');
-        typing.className = 'gux-msg is-bot is-typing';
-        typing.innerHTML = '<b></b><b></b><b></b>';
-        msgsBox.appendChild(typing);
-        msgsBox.scrollTop = msgsBox.scrollHeight;
-
-        try {
-          const res = await fetch(CHAT_API, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ sessionId: webSessionId, message: clean })
-          });
-          const data = await res.json();
-          typing.remove();
-          appendChatBubble('bot', data.reply || 'Gracias por escribir. Si quieres avanzar directo, escríbenos por WhatsApp al +56 9 6162 4983.');
-        } catch {
-          typing.remove();
-          appendChatBubble('bot', 'Hubo un problema de conexión. Puedes escribirnos directo por WhatsApp al +56 9 6162 4983.');
-        } finally {
-          chatSend.disabled = false;
-          chatInput.focus();
-        }
-      }
-
-      chipsBox?.querySelectorAll('.gux-chip').forEach(chip => {
-        chip.addEventListener('click', () => sendWebChat(chip.dataset.prompt || chip.textContent));
-      });
-      chatForm?.addEventListener('submit', e => {
-        e.preventDefault();
-        sendWebChat(chatInput.value);
-      });
-
-      // Pestañas interactivas de Planes y Paquetes (#precios)
-      const pTabWeb = document.getElementById('ptab-web');
-      const pTabIa = document.getElementById('ptab-ia');
-      const pPanelWeb = document.getElementById('ppanel-web');
-      const pPanelIa = document.getElementById('ppanel-ia');
-
-      if (pTabWeb && pTabIa && pPanelWeb && pPanelIa) {
-        const switchPricingTab = (isIa) => {
-          pTabWeb.setAttribute('aria-selected', isIa ? 'false' : 'true');
-          pTabWeb.tabIndex = isIa ? -1 : 0;
-          pTabIa.setAttribute('aria-selected', isIa ? 'true' : 'false');
-          pTabIa.tabIndex = isIa ? 0 : -1;
-          pPanelWeb.hidden = isIa;
-          pPanelIa.hidden = !isIa;
-        };
-
-        pTabWeb.addEventListener('click', () => switchPricingTab(false));
-        pTabIa.addEventListener('click', () => switchPricingTab(true));
-
-        [pTabWeb, pTabIa].forEach((btn, idx, arr) => {
-          btn.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-              e.preventDefault();
-              const next = arr[1 - idx];
-              next.focus();
-              next.click();
-            }
-          });
-        });
-      }
-
-      // Barrido sutil la primera vez que se abre Rediseño web · Antes y después
-      const panelRediseno = document.getElementById('panel-rediseno');
-      const comparison = panelRediseno && panelRediseno.querySelector('.comparison');
-      const slider = panelRediseno && panelRediseno.querySelector('.comparison-control input');
-      if (panelRediseno && comparison && slider && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        let swept = false;
-        let sweepRaf = null;
-        const stopDemo = () => {
-          comparison.classList.add('is-interacted');
-          if (sweepRaf) { cancelAnimationFrame(sweepRaf); sweepRaf = null; }
-        };
-        comparison.addEventListener('pointerdown', stopDemo, { once: true });
-        slider.addEventListener('input', stopDemo, { once: true });
-
-        const obs = new MutationObserver(() => {
-          if (swept || panelRediseno.hidden) return;
-          swept = true;
-          obs.disconnect();
-          const t0 = performance.now();
-          const dur = 1150;
-          function step(now) {
-            if (comparison.classList.contains('is-interacted')) return;
-            const p = Math.min(1, (now - t0) / dur);
-            const val = Math.round(50 + Math.sin(p * Math.PI * 2) * 14 * (1 - p * 0.35));
-            comparison.style.setProperty('--split', val + '%');
-            slider.value = val;
-            if (p < 1) sweepRaf = requestAnimationFrame(step);
-            else {
-              comparison.style.setProperty('--split', '50%');
-              slider.value = 50;
-            }
-          }
-          sweepRaf = requestAnimationFrame(step);
-        });
-        obs.observe(panelRediseno, { attributes: true, attributeFilter: ['hidden'] });
-      }
-    });
-  </script>
+  <script defer src="app.js"></script>
 </body>
 </html>

@@ -12,13 +12,13 @@
 
 - [Tienda Online](https://gux-studio.pages.dev/#precios): Desde $650.000 CLP. Catálogo hasta 30 productos con pasarela Webpay/Mercado Pago. Entrega 10 a 15 días hábiles.
 - [Asistente IA 24/7](https://gux-studio.pages.dev/#precios): Desde $290.000 CLP. Automatización con IA para WhatsApp, Instagram o una web existente sin requerir web nueva. Entrega 3 a 5 días hábiles.
-- [Atención por WhatsApp, Instagram y web](https://gux-studio.pages.dev/#precios): Desde $1.150.000 CLP. Web corporativa + Meta Cloud API omnicanal (WhatsApp API, IG, Web), Chatwoot hasta 5 agentes y CRM. Primer mes de servidor y soporte incluido. Continuidad opcional con GUX Studio por $35.000 CLP al mes. Entrega 15 a 20 días hábiles.
+- [Atención por WhatsApp, Instagram y web](https://gux-studio.pages.dev/#precios): Desde $1.150.000 CLP. Web corporativa + atención omnicanal (WhatsApp API, IG, Web), bandeja compartida hasta 5 agentes y CRM. Primer mes de servidor y soporte incluido. Continuidad opcional con GUX Studio por $35.000 CLP al mes. Entrega 15 a 20 días hábiles.
 
 ## Condiciones de los planes
 
 - La cotización detalla el total a pagar, si corresponde IVA, qué incluye la puesta en marcha y cuáles serían los costos recurrentes de dominio, alojamiento, mantenimiento y servicios externos.
 - Se pueden cotizar por separado la redacción de textos, una landing adicional, otro canal de atención o una revisión de medición con guía de uso.
-- La configuración se paga una vez. Meta no cobra los mensajes de servicio de WhatsApp. Las plantillas pueden tener costo según su categoría y el país del destinatario. Antes de contratar te indicamos los posibles cargos de Meta y del proveedor de IA por separado. Si el plan incluye Chatwoot, el primer mes de servidor está incluido. Después, la continuidad de la bandeja requiere un servidor activo.
+- La configuración se paga una vez. Meta no cobra los mensajes de servicio de WhatsApp; solo pueden tener costo los mensajes iniciados por tu empresa (como recordatorios o avisos) y el consumo del proveedor de IA, los cuales te detallamos antes de contratar. Si el plan incluye bandeja compartida, el primer mes de servidor está incluido; luego requiere mantener un servidor activo.
 
 ## Conceptos de diseño
 

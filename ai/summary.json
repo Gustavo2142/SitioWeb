@@ -49,7 +49,7 @@
   "lastModified": "2026-11-27",
   "commercialTerms": {
     "pricing": "La cotización detalla el total a pagar, si corresponde IVA, qué incluye la puesta en marcha y cuáles serían los costos recurrentes de dominio, alojamiento, mantenimiento y servicios externos.",
-    "whatsappAndAI": "La configuración se paga una vez. Meta no cobra los mensajes de servicio de WhatsApp. Las plantillas pueden tener costo según su categoría y el país del destinatario. Antes de contratar te indicamos los posibles cargos de Meta y del proveedor de IA por separado. Si el plan incluye Chatwoot, el primer mes de servidor está incluido. Después, la continuidad de la bandeja requiere un servidor activo.",
+    "whatsappAndAI": "La configuración se paga una vez. Meta no cobra los mensajes de servicio de WhatsApp; solo pueden tener costo los mensajes iniciados por tu empresa (como recordatorios o avisos) y el consumo del proveedor de IA, los cuales te detallamos antes de contratar. Si el plan incluye bandeja compartida, el primer mes de servidor está incluido; luego requiere mantener un servidor activo.",
     "domain": "La cotización confirma la cobertura del registro y la renovación del dominio .cl."
   }
 }

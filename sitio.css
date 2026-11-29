@@ -699,8 +699,11 @@
         height: 62%;
         background: linear-gradient(0deg, #10101b 58%, rgba(16, 16, 27, .85) 80%, transparent 100%);
       }
-      .sw-copy {
-        bottom: calc(clamp(46px, 8dvh, 74px) + env(safe-area-inset-bottom));
+      .sw-root .sw-copy {
+        top: auto;
+        right: 44px;
+        bottom: calc(84px + env(safe-area-inset-bottom));
+        transform: none;
       }
       .sw-copy:not(:first-child) {
         top: calc(13vh + 56.25vw + 14px);
@@ -899,6 +902,7 @@
       background: #1a1929;
       border-top: 1px solid var(--border);
     }
+    .services::before { inset: 0 0 auto; }
     .demos-header {
       display: flex;
       align-items: flex-end;
@@ -920,10 +924,13 @@
     }
     .demos-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(20px, 2.6vw, 30px);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(18px, 2.2vw, 26px);
     }
-    @media (max-width: 780px) {
+    @media (max-width: 1023px) {
+      .demos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
       .demos-grid { grid-template-columns: minmax(0, 1fr); }
     }
     .demo-card {
@@ -1628,6 +1635,8 @@
 .contact-privacy p { margin-top: 8px; line-height: 1.5; }
 
 @media (max-width: 1023px) {
+  .brand { display: inline-flex; align-items: center; min-height: 44px; gap: 4px; }
+  .sw-copy__num, .sw-hint { font-size: 12px; }
   .pricing-tabs button { min-height: 44px; }
   .contact-meta a,
   .contact-privacy summary {
@@ -1651,6 +1660,7 @@
 }
 
 @media (max-width: 480px) {
+  .sw-root .sw-copy { bottom: calc(96px + env(safe-area-inset-bottom)); }
   .pricing-card h3,
   .quote-card h4,
   .question-list summary {
@@ -1660,11 +1670,22 @@
 
 @media (max-width: 420px) {
   .sw-hint {
-    font-size: 11px;
-    max-width: 56vw;
+    font-size: 12px;
+    max-width: 52vw;
     white-space: normal;
     line-height: 1.25;
   }
+}
+
+@media (max-height: 500px) and (max-width: 1023px) {
+  .sw-route { display: none; }
+  .sw-copy { right: var(--pad); bottom: calc(70px + env(safe-area-inset-bottom)); }
+}
+
+@media (max-height: 450px) {
+  .gux-drawer { max-height: calc(100dvh - 12px); }
+  .gux-drawer .gux-chips,
+  .gux-drawer .chat-privacy-note { display: none; }
 }
 
 @media (max-width: 360px) {

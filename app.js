@@ -1,6 +1,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       const world = typeof mountScrollWorld === 'function' && mountScrollWorld(document.getElementById('world'), {
         contained: true,
+        disableClips: true,
         topbar: false,
         hint: 'desliza para ver el portafolio',
         diveScroll: 1.25,

@@ -153,7 +153,8 @@ function mountScrollWorld(container, config) {
     const dot = el('button', 'sw-route__dot');
     dot.type = 'button';
     dot.style.setProperty('--sw-accent', s.accent || '');
-    dot.innerHTML = `<span class="sw-route__label">${esc(s.label || '')}</span><i></i>`;
+    dot.setAttribute('aria-label', s.label || 'Sección');
+    dot.innerHTML = `<span class="sw-route__label" aria-hidden="true">${esc(s.label || '')}</span><i></i>`;
     dot.addEventListener('click', () => jumpTo(i));
     route.appendChild(dot);
     dots.push(dot);
@@ -206,7 +207,7 @@ function mountScrollWorld(container, config) {
   }
 
   function loadClip(s) {
-    if (reduce || s.loading || !s.clip) return;
+    if (config.disableClips || reduce || s.loading || !s.clip) return;
     s.loading = true;
     const url = (isMobile() && s.clipM) ? s.clipM : s.clip;
     fetch(url).then(r => r.ok ? r.blob() : Promise.reject(new Error('404')))
@@ -225,7 +226,6 @@ function mountScrollWorld(container, config) {
 
   function read() {
     const rawY = window.scrollY || window.pageYOffset;
-    if (CONTAINED) updateContainerTop();
     const y = CONTAINED ? clamp(rawY - containerTop, 0, totalW * vh) : rawY;
     const fade = CROSSFADE * vh;
     let ci = 0;

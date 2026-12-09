@@ -1,5 +1,6 @@
 (() => {
   const services = document.querySelector('.services-interactive');
+  if (!services) return;
   const tabs = [...services.querySelectorAll('[role="tab"]')];
   const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
   const rotation = services.querySelector('.service-rotation');

@@ -1,6 +1,7 @@
-    window.addEventListener('DOMContentLoaded', () => {
+    const initGuxApp = () => {
       const world = typeof mountScrollWorld === 'function' && mountScrollWorld(document.getElementById('world'), {
         contained: true,
+        disableClips: true,
         topbar: false,
         hint: 'desliza para ver el portafolio',
         diveScroll: 1.25,
@@ -10,9 +11,9 @@
           {
             id: 'estudio',
             label: 'Estudio',
-            still: 'assets/ambar.webp',
-            stillMobile: 'assets/ambar-movil.webp',
-            clip: 'assets/ambar.mp4',
+            still: '/assets/ambar.webp',
+            stillMobile: '/assets/ambar-movil.webp',
+            clip: '/assets/ambar.mp4',
             accent: '#d9ef9b',
             scroll: 1.35,
             scrollMobile: 0.85,
@@ -40,8 +41,8 @@
           {
             id: 'linea-estudio',
             label: '01 · Línea Estudio',
-            still: 'assets/estudio.webp',
-            clip: 'assets/papel.mp4',
+            still: '/assets/estudio.webp',
+            clip: '/assets/papel.mp4',
             accent: '#e3c38d',
             scroll: 1.25,
             scrollMobile: 0.75,
@@ -51,7 +52,7 @@
             body: 'La forma de habitar. Composición editorial que da protagonismo a sus obras y deja a mano el próximo paso.',
             tags: ['Arquitectura interior', 'Portafolio editorial', 'Desktop + Móvil'],
             mockup: {
-              img: 'assets/estudio.webp',
+              img: '/assets/estudio.webp',
               badge: 'Portafolio · Sitio web',
               title: 'Línea Estudio',
               meta: 'Estudio de arquitectura'
@@ -60,8 +61,8 @@
           {
             id: 'sala-ritmo',
             label: '02 · Sala Ritmo',
-            still: 'assets/ritmo.webp',
-            clip: 'assets/cobalto.mp4',
+            still: '/assets/ritmo.webp',
+            clip: '/assets/cobalto.mp4',
             accent: '#7aa7ff',
             scroll: 1.25,
             scrollMobile: 0.75,
@@ -71,7 +72,7 @@
             body: 'Suena la noche. Fotografía y tipografía recrean el ambiente de la sala con la programación como acción principal.',
             tags: ['Música en vivo', 'Landing de campaña', 'Agenda interactiva'],
             mockup: {
-              img: 'assets/ritmo.webp',
+              img: '/assets/ritmo.webp',
               badge: 'Portafolio · Landing page',
               title: 'Sala Ritmo',
               meta: 'Sala de música en vivo'
@@ -80,8 +81,8 @@
           {
             id: 'refugio-austral',
             label: '03 · Refugio Austral',
-            still: 'assets/austral.webp',
-            clip: 'assets/ambar.mp4',
+            still: '/assets/austral.webp',
+            clip: '/assets/ambar.mp4',
             accent: '#88c9a1',
             scroll: 1.25,
             scrollMobile: 0.75,
@@ -91,7 +92,7 @@
             body: 'A orillas del bosque. El paisaje presenta la experiencia en el sur de Chile con consulta de disponibilidad inmediata.',
             tags: ['Sur de Chile', 'Reservas directas', 'Carga rápida'],
             mockup: {
-              img: 'assets/austral.webp',
+              img: '/assets/austral.webp',
               badge: 'Portafolio · Sitio turístico',
               title: 'Refugio Austral',
               meta: 'Alojamiento en el sur'
@@ -429,4 +430,9 @@
         if (aboutPillars) revealObs.observe(aboutPillars);
         if (pricingGrid) revealObs.observe(pricingGrid);
       }
-    });
+    };
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initGuxApp, { once: true });
+    } else {
+      initGuxApp();
+    }

@@ -153,7 +153,8 @@ function mountScrollWorld(container, config) {
     const dot = el('button', 'sw-route__dot');
     dot.type = 'button';
     dot.style.setProperty('--sw-accent', s.accent || '');
-    dot.innerHTML = `<span class="sw-route__label">${esc(s.label || '')}</span><i></i>`;
+    dot.setAttribute('aria-label', s.label || 'Sección');
+    dot.innerHTML = `<span class="sw-route__label" aria-hidden="true">${esc(s.label || '')}</span><i></i>`;
     dot.addEventListener('click', () => jumpTo(i));
     route.appendChild(dot);
     dots.push(dot);
@@ -206,7 +207,7 @@ function mountScrollWorld(container, config) {
   }
 
   function loadClip(s) {
-    if (reduce || s.loading || !s.clip) return;
+    if (config.disableClips || reduce || s.loading || !s.clip) return;
     s.loading = true;
     const url = (isMobile() && s.clipM) ? s.clipM : s.clip;
     fetch(url).then(r => r.ok ? r.blob() : Promise.reject(new Error('404')))
@@ -225,7 +226,6 @@ function mountScrollWorld(container, config) {
 
   function read() {
     const rawY = window.scrollY || window.pageYOffset;
-    if (CONTAINED) updateContainerTop();
     const y = CONTAINED ? clamp(rawY - containerTop, 0, totalW * vh) : rawY;
     const fade = CROSSFADE * vh;
     let ci = 0;
@@ -411,6 +411,7 @@ function injectCSS() {
   .sw-route{position:absolute;right:clamp(10px,2vw,26px);top:50%;z-index:40;transform:translateY(-50%);display:flex;flex-direction:column;gap:20px;padding:18px 8px;}
   .sw-route::before{content:"";position:absolute;left:50%;top:22px;bottom:22px;width:2px;transform:translateX(-50%);background:var(--sw-accent);opacity:.28;}
   .sw-route__dot{position:relative;border:0;background:transparent;cursor:pointer;width:14px;height:14px;display:grid;place-items:center;}
+  .sw-route__dot::before{content:"";position:absolute;inset:-14px;}
   .sw-route__dot i{width:9px;height:9px;border-radius:50%;background:color-mix(in srgb,var(--sw-accent) 40%,transparent);transition:transform .3s,background .3s,box-shadow .3s;}
   .sw-route__dot:hover i{transform:scale(1.25);background:var(--sw-accent);}
   .sw-route__dot.is-active i{background:var(--sw-accent);transform:scale(1.4);box-shadow:0 0 0 5px color-mix(in srgb,var(--sw-accent) 22%,transparent);}
